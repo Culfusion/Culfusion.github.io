@@ -14,3 +14,22 @@ Disallow: /static/font/
 # Allow images to be indexed (important for image SEO)
 User-agent: Googlebot-Image
 Allow: /static/img/
+
+# AI crawlers (explicitly allowed for AI search visibility)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
