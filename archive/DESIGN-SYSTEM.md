@@ -1,13 +1,12 @@
 # Culfusion Website — Design System & Reuse Guide
 
-This document captures the visual language of the v2 homepage so the same design can be applied to other pages or sister sites.
+This document captures the visual language of the live homepage (`index.html`) so the same design can be applied to city pages or sister sites.
 
 **Reference implementation**
-- Page: `index-v2.html`
+- Page: `index.html` (including inline additions for `.proof`, `.engage__grid`, and `.faq`)
 - Stylesheet: `static/css/home-v2.css`
-- The original live page (`index.html` + `static/css/home.css`) is intentionally left untouched.
 
-`static/css/home-v2.css` is the source of truth for exact values. This guide explains the rules, the reusable patterns, and the reasoning behind them.
+`static/css/home-v2.css` and the inline component rules in `index.html` are the source of truth for exact values. This guide explains the rules, the reusable patterns, and the reasoning behind them.
 
 **Contents**
 1. [Design principles](#1-design-principles)
@@ -79,22 +78,26 @@ Semantic landmarks, visible focus states, a skip link, labelled sections, keyboa
 ### 2.1 Core files
 | File | Purpose |
 |---|---|
-| `index-v2.html` | Reference page structure and inline behaviour |
-| `static/css/home-v2.css` | Full v2 stylesheet |
+| `index.html` | Live homepage structure, JSON-LD, inline `.proof`/`.engage`/`.faq` CSS, and inline behaviour |
+| `static/css/home-v2.css` | Core design-system stylesheet |
 | `static/font/Jamel.otf` | Display font |
 | Google Fonts | Cormorant Garamond + Raleway |
+| `location/*.html` | Eight city landing pages sharing the system |
 
 ### 2.2 Background artwork
 | Asset | Used for |
 |---|---|
-| `static/img/White BG small.png` | Light and tinted sections, client strip, footer |
-| `static/img/design Background blueblack.png` | Hero and dark sections |
+| `static/img/White BG small.png` | Light and tinted sections (`#faq`), client strip, footer |
+| `static/img/design Background blueblack.png` | Hero and dark sections (`#niche`, `#about`) |
 
 ### 2.3 Brand and content imagery
 | Asset | Used for |
 |---|---|
 | `static/img/Logo.png` | Header brand mark |
 | `static/img/Logopartial.png` | White Culfusion wordmark (hero and footer) |
+| `static/img/01-cafes-bistros.jpg` … `static/img/06-restaurants-diners.jpg` | `#services` venture-format cards (landscape high-res JPEGs) |
+| `static/img/Pop ups.png`, `Recpies.jpg`, `Catering.png`, `Foodstyling.png` | `#niche` specialist-service cards |
+| `static/img/Process_1.png`, `Process_2.png`, `Process_3_1.png`, `Process_4.png`, `Process_5.png`, `Process_6.png` | `#process` step icons |
 | `static/img/Text with logo and byline - white.png` | Culfusion community card |
 | `static/img/SantoCooks Logo 2 white.png` | SantoCooks founder card |
 | `static/img/Partner_Logo_1.png` … `Partner_Logo_7.png` | Client logo marquee |
@@ -216,6 +219,7 @@ Copy this block into the new project or page. Keep the token names stable.
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="static/font/Jamel.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="static/img/Logopartial.png" as="image">
 <link rel="stylesheet"
   href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Raleway:wght@300;400;500;600;700&display=swap">
 ```
@@ -288,8 +292,10 @@ Copy this block into the new project or page. Keep the token names stable.
 | Breakpoint | Key changes |
 |---|---|
 | `max-height: 840px` and `min-width: 900px` | Compress hero so hero + client strip fit the first screen |
+| `min-width: 900px` and `max-width: 1120px` | Compact 6-link nav: hide `.brand__tag`, tighten `.nav__list` gap (`0.5rem`), shrink `.nav__link` (`0.7rem`) and `.nav__cta .btn` (`0.66rem`) |
 | `max-width: 1080px` | Cards become 2 columns; footer becomes 3 columns; contact row spans full width |
 | `max-width: 899px` | Mobile navigation; hero becomes 1 column; steps 2 columns; about 1 column |
+| `max-width: 860px` | `.proof__grid` becomes 2 columns; `.engage__grid` becomes 1 column |
 | `max-width: 767px` | Hide brand tag and section numbers; cards 1 column; footer 2 columns |
 | `max-width: 600px` | Client strip label shrinks |
 | `max-width: 560px` | Hero buttons full width; hero frame square; steps 1 column; footer 1 column |
@@ -330,7 +336,7 @@ The `0.52` alpha is the readability knob:
 }
 ```
 
-`section--tint` is available as an alternate light rhythm. It is defined but not used on the current v2 homepage.
+`section--tint` is used on `#faq` (`06 · Questions`) for an alternate light rhythm separated by 1px top and bottom rules.
 
 ### 6.3 Dark section
 
@@ -430,10 +436,12 @@ Footer text:
         <li><a class="nav__link" href="#services">What we do</a></li>
         <li><a class="nav__link" href="#niche">Niche services</a></li>
         <li><a class="nav__link" href="#process">Our process</a></li>
+        <li><a class="nav__link" href="#engagements">Engagements</a></li>
         <li><a class="nav__link" href="#about">Who we are</a></li>
+        <li><a class="nav__link" href="#faq">FAQs</a></li>
         <li class="nav__cta">
           <a class="btn btn--primary btn--sm"
-            href="https://wa.me/916382438585?text=Hi%20Culfusion%2C%20I%27d%20like%20to%20book%20a%20free%2015-min%20discovery%20call."
+            href="https://wa.me/919789330590?text=Hi%20Culfusion%2C%20I%27d%20like%20to%20book%20a%20free%2015-min%20discovery%20call."
             target="_blank" rel="noopener">Book a call</a>
         </li>
       </ul>
@@ -643,7 +651,9 @@ The card grid is a **flush 1px-ruled grid**, not a set of floating cards.
 <div class="cards">
   <article class="card reveal">
     <div class="card__media">
-      <img src="static/img/Cafe.png" alt="Café and bistro interior" loading="lazy" decoding="async">
+      <img src="static/img/01-cafes-bistros.jpg" width="1200" height="900"
+        alt="Café and bistro interior — menu design, staff training and interior setup"
+        loading="lazy" decoding="async">
       <span class="card__index" aria-hidden="true">01</span>
     </div>
     <div class="card__body">
@@ -824,12 +834,16 @@ The about section is dark and uses two opaque cards side by side.
 <div class="about__grid">
   <article class="about__card reveal">
     <p class="about__kicker">Our founder</p>
-    <h3>SantoCooks</h3>
+    <h3>Santhosh Kumar</h3>
     <p>…</p>
-    <img class="about__logo" src="static/img/SantoCooks Logo 2 white.png" alt="SantoCooks logo">
+    <img class="about__logo" src="static/img/SantoCooks Logo 2 white.png" width="1280" height="720"
+      loading="lazy" decoding="async" alt="SantoCooks — Santhosh Kumar, founder of Culfusion">
     <div class="about__actions">
       <a class="btn btn--outline-light btn--sm" href="https://www.instagram.com/santocooks/">
         @santocooks
+      </a>
+      <a class="btn btn--outline-light btn--sm" href="https://in.linkedin.com/in/santhoshkumarconsultant">
+        LinkedIn
       </a>
     </div>
   </article>
@@ -892,8 +906,8 @@ The client strip lives inside the hero so it shares the first screen. It is a li
 **Structure**
 
 ```html
-<section class="clients" aria-labelledby="clients-title">
-  <h2 class="clients__label" id="clients-title">Trusted by passionate founders &amp; brands</h2>
+<section class="clients" id="clients" aria-labelledby="clients-title">
+  <h2 class="clients__label" id="clients-title">Trusted by founders &amp; brands across India</h2>
   <div class="marquee">
     <div class="marquee__track">
       <div class="marquee__group">
@@ -1108,6 +1122,208 @@ The footer uses the **light theme**, even though the section above it is dark. T
 
 ---
 
+### 7.9 Proof band (`.proof`)
+
+Added directly beneath the hero/client strip in `index.html`. A compact dark stats band using a 4-column 1px-ruled grid (`--line-dark-solid`) with opaque `--ink-2` stat cells, Jamel display figures, and uppercase tracked labels, followed by `.proof__clients` summary lines.
+
+```css
+.proof {
+  padding-block: clamp(2rem, 4vw, 3.25rem);
+  border-block: 1px solid var(--line-dark);
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.proof__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line-dark);
+  background: var(--line-dark-solid);
+}
+
+.proof__stat {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  background: var(--ink-2);
+}
+
+.proof__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--on-dark);
+}
+
+.proof__label {
+  margin: 0.5rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+}
+
+.proof__clients {
+  margin: 1.25rem 0 0;
+  font-size: 0.95rem;
+  color: var(--on-dark-muted);
+}
+```
+
+---
+
+### 7.10 Engagements grid (`#engagements`, `.engage__grid`)
+
+Section `04 · How we work` uses a 3-column 1px-ruled grid (`--line`) of `.engage__card` panels (`--surface`) with a tracked uppercase tag (`.engage__tag`), Cormorant Garamond heading, and 6px square `--accent` list bullets (`.engage__list`).
+
+```css
+.engage__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.engage__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--surface);
+  transition: background-color 0.3s var(--ease);
+}
+
+.engage__card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+
+.engage__card:hover,
+.engage__card:focus-within {
+  background: var(--paper);
+}
+
+.engage__card:hover::before,
+.engage__card:focus-within::before {
+  transform: scaleX(1);
+}
+
+.engage__tag {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  transition: color 0.25s var(--ease);
+}
+
+.engage__card h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color 0.25s var(--ease);
+}
+
+.engage__card:hover .engage__tag,
+.engage__card:focus-within .engage__tag,
+.engage__card:hover h3,
+.engage__card:focus-within h3 {
+  color: var(--accent-strong);
+}
+
+.engage__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.engage__list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  transition: color 0.25s var(--ease);
+}
+
+.engage__card:hover .engage__list li,
+.engage__card:focus-within .engage__list li {
+  color: var(--text);
+}
+
+.engage__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+```
+
+---
+
+### 7.11 FAQ accordion (`#faq`, `.faq`)
+
+Section `06 · Questions` uses `.section--tint` and a native `<details class="faq__item">` accordion (`max-width: 860px`) bounded by 1px `--line` rules, `+` / `–` toggle markers in `--accent`, and a trailing `.engage__note` CTA (`Book a free 15-min call`).
+
+```css
+.faq {
+  max-width: 860px;
+  border-top: 1px solid var(--line);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__item summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::after {
+  content: "+";
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.faq__item[open] summary::after {
+  content: "–";
+}
+```
+
+---
+
 ## 8. Motion and interaction
 
 ### 8.1 Easing
@@ -1120,9 +1336,11 @@ Use one easing curve everywhere:
 ### 8.2 Hover language
 | Element | Effect |
 |---|---|
+| Hero card (`.hero__frame`) | Drifting food-doodle backdrop (`heroDoodleDrift`), bottom hearth glow (`heroHearthPulse`), animated SVG chef's cloche with simmering lid (`clocheSimmer`), rising aromatic steam curls (`steamCurlRise`), spice motes (`spiceMoteRise`), and cloche-lift + warm copper glow on hover |
 | Button | Lift `translateY(-2px)` |
 | Nav link | 1px underline sweeps in from the left |
 | Card | Background shifts to the hover surface; image scales to `1.05` |
+| Engagement card | 3px top accent bar sweeps from the left; surface shifts to `--paper`; heading/tag shift to `--accent-strong`; list text deepens to `--text` |
 | Logo tile | 3px accent bar sweeps across the bottom |
 | Footer location chip | Accent border + mist background |
 
@@ -1281,10 +1499,11 @@ Keep page-specific layout (hero, unique grids) in a page stylesheet.
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c1e34">
+  <meta name="theme-color" content="#050e1c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="static/font/Jamel.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="static/img/Logopartial.png" as="image">
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Raleway:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="static/css/home-v2.css">
@@ -1333,10 +1552,12 @@ Keep page-specific layout (hero, unique grids) in a page stylesheet.
 
 ## 12. Known notes and maintenance
 
-- **Theme colour:** use `#0c1e34` (`--ink`) for `meta[name="theme-color"]` so mobile browser chrome matches the header.
+- **Theme colour:** `index.html` sets `meta[name="theme-color"]` to `#050e1c` (deep navy chrome), while `--ink` in `home-v2.css` is `#0c1e34`.
+- **Inline component CSS:** `.proof`, `.engage__grid`, `.faq`, and the `900px–1120px` 6-link nav compression currently live in `<style>` in `index.html`; move them into `static/css/home-v2.css` if shared with other pages.
 - **Footer wordmark:** the source is white; keep the recolour filter unless the asset is replaced.
-- **`section--tint`:** available but unused on the current homepage. Use it for a softer alternate light section.
-- **`.btn--light`:** defined in the stylesheet but no longer used after the CTA band was removed. It can be removed or kept as a utility.
+- **`section--tint`:** used on `#faq` (`06 · Questions`) in `index.html`.
+- **Contact numbers:** Book-a-call WhatsApp CTAs (`?text=...`) use `+91 9789330590` (`https://wa.me/919789330590`), while footer `tel:`, general footer WhatsApp, and JSON-LD `"telephone"` use `+91 63824 38585`.
+- **`.btn--light`:** defined in `home-v2.css` as an available utility even when no standalone dark CTA band is present.
 - **Anchor alignment:** the `section[id]` scroll-margin formula depends on `--section-y`. If you change the section padding, the anchor landing point stays balanced automatically.
 - **Testing note:** headless Chrome on Windows enforces a minimum viewport width around `500px`. Use a real device or DevTools device emulation for narrower mobile checks.
 
