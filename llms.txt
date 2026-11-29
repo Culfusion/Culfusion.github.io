@@ -1,6 +1,6 @@
 # Culfusion
 
-> Culfusion is a food and beverage business consultancy based in Chennai, India. We help founders launch and fix cafes, cloud kitchens, restaurants, food trucks, kiosks and restobars across India — from concept and kitchen design to menu R&D, costing, SOPs, staff training and grand opening.
+> Culfusion is a food and beverage business consultancy based in Chennai, India. We help founders launch and fix cafes, cloud kitchens, restaurants, food trucks, kiosks and restobars across India and internationally (US, UK, Singapore and Europe) — from concept and kitchen design to menu R&D, costing, SOPs, staff training and grand opening.
 
 Founded in 2024 by Santhosh Kumar, Culfusion has delivered 14+ F&B projects across Chennai, Mumbai, Bangalore, Delhi NCR, Hyderabad, Pune, Kolkata and Kochi.
 
@@ -17,11 +17,12 @@ Founded in 2024 by Santhosh Kumar, Culfusion has delivered 14+ F&B projects acro
 - [Staff training and SOPs](https://www.culfusion.com/#services): hiring, SOP implementation, service training.
 - [Food styling, pop-ups and private catering](https://www.culfusion.com/#services): styling for photography, themed pop-ups, bespoke event menus.
 
-## Engagements
+## Process & engagements
 
-- Launch audit: concept and location review, feasibility and budget model, menu direction, licensing roadmap.
-- Full launch: concept, brand, kitchen design, menu development, hiring, SOPs, training and opening.
-- Growth retainer: menu engineering, food costing, kitchen and service audits, SOPs, training and operations review.
+- [Our 6-stage process](https://www.culfusion.com/#process): ideation & concept, business planning, commercial kitchen design, menu development, staff & training, and grand launch (typically 3–6 months).
+- [Launch audit](https://www.culfusion.com/#engagements): concept and location review, feasibility and budget model, menu direction, licensing roadmap.
+- [Full launch](https://www.culfusion.com/#engagements): concept, brand, kitchen design, menu development, hiring, SOPs, training and opening.
+- [Growth retainer](https://www.culfusion.com/#engagements): menu engineering, food costing, kitchen and service audits, SOPs, training and operations review.
 
 ## Formats we work with
 
@@ -37,6 +38,17 @@ Cafes and bistros, cloud and dark kitchens, restaurants and diners, food trucks,
 - [Pune](https://www.culfusion.com/location/pune.html)
 - [Kolkata](https://www.culfusion.com/location/kolkata.html)
 - [Kochi](https://www.culfusion.com/location/kochi.html)
+
+## International markets
+
+- [United States](https://www.culfusion.com/location/us.html) — remote-first & milestone on-site consulting (FDA/NSF-aligned layouts, USD costing)
+- [United Kingdom](https://www.culfusion.com/location/uk.html) — remote-first & milestone on-site consulting (EHO/Natasha's Law SOPs, GBP costing)
+- [Singapore](https://www.culfusion.com/location/singapore.html) — hybrid remote & on-site consulting (SFA/SCDF-aligned layouts, SGD costing)
+- [Europe](https://www.culfusion.com/location/europe.html) — remote-first & milestone on-site consulting (HACCP/CE specs, EUR costing)
+
+## Planning tools
+
+- [F&B Budget & Resource Estimator](https://www.culfusion.com/budget-and-resource-calculator.html): interactive directional estimator with a Domestic (India) and Global (US, UK, Singapore, Europe) toggle for indicative hospitality setup budget ranges, space sizing, team headcount, capital split and launch timeline across 6 formats (for initial discussion only; exact budgets depend on project-specific factors).
 
 ## How to start
 

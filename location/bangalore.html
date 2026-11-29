@@ -23,7 +23,7 @@
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050e1c">
+  <meta name="theme-color" content="#0c1e34">
 
   <title>Food and beverage business consultants in Bangalore</title>
   <meta name="description" content="Culfusion is Bangalore's premier restaurant and food consulting firm. We bring your hospitality business dream to life in Bangalore with expert support in recipe development, kitchen setup, and staff training.">
@@ -43,7 +43,7 @@
   <meta property="og:title" content="Culfusion - Premier Food &amp; Beverage Business Consultants in Bangalore">
   <meta property="og:description"
     content="Turn your culinary dreams into a perfect business in Bangalore. Expert consulting for Cafes, Cloud Kitchens, Restaurants, and Food Trucks across Bangalore.">
-  <meta property="og:image" content="https://www.culfusion.com/static/img/Logo.png">
+  <meta property="og:image" content="https://www.culfusion.com/static/img/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Culfusion — food and beverage business consultants in Bangalore">
@@ -56,7 +56,7 @@
   <meta name="twitter:title" content="Culfusion - Premier Food &amp; Beverage Business Consultants in Bangalore">
   <meta name="twitter:description"
     content="Turn your culinary dreams into a perfect business in Bangalore. Expert consulting for Cafes, Cloud Kitchens, Restaurants, and Food Trucks across Bangalore.">
-  <meta name="twitter:image" content="https://www.culfusion.com/static/img/Logo.png">
+  <meta name="twitter:image" content="https://www.culfusion.com/static/img/og-cover.png">
   <meta name="twitter:image:alt" content="Culfusion — food and beverage business consultants in Bangalore">
 
   <!-- Additional SEO Meta Tags -->
@@ -137,6 +137,22 @@
           {
             "@type": "City",
             "name": "Kochi"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
+          },
+          {
+            "@type": "Country",
+            "name": "Singapore"
+          },
+          {
+            "@type": "Place",
+            "name": "Europe"
           }
         ],
         "sameAs": [
@@ -212,6 +228,60 @@
             "item": "https://www.culfusion.com/location/bangalore.html"
           }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.culfusion.com/location/bangalore.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do BBMP trade licences and excise rules affect a Bangalore launch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BBMP Trade Licence zoning, Karnataka Fire NOC inspection, and Karnataka Excise (CL-9) distance rules dictate site selection before lease signing. We validate zoning and compliance during our pre-lease Launch Audit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does it cost to set up a restaurant, café or cloud kitchen in Bangalore?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Setup capital in Bangalore depends on format, micro-market (e.g. Indiranagar or Koramangala vs. residential pockets), seating size and equipment choices. Cloud kitchens require significantly less CapEx than full-service cafés or brewpubs. We build a line-item INR budget during business planning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does it take to open a restaurant or café in Bangalore?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most Bangalore launches take three to six months from concept to opening. BBMP trade licensing, fire NOC, civil/exhaust works and equipment lead times drive the schedule; cloud kitchens typically launch faster."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you work on-site in Bangalore?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We provide on-site kitchen layout reviews, food trials, staff training and launch support across Bangalore — alongside remote planning, CAD design and recipe costing from our Chennai HQ."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a restaurant consultant do for a Bangalore launch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A restaurant consultant plans and de-risks your Bangalore food business: concept and micro-market review (Indiranagar, Koramangala, HSR Layout, Whitefield and CBD), feasibility and budgeting, commercial kitchen layout, menu development and costing, staffing and SOPs, local licensing guidance, and launch support."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens on the free discovery call?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A 15-minute WhatsApp or phone call. You share your Bangalore target area, format, stage and budget range; we outline the likely scope, timeline and next steps. There is no obligation to engage."
+            }
+          }
+        ]
       }
     ]
   }
@@ -280,6 +350,37 @@
       font-weight: 600;
     }
 
+    .engage-block {
+      margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+      padding-top: clamp(2rem, 4vw, 3rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .engage-block__head {
+      max-width: none;
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+    }
+
+    .engage-block__title {
+      max-width: 30ch;
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .engage-block__head > p:last-child {
+      max-width: 38rem;
+      margin: 1rem 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.08rem, 1.4vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
     .engage__grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -331,7 +432,7 @@
       transition: color 0.25s var(--ease);
     }
 
-    .engage__card h3 {
+    .engage__card h4 {
       margin: 0;
       font-family: var(--font-serif);
       font-size: clamp(1.4rem, 2.2vw, 1.9rem);
@@ -342,8 +443,8 @@
 
     .engage__card:hover .engage__tag,
     .engage__card:focus-within .engage__tag,
-    .engage__card:hover h3,
-    .engage__card:focus-within h3 {
+    .engage__card:hover h4,
+    .engage__card:focus-within h4 {
       color: var(--accent-strong);
     }
 
@@ -440,28 +541,6 @@
         grid-template-columns: 1fr;
       }
     }
-
-    /* Keep the six-link nav on one line on small laptops */
-    @media (min-width: 900px) and (max-width: 1120px) {
-      .brand__tag {
-        display: none;
-      }
-
-      .nav__list {
-        gap: 0.5rem;
-      }
-
-      .nav__link {
-        font-size: 0.7rem;
-        letter-spacing: 0.03em;
-      }
-
-      .nav__cta .btn {
-        padding-inline: 0.7rem;
-        font-size: 0.66rem;
-        white-space: nowrap;
-      }
-    }
   </style>
 </head>
 
@@ -488,10 +567,10 @@
         <ul class="nav__list">
           <li><a class="nav__link" href="#services">What we do</a></li>
           <li><a class="nav__link" href="#niche">Niche services</a></li>
-          <li><a class="nav__link" href="#process">Our process</a></li>
-          <li><a class="nav__link" href="#engagements">Engagements</a></li>
+          <li><a class="nav__link" href="#process">Process &amp; engagements</a></li>
           <li><a class="nav__link" href="#about">Who we are</a></li>
           <li><a class="nav__link" href="#faq">FAQs</a></li>
+          <li><a class="nav__link" href="../budget-and-resource-calculator.html">Budget estimator</a></li>
           <li class="nav__cta">
             <a class="btn btn--primary btn--sm"
               href="https://wa.me/919789330590?text=Hi%20Culfusion%2C%20I%27d%20like%20to%20book%20a%20free%2015-min%20discovery%20call."
@@ -514,6 +593,13 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero__inner">
         <div class="hero__content">
+          <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Locations</span>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Bangalore</span>
+          </nav>
           <p class="eyebrow reveal">Culinary × Fusion · Bangalore</p>
           <h1 id="hero-title" class="reveal" style="--delay: .05s">Scale your food concept into <em>Bangalore’s next big success story</em>.</h1>
           <p class="hero__lead reveal" style="--delay: .1s">Specialised consulting for the city’s high-growth cafés, cloud kitchens and restaurants — from data-driven recipe development to a seamless grand opening, we engineer your success.</p>
@@ -529,6 +615,7 @@
               </svg>
             </a>
             <a class="btn btn--outline-light" href="#services">Explore what we do</a>
+            <a class="btn btn--outline-light" href="../budget-and-resource-calculator.html">Try out our budget estimator</a>
           </div>
 
           <ul class="hero__tags reveal" style="--delay: .2s" aria-label="Ventures we support in Bangalore">
@@ -544,26 +631,148 @@
         <div class="hero__visual reveal" style="--delay: .12s">
           <div class="hero__frame">
             <div class="hero__frame-body">
-              <div class="hero__culinary" aria-hidden="true">
-                <svg class="hero__cloche" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path class="steam steam--1" d="M42 26 C38 19, 46 13, 42 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                  <path class="steam steam--2" d="M60 22 C56 14, 65 9, 60 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-                  <path class="steam steam--3" d="M78 26 C74 19, 82 13, 78 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                  <g class="cloche-lid">
-                    <circle cx="60" cy="30" r="3.5" stroke="currentColor" stroke-width="1.8" />
-                    <path d="M24 58 C24 40, 40 33, 60 33 C80 33, 96 40, 96 58 Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
-                    <path d="M36 47 C41 41, 49 38, 56 38" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.55" />
+              <div class="hero__culinary hero__culinary--journey" aria-hidden="true">
+                <svg class="hero__journey" viewBox="0 0 184 114" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- PHASE 1: IDEA (Filament Bulb Spark + Concept Sketchpad) -->
+                  <g class="j-phase j-phase--1">
+                    <path d="M40 42 C40 24, 66 24, 66 42 C66 50, 60 54, 60 61 H46 C46 54, 40 50, 40 42 Z" stroke="#f5c38a" stroke-width="1.8" stroke-linejoin="round" />
+                    <path d="M48 47 L51 39 L53 44 L55 39 L58 47" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="47" y1="65" x2="59" y2="65" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    <line x1="49" y1="69" x2="57" y2="69" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    <line class="j-bulb-ray" x1="53" y1="14" x2="53" y2="21" stroke="#f5c38a" stroke-width="1.4" stroke-linecap="round" />
+                    <line class="j-bulb-ray" x1="30" y1="24" x2="36" y2="29" stroke="#f5c38a" stroke-width="1.4" stroke-linecap="round" />
+                    <line class="j-bulb-ray" x1="76" y1="24" x2="70" y2="29" stroke="#f5c38a" stroke-width="1.4" stroke-linecap="round" />
+                    <line class="j-bulb-ray" x1="25" y1="42" x2="32" y2="42" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.75" />
+                    <rect x="86" y="21" width="68" height="54" stroke="currentColor" stroke-width="1.5" />
+                    <line x1="86" y1="30" x2="154" y2="30" stroke="currentColor" stroke-width="1" opacity="0.45" />
+                    <circle cx="93" cy="25.5" r="1.4" fill="#f5c38a" />
+                    <circle class="j-sketch-line" cx="106" cy="46" r="9.5" stroke="#f5c38a" stroke-width="1.4" />
+                    <circle class="j-sketch-line" cx="106" cy="46" r="4.5" stroke="currentColor" stroke-width="1" opacity="0.7" />
+                    <line class="j-sketch-line" x1="122" y1="40" x2="146" y2="40" stroke="#f5c38a" stroke-width="1.4" stroke-linecap="round" />
+                    <line class="j-sketch-line" x1="122" y1="47" x2="144" y2="47" stroke="currentColor" stroke-width="1.2" opacity="0.75" stroke-linecap="round" />
+                    <line class="j-sketch-line" x1="94" y1="64" x2="146" y2="64" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.65" />
+                    <text x="92" y="13" text-anchor="middle" fill="#f5c38a" font-family="Raleway, sans-serif" font-size="6.5" font-weight="700" letter-spacing="1.8">01 · IDEA &amp; CONCEPT</text>
                   </g>
-                  <line class="cloche-plate" x1="14" y1="63" x2="106" y2="63" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                  <line class="cloche-plate-sub" x1="28" y1="68" x2="92" y2="68" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45" />
+
+                  <!-- PHASE 2: DESIGN (Brand Crest Folio, Menu Engineering & Drafting Tool) -->
+                  <g class="j-phase j-phase--2">
+                    <rect class="j-design-stroke" x="28" y="21" width="128" height="56" stroke="currentColor" stroke-width="1.6" />
+                    <line class="j-design-stroke" x1="92" y1="21" x2="92" y2="77" stroke="currentColor" stroke-width="1.4" />
+                    <circle class="j-design-stroke" cx="60" cy="41" r="11" stroke="#f5c38a" stroke-width="1.5" />
+                    <polygon class="j-design-stroke" points="60,34 62,39 67,39 63,42 64,47 60,44 56,47 57,42 53,39 58,39" stroke="currentColor" stroke-width="1" />
+                    <line class="j-design-stroke" x1="40" y1="59" x2="80" y2="59" stroke="#f5c38a" stroke-width="1.4" stroke-linecap="round" />
+                    <line class="j-design-stroke" x1="46" y1="66" x2="74" y2="66" stroke="currentColor" stroke-width="1.1" opacity="0.65" stroke-linecap="round" />
+                    <line class="j-design-stroke" x1="100" y1="30" x2="128" y2="30" stroke="#f5c38a" stroke-width="1.4" stroke-linecap="round" />
+                    <line class="j-design-stroke" x1="134" y1="30" x2="146" y2="30" stroke="#f5c38a" stroke-width="1.4" stroke-linecap="round" />
+                    <line class="j-design-stroke" x1="100" y1="39" x2="124" y2="39" stroke="currentColor" stroke-width="1.2" opacity="0.7" stroke-linecap="round" />
+                    <line class="j-design-stroke" x1="134" y1="39" x2="146" y2="39" stroke="currentColor" stroke-width="1.2" opacity="0.7" stroke-linecap="round" />
+                    <line class="j-design-stroke" x1="100" y1="48" x2="126" y2="48" stroke="currentColor" stroke-width="1.2" opacity="0.7" stroke-linecap="round" />
+                    <polygon class="j-design-stroke" points="116,72 150,72 150,49" stroke="#f5c38a" stroke-width="1.4" stroke-linejoin="round" />
+                    <polygon points="129,68 145,68 145,57" stroke="currentColor" stroke-width="1" opacity="0.6" />
+                    <text x="92" y="13" text-anchor="middle" fill="#f5c38a" font-family="Raleway, sans-serif" font-size="6.5" font-weight="700" letter-spacing="1.8">02 · BRAND &amp; MENU DESIGN</text>
+                  </g>
+
+                  <!-- PHASE 3: RECIPE (Precision Culinary Gram Scale + Standardized Recipe Card) -->
+                  <g class="j-phase j-phase--3">
+                    <path d="M32 34 H76 L72 45 H36 Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <line x1="54" y1="45" x2="54" y2="51" stroke="#f5c38a" stroke-width="1.5" />
+                    <path d="M36 51 H72 L76 74 H32 Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                    <circle cx="54" cy="63" r="8" stroke="#f5c38a" stroke-width="1.4" />
+                    <line class="j-recipe-needle" x1="54" y1="63" x2="54" y2="56.5" stroke="#f5c38a" stroke-width="1.5" stroke-linecap="round" />
+                    <line x1="60" y1="34" x2="72" y2="21" stroke="#f5c38a" stroke-width="1.5" stroke-linecap="round" />
+                    <rect x="90" y="21" width="66" height="54" stroke="currentColor" stroke-width="1.6" />
+                    <line x1="96" y1="29" x2="148" y2="29" stroke="#f5c38a" stroke-width="1.4" stroke-linecap="round" />
+                    <line class="j-recipe-line" x1="96" y1="39" x2="138" y2="39" stroke="#f5c38a" stroke-width="1.5" stroke-linecap="round" />
+                    <line class="j-recipe-line" x1="96" y1="48" x2="146" y2="48" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    <line class="j-recipe-line" x1="96" y1="57" x2="130" y2="57" stroke="#f5c38a" stroke-width="1.4" stroke-linecap="round" />
+                    <line class="j-recipe-line" x1="96" y1="66" x2="142" y2="66" stroke="currentColor" stroke-width="1.2" opacity="0.7" stroke-linecap="round" />
+                    <text x="92" y="13" text-anchor="middle" fill="#f5c38a" font-family="Raleway, sans-serif" font-size="6.5" font-weight="700" letter-spacing="1.8">03 · RECIPE &amp; COSTING</text>
+                  </g>
+
+                  <!-- PHASE 4: KITCHEN SETUP (Detailed Commercial BOH Kitchen CAD Blueprint) -->
+                  <g class="j-phase j-phase--4">
+                    <path d="M22 25 V20 H27 M157 20 H162 V25 M22 73 V78 H27 M157 78 H162 V73" stroke="#f5c38a" stroke-width="1" opacity="0.55" />
+                    <path class="j-plan-wall" d="M28 22 H156 V76 H52 M28 76 V22" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                    <path class="j-plan-zone" d="M30 76 A 18 18 0 0 1 48 58 V76" stroke="#f5c38a" stroke-width="1.2" stroke-dasharray="3 2" />
+                    <rect class="j-plan-zone" x="34" y="27" width="46" height="17" stroke="#f5c38a" stroke-width="1.4" />
+                    <circle cx="44" cy="33" r="2.2" stroke="#f5c38a" stroke-width="1.1" />
+                    <circle cx="56" cy="33" r="2.2" stroke="#f5c38a" stroke-width="1.1" />
+                    <circle cx="44" cy="39" r="2.2" stroke="currentColor" stroke-width="1.1" opacity="0.7" />
+                    <circle cx="56" cy="39" r="2.2" stroke="currentColor" stroke-width="1.1" opacity="0.7" />
+                    <rect x="65" y="30" width="11" height="11" stroke="currentColor" stroke-width="1" opacity="0.75" />
+                    <rect class="j-plan-zone" x="88" y="27" width="62" height="17" stroke="currentColor" stroke-width="1.4" />
+                    <rect x="94" y="31" width="12" height="9" stroke="#f5c38a" stroke-width="1.1" />
+                    <rect x="110" y="31" width="12" height="9" stroke="#f5c38a" stroke-width="1.1" />
+                    <rect class="j-plan-zone" x="62" y="51" width="44" height="13" stroke="#f5c38a" stroke-width="1.4" />
+                    <line class="j-plan-zone" x1="114" y1="53" x2="150" y2="53" stroke="#f5c38a" stroke-width="1.6" stroke-dasharray="5 3" />
+                    <line class="j-plan-zone" x1="114" y1="62" x2="150" y2="62" stroke="currentColor" stroke-width="1.3" />
+                    <text x="92" y="13" text-anchor="middle" fill="#f5c38a" font-family="Raleway, sans-serif" font-size="6.5" font-weight="700" letter-spacing="1.8">04 · KITCHEN SETUP</text>
+                  </g>
+
+                  <!-- PHASE 5: STAFF TRAINING (Chef Toque + SOP Training Board + Checkmarks) -->
+                  <g class="j-phase j-phase--5">
+                    <g class="j-train-toque">
+                      <path d="M36 42 C30 42, 28 32, 36 30 C37 22, 46 19, 53 23 C60 19, 69 22, 70 30 C78 32, 76 42, 70 42 Z" stroke="#f5c38a" stroke-width="1.7" stroke-linejoin="round" />
+                      <rect x="37" y="42" width="32" height="10" stroke="currentColor" stroke-width="1.6" />
+                      <line x1="46" y1="30" x2="46" y2="39" stroke="currentColor" stroke-width="1" opacity="0.55" />
+                      <line x1="53" y1="28" x2="53" y2="39" stroke="currentColor" stroke-width="1" opacity="0.55" />
+                      <line x1="60" y1="30" x2="60" y2="39" stroke="currentColor" stroke-width="1" opacity="0.55" />
+                    </g>
+                    <line x1="30" y1="67" x2="78" y2="67" stroke="#f5c38a" stroke-width="1.7" stroke-linecap="round" />
+                    <path d="M39 67 C42 60, 66 60, 69 67" stroke="currentColor" stroke-width="1.4" />
+                    <circle cx="54" cy="59" r="2" fill="#f5c38a" />
+                    <rect x="94" y="22" width="60" height="53" stroke="currentColor" stroke-width="1.6" />
+                    <rect x="114" y="18" width="20" height="6" stroke="#f5c38a" stroke-width="1.3" />
+                    <path class="j-train-check" d="M103 35 L106 38 L112 32" stroke="#f5c38a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="117" y1="36" x2="145" y2="36" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    <path class="j-train-check j-train-check--2" d="M103 48 L106 51 L112 45" stroke="#f5c38a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="117" y1="49" x2="145" y2="49" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    <path class="j-train-check j-train-check--3" d="M103 61 L106 64 L112 58" stroke="#f5c38a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="117" y1="62" x2="141" y2="62" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    <text x="92" y="13" text-anchor="middle" fill="#f5c38a" font-family="Raleway, sans-serif" font-size="6.5" font-weight="700" letter-spacing="1.8">05 · STAFF TRAINING</text>
+                  </g>
+
+                  <!-- PHASE 6: OPERATIONS (Heated Pass, Lifting Cloche & Live KOT Order Flow) -->
+                  <g class="j-phase j-phase--6">
+                    <line x1="26" y1="21" x2="104" y2="21" stroke="currentColor" stroke-width="1.4" opacity="0.7" />
+                    <polygon points="48,22 34,42 62,42" fill="#f5c38a" opacity="0.12" />
+                    <polygon points="82,22 68,42 96,42" fill="#f5c38a" opacity="0.12" />
+                    <path class="anim-steam" d="M56 35 C53 29, 59 25, 56 19" stroke="#f5c38a" stroke-width="1.3" stroke-linecap="round" />
+                    <path class="anim-steam anim-steam--d1" d="M74 33 C71 27, 77 23, 74 17" stroke="#f5c38a" stroke-width="1.3" stroke-linecap="round" />
+                    <g class="j-ops-cloche">
+                      <circle cx="65" cy="38" r="2.8" stroke="#f5c38a" stroke-width="1.5" />
+                      <path d="M36 62 C36 46, 48 40, 65 40 C82 40, 94 46, 94 62 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                      <path d="M46 53 C50 48, 56 46, 62 46" stroke="currentColor" stroke-width="1.1" opacity="0.55" stroke-linecap="round" />
+                    </g>
+                    <line x1="26" y1="67" x2="104" y2="67" stroke="#f5c38a" stroke-width="2" stroke-linecap="round" />
+                    <line x1="36" y1="72" x2="94" y2="72" stroke="currentColor" stroke-width="1.1" opacity="0.45" stroke-linecap="round" />
+                    <rect x="114" y="23" width="42" height="49" stroke="currentColor" stroke-width="1.6" />
+                    <line x1="120" y1="31" x2="150" y2="31" stroke="#f5c38a" stroke-width="1.4" />
+                    <circle class="j-kot-dot" cx="123" cy="42" r="2.2" fill="#f5c38a" />
+                    <line x1="129" y1="42" x2="149" y2="42" stroke="currentColor" stroke-width="1.3" />
+                    <circle class="j-kot-dot j-kot-dot--2" cx="123" cy="52" r="2.2" fill="#f5c38a" />
+                    <line x1="129" y1="52" x2="149" y2="52" stroke="currentColor" stroke-width="1.3" />
+                    <circle class="j-kot-dot j-kot-dot--3" cx="123" cy="62" r="2.2" fill="#f5c38a" />
+                    <line x1="129" y1="62" x2="149" y2="62" stroke="currentColor" stroke-width="1.3" />
+                    <text x="92" y="13" text-anchor="middle" fill="#f5c38a" font-family="Raleway, sans-serif" font-size="6.5" font-weight="700" letter-spacing="1.8">06 · LIVE OPERATIONS</text>
+                  </g>
+
+                  <!-- Synchronized 6-Stop Bottom Pipeline Ruler -->
+                  <line x1="15" y1="92" x2="169" y2="92" stroke="currentColor" stroke-width="1.2" opacity="0.28" />
+                  <line class="j-rail-fill" x1="15" y1="92" x2="169" y2="92" stroke="#f5c38a" stroke-width="1.8" />
+                  <circle class="j-stop j-stop--1" cx="15" cy="92" r="3" stroke="#f5c38a" stroke-width="1.3" />
+                  <circle class="j-stop j-stop--2" cx="46" cy="92" r="3" stroke="#f5c38a" stroke-width="1.3" />
+                  <circle class="j-stop j-stop--3" cx="77" cy="92" r="3" stroke="#f5c38a" stroke-width="1.3" />
+                  <circle class="j-stop j-stop--4" cx="107" cy="92" r="3" stroke="#f5c38a" stroke-width="1.3" />
+                  <circle class="j-stop j-stop--5" cx="138" cy="92" r="3" stroke="#f5c38a" stroke-width="1.3" />
+                  <circle class="j-stop j-stop--6" cx="169" cy="92" r="3" stroke="#f5c38a" stroke-width="1.3" />
+                  <text x="15" y="106" text-anchor="middle" fill="currentColor" font-family="Raleway, sans-serif" font-size="5" font-weight="700" letter-spacing="0.6">IDEA</text>
+                  <text x="46" y="106" text-anchor="middle" fill="currentColor" font-family="Raleway, sans-serif" font-size="5" font-weight="700" letter-spacing="0.6">DESIGN</text>
+                  <text x="77" y="106" text-anchor="middle" fill="currentColor" font-family="Raleway, sans-serif" font-size="5" font-weight="700" letter-spacing="0.6">RECIPE</text>
+                  <text x="107" y="106" text-anchor="middle" fill="currentColor" font-family="Raleway, sans-serif" font-size="5" font-weight="700" letter-spacing="0.6">SETUP</text>
+                  <text x="138" y="106" text-anchor="middle" fill="currentColor" font-family="Raleway, sans-serif" font-size="5" font-weight="700" letter-spacing="0.6">TRAIN</text>
+                  <text x="169" y="106" text-anchor="middle" fill="currentColor" font-family="Raleway, sans-serif" font-size="5" font-weight="700" letter-spacing="0.6">OPS</text>
                 </svg>
-                <span class="hero__spices">
-                  <span class="spice spice--1"></span>
-                  <span class="spice spice--2"></span>
-                  <span class="spice spice--3"></span>
-                  <span class="spice spice--4"></span>
-                  <span class="spice spice--5"></span>
-                </span>
               </div>
               <img class="hero__logo" src="../static/img/Logopartial.png" width="1280" height="452"
                 alt="Culfusion food and beverage business consultants Bangalore" fetchpriority="high" decoding="async">
@@ -575,7 +784,7 @@
 
       <!-- Client logos — inside the hero so they share the first screen -->
       <section class="clients" id="clients" aria-labelledby="clients-title">
-        <h2 class="clients__label" id="clients-title">Trusted by founders &amp; brands across India</h2>
+        <h2 class="clients__label" id="clients-title">Trusted by founders &amp; brands across India &amp; globally</h2>
         <div class="marquee">
           <div class="marquee__track">
             <div class="marquee__group">
@@ -654,8 +863,8 @@
             <p class="proof__label">F&amp;B projects delivered</p>
           </div>
           <div class="proof__stat reveal">
-            <p class="proof__value">8</p>
-            <p class="proof__label">Cities served</p>
+            <p class="proof__value">12</p>
+            <p class="proof__label">India &amp; global markets</p>
           </div>
           <div class="proof__stat reveal">
             <p class="proof__value">6</p>
@@ -668,8 +877,35 @@
         </div>
         <p class="proof__clients reveal">Recent work with <strong>The Loupe Café</strong>, <strong>Only
             Grilled</strong>, <strong>Made In China</strong> and <strong>Aru Suvai Masala</strong>.</p>
-        <p class="proof__clients reveal">Based in Chennai, working on site across Mumbai, Bangalore, Delhi NCR,
-          Hyderabad, Pune, Kolkata and Kochi.</p>
+        <p class="proof__clients reveal">Based in Chennai — working on site across India and remotely with milestone on-site support for clients in the US, UK, Singapore and Europe.</p>
+      </div>
+    </section>
+
+    <!-- Local Market Snapshot -->
+    <section class="city-context" aria-labelledby="city-context-title">
+      <div class="container">
+        <div class="city-context__head reveal">
+          <p class="eyebrow">Local market intelligence · Bangalore</p>
+          <h2 id="city-context-title">Launching an F&amp;B business in Bangalore</h2>
+        </div>
+        <div class="city-context__grid">
+          <article class="city-context__card reveal">
+            <p class="city-context__tag">Key corridors</p>
+            <h3>Indiranagar, Koramangala, HSR, Whitefield & CBD</h3>
+            <p>Bangalore leads India’s craft coffee, brewpub and cloud-kitchen demand. Formats thrive on specialty beverage programs, all-day dining menus, and tech-corridor delivery throughput across East and South Bengaluru.</p>
+          </article>
+          <article class="city-context__card reveal">
+            <p class="city-context__tag">Local licensing</p>
+            <h3>BBMP Trade Licence, Karnataka FSSAI & CL-9</h3>
+            <p>Setups require Bruhat Bengaluru Mahanagara Palike (BBMP) Trade Licence, Karnataka FSSAI, Karnataka Fire & Emergency Services NOC, and Karnataka Excise (CL-9 / RVB) licensing for pubs and restobars.</p>
+          </article>
+          <article class="city-context__card reveal">
+            <p class="city-context__tag">Unit economics</p>
+            <h3>Specialty coffee & multi-brand kitchens</h3>
+            <p>Higher consumer willingness for artisanal cafés and regional dining pairs with competitive tech-park delivery economics; we model rent-to-revenue caps across high-street and residential pockets.</p>
+          </article>
+        </div>
+        <p class="city-context__cta reveal">Planning a Bangalore launch? Use our <a href="../budget-and-resource-calculator.html">interactive F&amp;B budget &amp; resource calculator</a> to model CapEx, staffing and licences.</p>
       </div>
     </section>
 
@@ -686,7 +922,7 @@
         <div class="cards">
           <article class="card reveal">
             <div class="card__media">
-              <img src="../static/img/01-cafes-bistros.jpg" width="1200" height="900" loading="lazy" decoding="async"
+              <img src="../static/img/01-cafes-bistros.webp" width="900" height="675" loading="lazy" decoding="async"
                 alt="Café and bistro interior in Bangalore — menu design, staff training and interior setup">
               <span class="card__index" aria-hidden="true">01</span>
             </div>
@@ -703,7 +939,7 @@
 
           <article class="card reveal">
             <div class="card__media">
-              <img src="../static/img/02-kiosks.jpg" width="1489" height="1117" loading="lazy" decoding="async"
+              <img src="../static/img/02-kiosks.webp" width="900" height="675" loading="lazy" decoding="async"
                 alt="Food kiosk in Bangalore — compact setup and operations management">
               <span class="card__index" aria-hidden="true">02</span>
             </div>
@@ -719,7 +955,7 @@
 
           <article class="card reveal">
             <div class="card__media">
-              <img src="../static/img/03-food-trucks.jpg" width="1200" height="800" loading="lazy" decoding="async"
+              <img src="../static/img/03-food-trucks.webp" width="900" height="600" loading="lazy" decoding="async"
                 alt="Food truck in Bangalore — mobile kitchen setup and menu planning">
               <span class="card__index" aria-hidden="true">03</span>
             </div>
@@ -735,7 +971,7 @@
 
           <article class="card reveal">
             <div class="card__media">
-              <img src="../static/img/04-pubs-restobars.jpg" width="1200" height="900" loading="lazy" decoding="async"
+              <img src="../static/img/04-pubs-restobars.webp" width="900" height="675" loading="lazy" decoding="async"
                 alt="Restobar in Bangalore — bar setup, mixology and licensing support">
               <span class="card__index" aria-hidden="true">04</span>
             </div>
@@ -751,7 +987,7 @@
 
           <article class="card reveal">
             <div class="card__media">
-              <img src="../static/img/05-dark-kitchens-takeaways.jpg" width="1200" height="811" loading="lazy" decoding="async"
+              <img src="../static/img/05-dark-kitchens-takeaways.webp" width="900" height="608" loading="lazy" decoding="async"
                 alt="Cloud kitchen in Bangalore — delivery business setup and packaging solutions">
               <span class="card__index" aria-hidden="true">05</span>
             </div>
@@ -767,7 +1003,7 @@
 
           <article class="card reveal">
             <div class="card__media">
-              <img src="../static/img/06-restaurants-diners.jpg" width="1200" height="800" loading="lazy" decoding="async"
+              <img src="../static/img/06-restaurants-diners.webp" width="900" height="600" loading="lazy" decoding="async"
                 alt="Restaurant in Bangalore — full-scale kitchen planning and staff training">
               <span class="card__index" aria-hidden="true">06</span>
             </div>
@@ -799,7 +1035,7 @@
         <div class="cards cards--4">
           <article class="card card--compact reveal">
             <div class="card__media">
-              <img src="../static/img/Pop ups.png" width="236" height="269" loading="lazy" decoding="async"
+              <img src="../static/img/pop-ups.webp" width="236" height="269" loading="lazy" decoding="async"
                 alt="Food pop-up event in Bangalore — culinary experience and event planning">
             </div>
             <div class="card__body">
@@ -814,7 +1050,7 @@
 
           <article class="card card--compact reveal">
             <div class="card__media">
-              <img src="../static/img/Recpies.jpg" width="500" height="569" loading="lazy" decoding="async"
+              <img src="../static/img/recipes.webp" width="500" height="569" loading="lazy" decoding="async"
                 alt="Recipe development and menu creation for food businesses in Bangalore">
             </div>
             <div class="card__body">
@@ -829,7 +1065,7 @@
 
           <article class="card card--compact reveal">
             <div class="card__media">
-              <img src="../static/img/Catering.png" width="235" height="269" loading="lazy" decoding="async"
+              <img src="../static/img/catering.webp" width="235" height="269" loading="lazy" decoding="async"
                 alt="Private event catering in Bangalore — bespoke menus and service planning">
             </div>
             <div class="card__body">
@@ -844,7 +1080,7 @@
 
           <article class="card card--compact reveal">
             <div class="card__media">
-              <img src="../static/img/Foodstyling.png" width="512" height="585" loading="lazy" decoding="async"
+              <img src="../static/img/foodstyling.webp" width="512" height="585" loading="lazy" decoding="async"
                 alt="Food styling and photography in Bangalore for advertising and packaging">
             </div>
             <div class="card__body">
@@ -860,13 +1096,13 @@
       </div>
     </section>
 
-    <!-- Process -->
+    <!-- Process & Engagements -->
     <section class="section" id="process" aria-labelledby="process-title">
       <div class="container">
         <header class="section__head reveal">
           <span class="section__no" aria-hidden="true">03</span>
-          <p class="eyebrow">Our process</p>
-          <h2 id="process-title">Your journey to success</h2>
+          <p class="eyebrow">Process &amp; engagements</p>
+          <h2 id="process-title">Your journey to launch — and how we work together</h2>
           <p>A clear, stage-by-stage path from the first idea to opening night in Bangalore — most launches take three to six months, depending on format and licensing.</p>
         </header>
 
@@ -943,52 +1179,48 @@
             <p>Marketing strategy, soft launch, and operations handover.</p>
           </li>
         </ol>
-      </div>
-    </section>
 
-    <!-- Engagements -->
-    <section class="section" id="engagements" aria-labelledby="engagements-title">
-      <div class="container">
-        <header class="section__head reveal">
-          <span class="section__no" aria-hidden="true">04</span>
-          <p class="eyebrow">How we work</p>
-          <h2 id="engagements-title">Three ways to work with a Culfusion consultant</h2>
-          <p>Start with a focused audit, hand over the full launch, or keep us on retainer once you are open.</p>
-        </header>
+        <div class="engage-block" id="engagements" aria-labelledby="engagements-title">
+          <div class="engage-block__head reveal">
+            <p class="eyebrow">How we work</p>
+            <h3 id="engagements-title" class="engage-block__title">Three ways to work with a Culfusion consultant</h3>
+            <p>Start with a focused audit, hand over the full launch, or keep us on retainer once you are open.</p>
+          </div>
 
-        <div class="engage__grid">
-          <article class="engage__card reveal">
-            <p class="engage__tag">01 · Launch audit</p>
-            <h3>Test the idea before you sign the lease</h3>
-            <ul class="engage__list">
-              <li>Concept and location review</li>
-              <li>Feasibility and budget model</li>
-              <li>Menu direction and price positioning</li>
-              <li>Licensing and opening roadmap</li>
-            </ul>
-          </article>
+          <div class="engage__grid">
+            <article class="engage__card reveal">
+              <p class="engage__tag">01 · Launch audit</p>
+              <h4>Test the idea before you sign the lease</h4>
+              <ul class="engage__list">
+                <li>Concept and location review</li>
+                <li>Feasibility and budget model</li>
+                <li>Menu direction and price positioning</li>
+                <li>Licensing and opening roadmap</li>
+              </ul>
+            </article>
 
-          <article class="engage__card reveal">
-            <p class="engage__tag">02 · Full launch</p>
-            <h3>From empty shell to opening night</h3>
-            <ul class="engage__list">
-              <li>Concept, brand and business plan</li>
-              <li>Commercial kitchen design and equipment list</li>
-              <li>Menu development, trials and costing</li>
-              <li>Hiring, SOPs, training and soft launch</li>
-            </ul>
-          </article>
+            <article class="engage__card reveal">
+              <p class="engage__tag">02 · Full launch</p>
+              <h4>From empty shell to opening night</h4>
+              <ul class="engage__list">
+                <li>Concept, brand and business plan</li>
+                <li>Commercial kitchen design and equipment list</li>
+                <li>Menu development, trials and costing</li>
+                <li>Hiring, SOPs, training and soft launch</li>
+              </ul>
+            </article>
 
-          <article class="engage__card reveal">
-            <p class="engage__tag">03 · Growth retainer</p>
-            <h3>Fix the numbers after you open</h3>
-            <ul class="engage__list">
-              <li>Menu engineering and food costing</li>
-              <li>Kitchen and service audits</li>
-              <li>SOPs, training and vendor review</li>
-              <li>Monthly operations review</li>
-            </ul>
-          </article>
+            <article class="engage__card reveal">
+              <p class="engage__tag">03 · Growth retainer</p>
+              <h4>Fix the numbers after you open</h4>
+              <ul class="engage__list">
+                <li>Menu engineering and food costing</li>
+                <li>Kitchen and service audits</li>
+                <li>SOPs, training and vendor review</li>
+                <li>Monthly operations review</li>
+              </ul>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -997,7 +1229,7 @@
     <section class="section section--dark" id="about" aria-labelledby="about-title">
       <div class="container">
         <header class="section__head reveal">
-          <span class="section__no" aria-hidden="true">05</span>
+          <span class="section__no" aria-hidden="true">04</span>
           <p class="eyebrow eyebrow--light">Who we are</p>
           <h2 id="about-title">Two brands, one obsession with food</h2>
           <p>A consultancy and a community — built to help food businesses in Bangalore launch well and grow with
@@ -1064,58 +1296,48 @@
     <section class="section section--tint" id="faq" aria-labelledby="faq-title">
       <div class="container">
         <header class="section__head reveal">
-          <span class="section__no" aria-hidden="true">06</span>
+          <span class="section__no" aria-hidden="true">05</span>
           <p class="eyebrow">Questions</p>
           <h2 id="faq-title">Restaurant consulting, answered</h2>
           <p>The questions founders ask before they book a discovery call.</p>
         </header>
 
-        <div class="faq reveal">
+                <div class="faq reveal">
           <details class="faq__item">
-            <summary>What does a restaurant consultant do?</summary>
-            <p>A restaurant consultant plans and de-risks a food business: concept and location review, feasibility and
-              budgeting, kitchen layout, menu development and costing, staffing and SOPs, licensing guidance, and
-              launch support. Culfusion works across cafés, cloud kitchens, restaurants, food trucks, kiosks and
-              restobars.</p>
+            <summary>How do BBMP trade licences and excise rules affect a Bangalore launch?</summary>
+            <p>BBMP Trade Licence zoning, Karnataka Fire NOC inspection, and Karnataka Excise (CL-9) distance rules dictate site selection before lease signing. We validate zoning and compliance during our pre-lease Launch Audit.</p>
           </details>
 
           <details class="faq__item">
-            <summary>How much does it cost to set up a restaurant or cloud kitchen in India?</summary>
-            <p>Setup cost depends on format, city, size and whether you lease or buy equipment. A cloud kitchen needs
-              far less capital than a dine-in restaurant. We build a line-item budget during business planning and
-              recommend a scope that fits your investment. Consulting fees are quoted per project.</p>
+            <summary>How much does it cost to set up a restaurant, café or cloud kitchen in Bangalore?</summary>
+            <p>Setup capital in Bangalore depends on format, micro-market (e.g. Indiranagar or Koramangala vs. residential pockets), seating size and equipment choices. Cloud kitchens require significantly less CapEx than full-service cafés or brewpubs. We build a line-item INR budget during business planning. You can also check directional ranges in our <a href="../budget-and-resource-calculator.html?region=domestic&city=bangalore">Bangalore budget &amp; resource estimator</a>.</p>
           </details>
 
           <details class="faq__item">
-            <summary>How long does it take to open a restaurant?</summary>
-            <p>Most launches take three to six months from concept to opening. Licensing, civil work and equipment lead
-              times drive the schedule; a cloud kitchen usually moves faster than a full dine-in restaurant.</p>
+            <summary>How long does it take to open a restaurant or café in Bangalore?</summary>
+            <p>Most Bangalore launches take three to six months from concept to opening. BBMP trade licensing, fire NOC, civil/exhaust works and equipment lead times drive the schedule; cloud kitchens typically launch faster.</p>
           </details>
 
           <details class="faq__item">
-            <summary>Which licences does a food business need in India?</summary>
-            <p>At minimum: FSSAI registration or licence, shop and establishment or trade licence, GST registration,
-              and a fire NOC where required. Pubs and restobars also need excise approval for alcohol, and outdoor
-              signage may need local permission. Requirements vary by state and municipality.</p>
+            <summary>Do you work on-site in Bangalore?</summary>
+            <p>Yes. We provide on-site kitchen layout reviews, food trials, staff training and launch support across Bangalore — alongside remote planning, CAD design and recipe costing from our Chennai HQ.</p>
           </details>
 
           <details class="faq__item">
-            <summary>Do you work in my city or remotely?</summary>
-            <p>Culfusion works on site in Chennai and across Mumbai, Bangalore, Delhi NCR, Hyderabad, Pune, Kolkata and
-              Kochi, and remotely elsewhere in India. Kitchen design, menu development, costing and training can be
-              delivered remotely, with site visits at key milestones.</p>
+            <summary>What does a restaurant consultant do for a Bangalore launch?</summary>
+            <p>A restaurant consultant plans and de-risks your Bangalore food business: concept and micro-market review (Indiranagar, Koramangala, HSR Layout, Whitefield and CBD), feasibility and budgeting, commercial kitchen layout, menu development and costing, staffing and SOPs, local licensing guidance, and launch support.</p>
           </details>
 
           <details class="faq__item">
             <summary>What happens on the free discovery call?</summary>
-            <p>A 15-minute WhatsApp or phone call. You share your city, format, stage and budget range; we outline the
-              likely scope, timeline and next steps. There is no obligation to engage.</p>
+            <p>A 15-minute WhatsApp or phone call. You share your Bangalore target area, format, stage and budget range; we outline the likely scope, timeline and next steps. There is no obligation to engage.</p>
           </details>
         </div>
 
         <p class="engage__note"><a class="btn btn--primary btn--sm"
             href="https://wa.me/919789330590?text=Hi%20Culfusion%2C%20I%27d%20like%20to%20book%20a%20free%2015-min%20discovery%20call."
-            target="_blank" rel="noopener">Book a free 15-min call</a></p>
+            target="_blank" rel="noopener">Book a free 15-min call</a>
+          <a class="btn btn--ghost btn--sm" href="../budget-and-resource-calculator.html" style="margin-left: 0.6rem;">Try out our budget estimator</a></p>
       </div>
     </section>
   </main>
@@ -1126,8 +1348,7 @@
       <div class="footer__brand">
         <img src="../static/img/Logopartial.png" width="1280" height="452" loading="lazy" decoding="async"
           alt="Culfusion logo">
-        <p>India’s restaurant and food consulting firm — helping hospitality founders in Bangalore move from concept to
-          a business that works.</p>
+        <p>Restaurant and food business consultants — helping hospitality founders in Bangalore and across India, the US, UK, Singapore and Europe move from concept to a business that works.</p>
       </div>
 
       <nav aria-labelledby="footer-explore">
@@ -1135,15 +1356,16 @@
         <ul class="footer__list">
           <li><a href="#services">What we do</a></li>
           <li><a href="#niche">Niche services</a></li>
-          <li><a href="#process">Our process</a></li>
-          <li><a href="#engagements">Engagements</a></li>
+          <li><a href="#process">Process &amp; engagements</a></li>
           <li><a href="#about">Who we are</a></li>
           <li><a href="#faq">FAQs</a></li>
+          <li><a href="../budget-and-resource-calculator.html">Budget estimator</a></li>
         </ul>
       </nav>
 
       <nav aria-labelledby="footer-locations">
         <h2 class="footer__heading" id="footer-locations">Locations</h2>
+        <p class="footer__sublabel">Domestic · India</p>
         <div class="footer__locations">
           <a href="mumbai.html">Mumbai</a>
           <a href="bangalore.html" aria-current="page">Bangalore</a>
@@ -1153,6 +1375,13 @@
           <a href="pune.html">Pune</a>
           <a href="kolkata.html">Kolkata</a>
           <a href="kochi.html">Kochi</a>
+        </div>
+        <p class="footer__sublabel">Global</p>
+        <div class="footer__locations">
+          <a href="us.html">United States</a>
+          <a href="uk.html">United Kingdom</a>
+          <a href="singapore.html">Singapore</a>
+          <a href="europe.html">Europe</a>
         </div>
       </nav>
 
@@ -1231,7 +1460,7 @@
       var toggle = document.querySelector('.nav-toggle');
       var nav = document.getElementById('primary-nav');
       var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__link'));
-      var desktop = window.matchMedia('(min-width: 900px)');
+      var desktop = window.matchMedia('(min-width: 1121px)');
 
       /* --- Mobile navigation --- */
       function setNav(open) {
@@ -1309,7 +1538,9 @@
         }, { rootMargin: '-40% 0px -55% 0px' });
 
         navLinks.forEach(function (link) {
-          var section = document.querySelector(link.getAttribute('href'));
+          var href = link.getAttribute('href');
+          if (!href || href.charAt(0) !== '#') return;
+          var section = document.querySelector(href);
           if (section) sectionObserver.observe(section);
         });
 

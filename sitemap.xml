@@ -4,57 +4,92 @@
    <!-- Main Page -->
    <url>
       <loc>https://www.culfusion.com/</loc>
-      <lastmod>2026-01-01</lastmod>
+      <lastmod>2026-11-29</lastmod>
       <changefreq>weekly</changefreq>
       <priority>1.0</priority>
    </url>
 
+   <!-- Interactive Planning Tool -->
+   <url>
+      <loc>https://www.culfusion.com/budget-and-resource-calculator.html</loc>
+      <lastmod>2026-11-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.9</priority>
+   </url>
+
    <!-- City Landing Pages -->
    <url>
-      <loc>https://www.culfusion.com/location/mumbai</loc>
-      <lastmod>2026-01-01</lastmod>
+      <loc>https://www.culfusion.com/location/mumbai.html</loc>
+      <lastmod>2026-11-29</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
    </url>
    <url>
-      <loc>https://www.culfusion.com/location/bangalore</loc>
-      <lastmod>2026-01-01</lastmod>
+      <loc>https://www.culfusion.com/location/bangalore.html</loc>
+      <lastmod>2026-11-29</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
    </url>
    <url>
-      <loc>https://www.culfusion.com/location/delhi</loc>
-      <lastmod>2026-01-01</lastmod>
+      <loc>https://www.culfusion.com/location/delhi.html</loc>
+      <lastmod>2026-11-29</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
    </url>
    <url>
-      <loc>https://www.culfusion.com/location/chennai</loc>
-      <lastmod>2026-01-01</lastmod>
+      <loc>https://www.culfusion.com/location/chennai.html</loc>
+      <lastmod>2026-11-29</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
    </url>
    <url>
-      <loc>https://www.culfusion.com/location/hyderabad</loc>
-      <lastmod>2026-01-01</lastmod>
+      <loc>https://www.culfusion.com/location/hyderabad.html</loc>
+      <lastmod>2026-11-29</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
    </url>
    <url>
-      <loc>https://www.culfusion.com/location/pune</loc>
-      <lastmod>2026-01-01</lastmod>
+      <loc>https://www.culfusion.com/location/pune.html</loc>
+      <lastmod>2026-11-29</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
    </url>
    <url>
-      <loc>https://www.culfusion.com/location/kolkata</loc>
-      <lastmod>2026-01-01</lastmod>
+      <loc>https://www.culfusion.com/location/kolkata.html</loc>
+      <lastmod>2026-11-29</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
    </url>
    <url>
-      <loc>https://www.culfusion.com/location/kochi</loc>
-      <lastmod>2026-11-28</lastmod>
+      <loc>https://www.culfusion.com/location/kochi.html</loc>
+      <lastmod>2026-11-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+   </url>
+
+
+   <!-- International Landing Pages -->
+   <url>
+      <loc>https://www.culfusion.com/location/us.html</loc>
+      <lastmod>2026-11-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+   </url>
+   <url>
+      <loc>https://www.culfusion.com/location/uk.html</loc>
+      <lastmod>2026-11-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+   </url>
+   <url>
+      <loc>https://www.culfusion.com/location/singapore.html</loc>
+      <lastmod>2026-11-29</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+   </url>
+   <url>
+      <loc>https://www.culfusion.com/location/europe.html</loc>
+      <lastmod>2026-11-29</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
    </url>

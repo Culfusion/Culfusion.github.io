@@ -3,8 +3,9 @@
 This document captures the visual language of the live homepage (`index.html`) so the same design can be applied to city pages or sister sites.
 
 **Reference implementation**
-- Page: `index.html` (including inline additions for `.proof`, `.engage__grid`, and `.faq`)
+- Page: `index.html` (plus inline layout rules for `.proof`, `.engage-block`, `.engage__grid`, and `.faq`)
 - Stylesheet: `static/css/home-v2.css`
+- Companion tools & city pages: `budget-and-resource-calculator.html` and `location/*.html` (8 cities)
 
 `static/css/home-v2.css` and the inline component rules in `index.html` are the source of truth for exact values. This guide explains the rules, the reusable patterns, and the reasoning behind them.
 
@@ -49,9 +50,9 @@ Do not use translucent white fills for cards, chips, or panels on dark sections.
 
 ### 1.5 Editorial typography
 Three type roles, used consistently:
-- **Jamel** — display serif for the hero headline and oversized section numbers.
-- **Cormorant Garamond** — serif for section headings, card titles, and lead paragraphs.
-- **Raleway** — sans-serif for body copy, buttons, labels, and navigation.
+- **Jamel** — display face reserved for hero H1 headlines, oversized section/step numerals, and ASCII KPI counters.
+- **Cormorant Garamond** — serif for section and sub-section headings, estimator H1 & INR totals, card titles, and lead paragraphs.
+- **Raleway** — sans-serif for body copy, buttons, labels, FAQs, form controls, and navigation.
 
 ### 1.6 Hairline structure
 Structure comes from **1px rules and grids**, not heavy shadows or rounded containers. The service cards and process steps are flush grids separated by 1px lines.
@@ -78,25 +79,27 @@ Semantic landmarks, visible focus states, a skip link, labelled sections, keyboa
 ### 2.1 Core files
 | File | Purpose |
 |---|---|
-| `index.html` | Live homepage structure, JSON-LD, inline `.proof`/`.engage`/`.faq` CSS, and inline behaviour |
+| `index.html` | Live homepage structure, JSON-LD, inline `.proof`/`.engage-block`/`.engage`/`.faq` CSS, and inline behaviour |
 | `static/css/home-v2.css` | Core design-system stylesheet |
+| `budget-and-resource-calculator.html` | Single-section F&amp;B budget &amp; resource estimator |
 | `static/font/Jamel.otf` | Display font |
 | Google Fonts | Cormorant Garamond + Raleway |
-| `location/*.html` | Eight city landing pages sharing the system |
+| `location/*.html` | Eight city landing pages sharing the full system + `.city-context` snapshot |
 
 ### 2.2 Background artwork
 | Asset | Used for |
 |---|---|
-| `static/img/White BG small.png` | Light and tinted sections (`#faq`), client strip, footer |
-| `static/img/design Background blueblack.png` | Hero and dark sections (`#niche`, `#about`) |
+| `static/img/white-bg-small.webp` | Light and tinted sections (`#faq`), client strip, footer |
+| `static/img/design-bg-blueblack.webp` | Hero and dark sections (`#niche`, `#about`) |
 
 ### 2.3 Brand and content imagery
 | Asset | Used for |
 |---|---|
 | `static/img/Logo.png` | Header brand mark |
+| `static/img/og-cover.png` | Open Graph / Twitter share banner (`1200×630`) |
 | `static/img/Logopartial.png` | White Culfusion wordmark (hero and footer) |
-| `static/img/01-cafes-bistros.jpg` … `static/img/06-restaurants-diners.jpg` | `#services` venture-format cards (landscape high-res JPEGs) |
-| `static/img/Pop ups.png`, `Recpies.jpg`, `Catering.png`, `Foodstyling.png` | `#niche` specialist-service cards |
+| `static/img/01-cafes-bistros.webp` … `static/img/06-restaurants-diners.webp` | `#services` venture-format cards (landscape high-res WebPs) |
+| `static/img/pop-ups.webp`, `recipes.webp`, `catering.webp`, `foodstyling.webp` | `#niche` specialist-service cards |
 | `static/img/Process_1.png`, `Process_2.png`, `Process_3_1.png`, `Process_4.png`, `Process_5.png`, `Process_6.png` | `#process` step icons |
 | `static/img/Text with logo and byline - white.png` | Culfusion community card |
 | `static/img/SantoCooks Logo 2 white.png` | SantoCooks founder card |
@@ -228,18 +231,19 @@ Copy this block into the new project or page. Keep the token names stable.
 
 | Role | Font | Typical use |
 |---|---|---|
-| Display | `--font-display` (Jamel) | Hero H1, oversized section numbers |
-| Serif | `--font-serif` (Cormorant Garamond) | Section H2, card H3, lead paragraphs |
-| Sans | `--font-sans` (Raleway) | Body, navigation, buttons, labels, footer |
+| Display | `--font-display` (Jamel) | Hero H1, `.section__no`, `.step__num`, ASCII `.proof__value` figures |
+| Serif | `--font-serif` (Cormorant Garamond) | Section H2, sub-section H3 (`.engage-block__title`, `.city-context__head h2`), `.calc-head h1`, `.calc-summary__total`, card headings (H3/H4), lead paragraphs |
+| Sans | `--font-sans` (Raleway) | Body, navigation, buttons, labels, FAQ accordion, form controls, footer |
 
 ### 4.3 Scale
 
 | Element | Size | Other rules |
 |---|---|---|
 | Hero H1 | `clamp(2.5rem, 5.6vw, 4.4rem)` | Jamel, weight 400, line-height 1.05 |
-| Section H2 | `clamp(2.1rem, 4.2vw, 3.4rem)` | Cormorant, weight 500, line-height 1.08 |
-| Section lead | `clamp(1.08rem, 1.4vw, 1.25rem)` | Cormorant, line-height 1.6 |
-| Card H3 | `clamp(1.35rem, 1.7vw, 1.6rem)` | Cormorant, weight 600 |
+| Section H2 / Estimator H1 | `clamp(2.1rem, 4.2vw, 3.4rem)` | Cormorant, weight 500, letter-spacing -0.01em, line-height 1.08 |
+| Sub-section heading | `clamp(1.75rem, 3vw, 2.5rem)` | Cormorant, weight 500, letter-spacing -0.01em, line-height 1.1 |
+| Section lead | `clamp(1.08rem, 1.4vw, 1.25rem)` | Cormorant, line-height 1.6, max-width 38rem |
+| Card H3 / H4 | `clamp(1.25rem, 1.7vw, 1.9rem)` | Cormorant, weight 600 |
 | Body | `1rem` | Raleway, line-height 1.65 |
 | Small body | `0.86rem`–`0.95rem` | Raleway, line-height 1.5–1.7 |
 | Eyebrow | `0.7rem` | Uppercase, 700, letter-spacing 0.24em |
@@ -252,7 +256,7 @@ Copy this block into the new project or page. Keep the token names stable.
 - Keep body copy at a comfortable measure: roughly `34rem`–`38rem`.
 - Uppercase labels always get tracking (`0.12em`–`0.24em`).
 - Do not set long paragraphs in Jamel or Cormorant.
-- Use the display font sparingly; it is a signature element, not a body font.
+- Reserve Jamel (`--font-display`) strictly for hero display titles and ASCII numerals — never for `₹` currency values (missing `U+20B9` glyph in `Jamel.otf`) or light section headings.
 
 ---
 
@@ -292,9 +296,9 @@ Copy this block into the new project or page. Keep the token names stable.
 | Breakpoint | Key changes |
 |---|---|
 | `max-height: 840px` and `min-width: 900px` | Compress hero so hero + client strip fit the first screen |
-| `min-width: 900px` and `max-width: 1120px` | Compact 6-link nav: hide `.brand__tag`, tighten `.nav__list` gap (`0.5rem`), shrink `.nav__link` (`0.7rem`) and `.nav__cta .btn` (`0.66rem`) |
+| `max-width: 1120px` | Header nav collapses to `.nav-toggle` hamburger menu drawer (matched by JS `min-width: 1121px`) |
 | `max-width: 1080px` | Cards become 2 columns; footer becomes 3 columns; contact row spans full width |
-| `max-width: 899px` | Mobile navigation; hero becomes 1 column; steps 2 columns; about 1 column |
+| `max-width: 899px` | Mobile header height (`68px`); hero becomes 1 column; `.city-context__grid` 1 column; steps 2 columns; about 1 column |
 | `max-width: 860px` | `.proof__grid` becomes 2 columns; `.engage__grid` becomes 1 column |
 | `max-width: 767px` | Hide brand tag and section numbers; cards 1 column; footer 2 columns |
 | `max-width: 600px` | Client strip label shrinks |
@@ -311,7 +315,7 @@ body {
   background-color: var(--paper);
   background-image:
     linear-gradient(rgba(248, 249, 251, 0.52), rgba(248, 249, 251, 0.52)),
-    url("../img/White BG small.png");
+    url("../img/white-bg-small.webp");
   background-size: auto, 620px;
   background-repeat: no-repeat, repeat;
   color: var(--text);
@@ -330,13 +334,13 @@ The `0.52` alpha is the readability knob:
   background-color: var(--paper-2);
   background-image:
     linear-gradient(rgba(241, 244, 247, 0.52), rgba(241, 244, 247, 0.52)),
-    url("../img/White BG small.png");
+    url("../img/white-bg-small.webp");
   background-size: auto, 560px;
   background-repeat: no-repeat, repeat;
 }
 ```
 
-`section--tint` is used on `#faq` (`06 · Questions`) for an alternate light rhythm separated by 1px top and bottom rules.
+`section--tint` is used on `#faq` (`05 · Questions`) for an alternate light rhythm separated by 1px top and bottom rules.
 
 ### 6.3 Dark section
 
@@ -349,7 +353,7 @@ The `0.52` alpha is the readability knob:
   background-color: var(--ink);
   background-image:
     linear-gradient(180deg, rgba(14, 33, 56, 0.86) 0%, rgba(12, 30, 52, 0.9) 55%, rgba(14, 33, 56, 0.88) 100%),
-    url("../img/design Background blueblack.png");
+    url("../img/design-bg-blueblack.webp");
   background-size: auto, 760px;
   background-repeat: no-repeat, repeat;
   color: var(--on-dark);
@@ -367,7 +371,7 @@ The hero uses the dark artwork plus a soft radial highlight:
   background-image:
     radial-gradient(110% 90% at 82% 4%, rgba(88, 148, 200, 0.32), transparent 56%),
     linear-gradient(180deg, rgba(12, 30, 52, 0.8) 0%, rgba(12, 30, 52, 0.86) 62%, rgba(12, 30, 52, 0.82) 100%),
-    url("../img/design Background blueblack.png");
+    url("../img/design-bg-blueblack.webp");
   background-size: auto, auto, 760px;
   background-repeat: no-repeat, no-repeat, repeat;
   color: var(--on-dark);
@@ -384,7 +388,7 @@ The hero also uses a second radial glow via `.hero::after`. Keep glows behind co
   background-color: var(--paper);
   background-image:
     linear-gradient(rgba(248, 249, 251, 0.52), rgba(248, 249, 251, 0.52)),
-    url("../img/White BG small.png");
+    url("../img/white-bg-small.webp");
   background-size: auto, 620px;
   background-repeat: no-repeat, repeat;
   color: var(--text);
@@ -435,10 +439,10 @@ Footer text:
       <ul class="nav__list">
         <li><a class="nav__link" href="#services">What we do</a></li>
         <li><a class="nav__link" href="#niche">Niche services</a></li>
-        <li><a class="nav__link" href="#process">Our process</a></li>
-        <li><a class="nav__link" href="#engagements">Engagements</a></li>
+        <li><a class="nav__link" href="#process">Process &amp; engagements</a></li>
         <li><a class="nav__link" href="#about">Who we are</a></li>
         <li><a class="nav__link" href="#faq">FAQs</a></li>
+        <li><a class="nav__link" href="budget-and-resource-calculator.html">Budget estimator</a></li>
         <li class="nav__cta">
           <a class="btn btn--primary btn--sm"
             href="https://wa.me/919789330590?text=Hi%20Culfusion%2C%20I%27d%20like%20to%20book%20a%20free%2015-min%20discovery%20call."
@@ -651,7 +655,7 @@ The card grid is a **flush 1px-ruled grid**, not a set of floating cards.
 <div class="cards">
   <article class="card reveal">
     <div class="card__media">
-      <img src="static/img/01-cafes-bistros.jpg" width="1200" height="900"
+      <img src="static/img/01-cafes-bistros.webp" width="900" height="675"
         alt="Café and bistro interior — menu design, staff training and interior setup"
         loading="lazy" decoding="async">
       <span class="card__index" aria-hidden="true">01</span>
@@ -883,7 +887,7 @@ The about section is dark and uses two opaque cards side by side.
   color: #fff;
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 2.2vw, 1.9rem);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .about__card p {
@@ -943,7 +947,7 @@ The client strip lives inside the hero so it shares the first screen. It is a li
   background-color: var(--paper);
   background-image:
     linear-gradient(rgba(248, 249, 251, 0.52), rgba(248, 249, 251, 0.52)),
-    url("../img/White BG small.png");
+    url("../img/white-bg-small.webp");
   background-size: auto, 560px;
 }
 
@@ -1079,7 +1083,7 @@ The footer uses the **light theme**, even though the section above it is dark. T
   background-color: var(--paper);
   background-image:
     linear-gradient(rgba(248, 249, 251, 0.52), rgba(248, 249, 251, 0.52)),
-    url("../img/White BG small.png");
+    url("../img/white-bg-small.webp");
   background-size: auto, 620px;
   background-repeat: no-repeat, repeat;
   color: var(--text);
@@ -1174,11 +1178,28 @@ Added directly beneath the hero/client strip in `index.html`. A compact dark sta
 
 ---
 
-### 7.10 Engagements grid (`#engagements`, `.engage__grid`)
+### 7.10 Process &amp; engagements (`#process`, `.engage-block`, `.engage__grid`)
 
-Section `04 · How we work` uses a 3-column 1px-ruled grid (`--line`) of `.engage__card` panels (`--surface`) with a tracked uppercase tag (`.engage__tag`), Cormorant Garamond heading, and 6px square `--accent` list bullets (`.engage__list`).
+Process and Engagements share section `03 · Process & engagements`: the 6-stage `.steps` grid is followed by `<div class="engage-block" id="engagements">` separated by a `1px solid var(--line)` top hairline rule, a serif subheading (`.engage-block__title`), and a 3-column 1px-ruled grid (`--line`) of `.engage__card` panels (`--surface`) with a tracked uppercase tag (`.engage__tag`), Cormorant Garamond `<h4>` heading, and 6px square `--accent` list bullets (`.engage__list`).
 
 ```css
+.engage-block {
+  margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.engage-block__title {
+  max-width: 30ch;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--text);
+}
+
 .engage__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1230,7 +1251,7 @@ Section `04 · How we work` uses a 3-column 1px-ruled grid (`--line`) of `.engag
   transition: color 0.25s var(--ease);
 }
 
-.engage__card h3 {
+.engage__card h4 {
   margin: 0;
   font-family: var(--font-serif);
   font-size: clamp(1.4rem, 2.2vw, 1.9rem);
@@ -1241,8 +1262,8 @@ Section `04 · How we work` uses a 3-column 1px-ruled grid (`--line`) of `.engag
 
 .engage__card:hover .engage__tag,
 .engage__card:focus-within .engage__tag,
-.engage__card:hover h3,
-.engage__card:focus-within h3 {
+.engage__card:hover h4,
+.engage__card:focus-within h4 {
   color: var(--accent-strong);
 }
 
@@ -1282,7 +1303,7 @@ Section `04 · How we work` uses a 3-column 1px-ruled grid (`--line`) of `.engag
 
 ### 7.11 FAQ accordion (`#faq`, `.faq`)
 
-Section `06 · Questions` uses `.section--tint` and a native `<details class="faq__item">` accordion (`max-width: 860px`) bounded by 1px `--line` rules, `+` / `–` toggle markers in `--accent`, and a trailing `.engage__note` CTA (`Book a free 15-min call`).
+Section `05 · Questions` uses `.section--tint` and a native `<details class="faq__item">` accordion (`max-width: 860px`) bounded by 1px `--line` rules, `+` / `–` toggle markers in `--accent`, and a trailing `.engage__note` CTA row (`Book a free 15-min call` + `Try out our budget estimator`).
 
 ```css
 .faq {
@@ -1321,6 +1342,13 @@ Section `06 · Questions` uses `.section--tint` and a native `<details class="fa
   content: "–";
 }
 ```
+
+### 7.12 Budget estimator (`budget-and-resource-calculator.html`)
+
+A standalone single-section planning tool framed cleanly with:
+- Minimal site header (`Home` + `Book a call` CTA only).
+- `.calc-head` without `.section__no` or top rule, using `.section__head` serif typography (`var(--font-serif)` H1 + serif lead paragraph).
+- Two-column `.calc-layout`: sharp interactive format & city/scale controls on the left (`1.2fr`), sticky dark-capped live `.calc-summary` panel on the right (`0.85fr`) with `var(--font-serif)` total range (`₹...`), KPI tiles (`Space`, `Team size`, `Launch window`), 4-segment breakdown bar, and WhatsApp consultation CTA, followed by `.calc-disclaimer`.
 
 ---
 
@@ -1499,7 +1527,7 @@ Keep page-specific layout (hero, unique grids) in a page stylesheet.
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050e1c">
+  <meta name="theme-color" content="#0c1e34">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="static/font/Jamel.otf" as="font" type="font/otf" crossorigin>
@@ -1552,10 +1580,11 @@ Keep page-specific layout (hero, unique grids) in a page stylesheet.
 
 ## 12. Known notes and maintenance
 
-- **Theme colour:** `index.html` sets `meta[name="theme-color"]` to `#050e1c` (deep navy chrome), while `--ink` in `home-v2.css` is `#0c1e34`.
-- **Inline component CSS:** `.proof`, `.engage__grid`, `.faq`, and the `900px–1120px` 6-link nav compression currently live in `<style>` in `index.html`; move them into `static/css/home-v2.css` if shared with other pages.
+- **Theme colour:** `index.html`, `budget-and-resource-calculator.html`, and all `location/*.html` pages set `meta[name="theme-color"]` to `#0c1e34` (matching `--ink`).
+- **Inline component CSS:** `.proof`, `.engage-block`, `.engage__grid`, `.engage__card`, and `.faq` currently live in `<style>` in `index.html` and `location/*.html`; move them into `static/css/home-v2.css` if consolidating further.
 - **Footer wordmark:** the source is white; keep the recolour filter unless the asset is replaced.
-- **`section--tint`:** used on `#faq` (`06 · Questions`) in `index.html`.
+- **`section--tint`:** used on `#faq` (`05 · Questions`) in `index.html` and all city pages.
+- **Observer hash guard:** `index.html` and `location/*.html` skip non-`#` `.nav__link` hrefs (`href.charAt(0) !== '#'` such as `budget-and-resource-calculator.html`) before calling `document.querySelector(href)` in the active-section observer.
 - **Contact numbers:** Book-a-call WhatsApp CTAs (`?text=...`) use `+91 9789330590` (`https://wa.me/919789330590`), while footer `tel:`, general footer WhatsApp, and JSON-LD `"telephone"` use `+91 63824 38585`.
 - **`.btn--light`:** defined in `home-v2.css` as an available utility even when no standalone dark CTA band is present.
 - **Anchor alignment:** the `section[id]` scroll-margin formula depends on `--section-y`. If you change the section padding, the anchor landing point stays balanced automatically.
