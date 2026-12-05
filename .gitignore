@@ -1,6 +1,7 @@
 # Project-specific ignores
 archive/
 AGENTS.md
+temp/
 
 # OS & file-system metadata
 .DS_Store
