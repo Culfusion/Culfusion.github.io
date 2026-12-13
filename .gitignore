@@ -20,6 +20,7 @@ desktop.ini
 *~
 *.bak
 *.tmp
+*.md
 
 # Environment variables & secrets
 .env

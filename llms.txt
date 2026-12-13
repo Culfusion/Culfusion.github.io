@@ -48,7 +48,14 @@ Cafes and bistros, cloud and dark kitchens, restaurants and diners, food trucks,
 
 ## Planning tools
 
-- [F&B Budget & Resource Estimator](https://www.culfusion.com/budget-and-resource-calculator.html): interactive directional estimator with a Domestic (India) and Global (US, UK, Singapore, Europe) toggle for indicative hospitality setup budget ranges, space sizing, team headcount, capital split and launch timeline across 6 formats (for initial discussion only; exact budgets depend on project-specific factors).
+- [F&B Budget & Resource Estimator](https://www.culfusion.com/tools/budget-and-resource-calculator.html): interactive directional estimator with a Domestic (India) and Global (US, UK, Singapore, Europe) toggle for indicative hospitality setup budget ranges, space sizing, team headcount, capital split and launch timeline across 6 formats (for initial discussion only; exact budgets depend on project-specific factors).
+- [F&B Setup Explorer](https://www.culfusion.com/tools/setup-explorer.html): interactive format and operational-zone breakdown across food trucks, cafés, kiosks, restobars, cloud kitchens and restaurants.
+
+## Store & resources
+
+- [Food and Beverage Setup Playbook](https://www.culfusion.com/store/playbook.html): upcoming launch playbook for hospitality founders.
+- [Commercial Recipes](https://www.culfusion.com/store/recipes.html): custom R&D studio and standardized commercial recipe sheets.
+- [Products We Use](https://www.culfusion.com/store/products-we-use.html): chef-recommended kitchen smallwares, thermometers, scales and coffee equipment.
 
 ## How to start
 

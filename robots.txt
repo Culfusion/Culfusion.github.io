@@ -8,10 +8,10 @@ Allow: /
 # Sitemap location
 Sitemap: https://www.culfusion.com/sitemap.xml
 
-# Disallow crawling of fonts, archive backups, and animation scratch test
+# Disallow crawling of fonts, archive backups, and local scratch prototypes
 Disallow: /static/font/
 Disallow: /archive/
-Disallow: /animation-test.html
+Disallow: /temp/
 
 # Allow images to be indexed (important for image SEO)
 User-agent: Googlebot-Image
