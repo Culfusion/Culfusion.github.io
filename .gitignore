@@ -1,6 +1,7 @@
 # Project-specific ignores
 archive/
 AGENTS.md
+design-system.md
 temp/
 
 # OS & file-system metadata
@@ -20,7 +21,6 @@ desktop.ini
 *~
 *.bak
 *.tmp
-*.md
 
 # Environment variables & secrets
 .env
