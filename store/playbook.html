@@ -324,7 +324,7 @@
       margin: 0;
       padding: 0.45rem 0;
       opacity: 0;
-      visibility: hidden;
+      visibility: hidden; pointer-events: none;
       transform: translateY(6px);
       transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
       z-index: 90;
@@ -338,13 +338,16 @@
       top: -16px;
       height: 16px;
     }
-    .nav__item--has-menu:hover .nav__menu,
-    .nav__item--has-menu:focus-within .nav__menu,
     .nav__item--has-menu.is-open .nav__menu {
       opacity: 1;
-      visibility: visible;
+      visibility: visible; pointer-events: auto;
       transform: translateY(0);
     }
+    @media (min-width: 1121px) { .nav__item--has-menu:hover .nav__menu, .nav__item--has-menu:focus-within .nav__menu {
+      opacity: 1;
+      visibility: visible; pointer-events: auto;
+      transform: translateY(0);
+    } }
     .nav__menu a {
       display: block;
       padding: 0.58rem 1.05rem;
@@ -370,26 +373,7 @@
       text-transform: uppercase;
       color: var(--muted, #44525f);
     }
-    @media (max-width: 1120px) {
-      .nav__trigger { display: flex; width: 100%; justify-content: space-between; }
-      .nav__menu {
-        position: static;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-        box-shadow: none;
-        border: 0;
-        border-left: 2px solid var(--accent-bright, #a8cbe8);
-        background: transparent;
-        margin: 0.45rem 0 0.25rem 0.35rem;
-        padding: 0.1rem 0 0.1rem 0.75rem;
-      }
-      .nav__menu::before { display: none; }
-      .nav__menu a { color: #e2edf7; padding: 0.4rem 0.25rem; }
-      .nav__menu a:hover { background: transparent; color: #fff; border-left-color: transparent; }
-      .nav__menu-label { color: var(--accent-bright, #a8cbe8); padding: 0.35rem 0.25rem 0.15rem; }
-      .nav__caret { display: none; }
-    }
+    /* Mobile accordion drawer styles live in static/css/home-v2.css */
   </style>
 </head>
 <body id="top">
@@ -918,29 +902,70 @@
 
   <script>
     (function () {
-      var triggers = Array.prototype.slice.call(document.querySelectorAll('.nav__trigger'));
-      triggers.forEach(function (btn) {
+      var header = document.querySelector('.site-header');
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('primary-nav');
+
+      function closeDropdowns() {
+        document.querySelectorAll('.nav__item--has-menu.is-open').forEach(function (el) {
+          el.classList.remove('is-open');
+          var t = el.querySelector('.nav__trigger');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      function setNav(open) {
+        if (!header || !toggle) return;
+        header.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open) closeDropdowns();
+      }
+
+      if (toggle && header) {
+        toggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setNav(!header.classList.contains('is-open'));
+        });
+      }
+
+      document.querySelectorAll('.nav__trigger').forEach(function (btn) {
         btn.addEventListener('click', function (e) {
           e.stopPropagation();
           var item = btn.closest('.nav__item--has-menu');
+          if (!item) return;
           var isOpen = item.classList.contains('is-open');
-          document.querySelectorAll('.nav__item--has-menu.is-open').forEach(function (el) {
-            el.classList.remove('is-open');
-            var t = el.querySelector('.nav__trigger');
-            if (t) t.setAttribute('aria-expanded', 'false');
-          });
+          closeDropdowns();
           if (!isOpen) {
             item.classList.add('is-open');
             btn.setAttribute('aria-expanded', 'true');
           }
         });
       });
-      document.addEventListener('click', function () {
-        document.querySelectorAll('.nav__item--has-menu.is-open').forEach(function (el) {
-          el.classList.remove('is-open');
-          var t = el.querySelector('.nav__trigger');
-          if (t) t.setAttribute('aria-expanded', 'false');
+
+      if (nav) {
+        nav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            if (window.innerWidth <= 1120) setNav(false);
+          });
         });
+      }
+
+      document.addEventListener('click', function (e) {
+        if (header && !header.contains(e.target)) {
+          setNav(false);
+          closeDropdowns();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          setNav(false);
+          closeDropdowns();
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 1120) setNav(false);
       });
     })();
   </script>

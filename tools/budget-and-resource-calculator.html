@@ -541,6 +541,42 @@
       font-weight: 600;
     }
 
+    /* Mobile sticky live-estimate bar (hidden on desktop) */
+    .m-est-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      background: var(--ink);
+      color: #fff;
+      border-top: 2px solid var(--accent-bright);
+      padding: 0.65rem 0.9rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 -10px 28px rgba(5, 14, 28, 0.32);
+    }
+    .m-est-bar__info { min-width: 0; display: flex; flex-direction: column; gap: 0.08rem; }
+    .m-est-bar__lbl { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .m-est-bar__val { font-family: var(--font-serif); font-size: 1.32rem; font-weight: 600; line-height: 1.05; color: #fff; white-space: nowrap; }
+    .m-est-bar__btn {
+      flex: 0 0 auto;
+      appearance: none;
+      border: 1px solid var(--accent-bright);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0.52rem 0.85rem;
+      font: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
     @media (max-width: 1020px) {
       .calc-layout {
         grid-template-columns: minmax(0, 1fr);
@@ -548,15 +584,58 @@
 
       .calc-summary {
         position: static;
+        scroll-margin-top: calc(var(--header-h) + 1rem);
+      }
+
+      .m-est-bar {
+        display: flex;
+      }
+
+      .calc-section {
+        padding-bottom: 5.5rem;
       }
     }
 
     @media (max-width: 720px) {
-      .choice-grid,
-      .calc-fields,
-      .calc-summary__kpis {
+      .choice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .calc-fields {
         grid-template-columns: minmax(0, 1fr);
       }
+
+      .calc-summary__kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sub-hero { padding: 0.8rem 0 0.85rem; }
+      .sub-hero p { display: none; }
+      .sub-hero__row { gap: 0.65rem; }
+      .sub-hero h1 { font-size: 1.48rem; margin: 0; }
+      .hero-stat { padding: 0.4rem 0.6rem; }
+      .hero-stat__val { font-size: 0.76rem; }
+      .calc-section { padding-top: 1.15rem; padding-bottom: 5.75rem; }
+      .calc-controls { gap: 0.95rem; }
+      .calc-group__head { padding: 0.72rem 0.9rem; }
+      .calc-group__title { font-size: 1.14rem; }
+      .calc-fields { padding: 0.85rem; gap: 0.9rem; }
+      .seg-btn { padding: 0.6rem 0.5rem; font-size: 0.74rem; }
+      .loc-pills { gap: 0.38rem; padding: 0.8rem; }
+      .loc-pill { padding: 0.42rem 0.64rem; font-size: 0.75rem; }
+      .choice-btn { padding: 0.72rem 0.75rem; gap: 0.16rem; }
+      .choice-btn__name { font-size: 1.02rem; }
+      .choice-btn__meta { display: none; }
+      .calc-summary__top { padding: 1.15rem 1.05rem 1rem; }
+      .calc-kpi { padding: 0.65rem 0.45rem; }
+      .calc-kpi__val { font-size: 0.88rem; }
+      .calc-kpi__lbl { font-size: 0.58rem; }
+      .calc-breakdown { padding: 0.95rem 1.05rem; }
+      .calc-summary__actions { padding: 0 1.05rem 1.15rem; }
+      .calc-disclaimer { margin-top: 1.25rem; padding: 0.9rem 1rem; }
+      .calc-disclaimer p { font-size: 0.8rem; line-height: 1.48; }
     }
 
     /* Grouped Dropdown Nav */
@@ -574,19 +653,13 @@
     }
     .nav__caret { width: 11px; height: 11px; transition: transform 0.18s ease; }
     .nav__item--has-menu:hover .nav__caret, .nav__item--has-menu:focus-within .nav__caret, .nav__item--has-menu.is-open .nav__caret { transform: rotate(180deg); }
-    .nav__menu { position: absolute; top: calc(100% + 14px); left: 0; min-width: 210px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: 8px 8px 0 rgba(5,14,28,0.18); list-style: none; margin: 0; padding: 0.45rem 0; opacity: 0; visibility: hidden; transform: translateY(6px); transition: all 0.16s ease; z-index: 90; }
+    .nav__menu { position: absolute; top: calc(100% + 14px); left: 0; min-width: 210px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: 8px 8px 0 rgba(5,14,28,0.18); list-style: none; margin: 0; padding: 0.45rem 0; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(6px); transition: all 0.16s ease; z-index: 90; }
     .nav__menu::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
-    .nav__item--has-menu:hover .nav__menu, .nav__item--has-menu:focus-within .nav__menu, .nav__item--has-menu.is-open .nav__menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav__item--has-menu.is-open .nav__menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+    @media (min-width: 1121px) { .nav__item--has-menu:hover .nav__menu, .nav__item--has-menu:focus-within .nav__menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); } }
     .nav__menu a { display: block; padding: 0.55rem 1rem; font-size: 0.84rem; font-weight: 600; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; }
     .nav__menu a:hover, .nav__menu a[aria-current="page"] { background: var(--paper-2); border-left-color: var(--accent); color: var(--accent); }
-    @media (max-width: 1120px) {
-      .nav__trigger { display: flex; width: 100%; justify-content: space-between; }
-      .nav__menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; border-left: 2px solid var(--accent-bright, #a8cbe8); background: transparent; margin: 0.45rem 0 0.25rem 0.35rem; padding: 0.1rem 0 0.1rem 0.75rem; }
-      .nav__menu::before { display: none; }
-      .nav__menu a { color: #e2edf7; padding: 0.4rem 0.25rem; }
-      .nav__menu a:hover { background: transparent; color: #fff; border-left-color: transparent; }
-      .nav__caret { display: none; }
-    }
+    /* Mobile accordion drawer styles live in static/css/home-v2.css */
   </style>
 </head>
 
@@ -832,6 +905,14 @@
     </section>
 
   </main>
+
+  <div class="m-est-bar" aria-live="polite">
+    <div class="m-est-bar__info">
+      <span class="m-est-bar__lbl" id="m-est-lbl">Chennai · Cafés &amp; Bistros · Standard</span>
+      <span class="m-est-bar__val" id="m-est-val">₹21 L – ₹29 L</span>
+    </div>
+    <a class="m-est-bar__btn" href="#breakdown">Breakdown &darr;</a>
+  </div>
 
   <!-- Footer -->
   <footer class="site-footer" id="site-footer">
@@ -1166,6 +1247,8 @@
         locPills: document.getElementById('loc-pills'),
         summaryEyebrow: document.getElementById('summary-eyebrow'),
         summaryTitle: document.getElementById('summary-title'),
+        mEstLbl: document.getElementById('m-est-lbl'),
+        mEstVal: document.getElementById('m-est-val'),
         summarySub: document.getElementById('summary-sub'),
         kpiSpace: document.getElementById('kpi-space'),
         kpiTeam: document.getElementById('kpi-team'),
@@ -1251,6 +1334,8 @@
 
         el.summaryEyebrow.textContent = c.name + ' · ' + f.name + ' · ' + t.label;
         el.summaryTitle.textContent = rangeText;
+        if (el.mEstLbl) el.mEstLbl.textContent = c.name + ' · ' + f.name + ' · ' + t.label;
+        if (el.mEstVal) el.mEstVal.textContent = rangeText;
 
         el.kpiSpace.textContent = f.space[state.tier];
         el.kpiTeam.textContent = f.team[state.tier];
