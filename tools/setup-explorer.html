@@ -103,16 +103,20 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Raleway:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="../static/css/home-v2.css">
   <style>
-    .wrap-wide { width: min(1360px, 100% - 2.5rem); margin: 0 auto; }
+    .wrap-wide { width: min(1420px, 100% - 2.5rem); margin: 0 auto; }
 
-    /* Compact Sticky-Aware Header Band */
-    .sub-hero { background: var(--ink); color: var(--on-dark); padding: 1.25rem 0; border-bottom: 1px solid var(--line-dark-solid); }
-    .sub-hero__row { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-    .sub-hero__actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
-    .sub-hero .eyebrow { margin: 0 0 0.2rem; font-size: 0.68rem; color: var(--accent-bright); }
-    .sub-hero h1 { font-family: var(--font-serif); font-size: clamp(1.7rem, 2.8vw, 2.15rem); line-height: 1.05; margin: 0 0 0.3rem; color: #fff; }
+    /* Compact Subpage Hero with Live Format Specs */
+    .sub-hero { background: var(--ink); color: var(--on-dark); padding: 1.15rem 0 1.25rem; border-bottom: 1px solid var(--line-dark-solid); }
+    .sub-hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
+    .sub-hero .eyebrow { margin: 0 0 0.25rem; font-size: 0.68rem; color: var(--accent-bright); }
+    .sub-hero h1 { font-family: var(--font-serif); font-size: clamp(1.65rem, 2.7vw, 2.2rem); font-weight: 600; line-height: 1.06; margin: 0 0 0.28rem; color: #fff; }
     .sub-hero h1 em { font-style: italic; color: var(--accent-bright); }
-    .sub-hero p { max-width: 700px; color: var(--on-dark-muted); margin: 0; font-size: 0.88rem; line-height: 1.45; }
+    .sub-hero p { max-width: 680px; color: var(--on-dark-muted); margin: 0; font-size: 0.88rem; line-height: 1.45; }
+    .hero-stats { display: flex; align-items: stretch; gap: 0; border: 1px solid var(--line-dark); background: rgba(255,255,255,0.03); }
+    .hero-stat { padding: 0.55rem 0.95rem; border-right: 1px solid var(--line-dark); display: flex; flex-direction: column; gap: 0.1rem; min-width: 96px; }
+    .hero-stat:last-child { border-right: 0; }
+    .hero-stat__label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-bright); }
+    .hero-stat__val { font-size: 0.84rem; font-weight: 600; color: #fff; white-space: nowrap; }
 
     /* Grouped Dropdown Nav */
     .nav__list { align-items: center; gap: 1.35rem; }
@@ -143,25 +147,44 @@
       .nav__caret { display: none; }
     }
 
-    /* Explorer Layout */
-    .explorer { padding: 1.75rem 0 3.5rem; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 1.75rem; align-items: start; }
+    /* Horizontal Format Selector Bar */
+    .format-bar { background: var(--surface); border-bottom: 1px solid var(--line-strong); position: relative; z-index: 10; }
+    .format-bar__inner { display: flex; align-items: stretch; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .format-bar__inner::-webkit-scrollbar { display: none; }
+    .format-tab {
+      flex: 1 0 auto;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 3px solid transparent;
+      padding: 0.8rem 1.05rem 0.7rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .format-tab:last-child { border-right: 0; }
+    .format-tab:hover { background: var(--paper-2); }
+    .format-tab.is-active { background: var(--paper); border-bottom-color: var(--accent); }
+    .format-tab__no { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .format-tab.is-active .format-tab__no { color: var(--accent); }
+    .format-tab__name { font-family: var(--font-serif); font-size: 1.18rem; font-weight: 600; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+    .format-tab.is-active .format-tab__name { color: var(--ink); }
 
-    /* Left Sidebar */
-    .setup-nav { background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-flat); }
-    .setup-nav__head { padding: 0.85rem 1rem; background: var(--paper-2); border-bottom: 1px solid var(--line); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-    .setup-btn { width: 100%; appearance: none; background: var(--surface); border: 0; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; padding: 0.95rem 1rem; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 0.18rem; transition: background 0.14s ease, border-color 0.14s ease; }
-    .setup-btn:last-child { border-bottom: 0; }
-    .setup-btn:hover { background: var(--paper-2); }
-    .setup-btn.is-active { background: var(--ink); color: #fff; border-left-color: var(--accent-bright); }
-    .setup-btn__no { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-    .setup-btn.is-active .setup-btn__no { color: var(--accent-bright); }
-    .setup-btn__name { font-family: var(--font-serif); font-size: 1.32rem; font-weight: 600; line-height: 1.1; color: var(--ink); }
-    .setup-btn.is-active .setup-btn__name { color: #fff; }
-    .setup-btn__meta { font-size: 0.76rem; color: var(--muted); }
-    .setup-btn.is-active .setup-btn__meta { color: var(--on-dark-muted); }
+    /* Unified Split Workspace (Stage + Fixed-Height Inspector) */
+    .explorer-shell { padding: 1.35rem 0 3.25rem; }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 1.25rem;
+      align-items: start;
+    }
 
-    /* Selective-Color Spotlight Stage (exact 16:9 matching 1344x756 images) */
-    .stage-panel { display: flex; flex-direction: column; gap: 1rem; }
+    /* Left Column: Blueprint Stage + Zone Stepper */
+    .stage-col { display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
     .spotlight-stage {
       position: relative;
       width: 100%;
@@ -185,7 +208,15 @@
       filter: grayscale(100%) brightness(0.55) contrast(0.92);
     }
     .spotlight-layer--color {
-      transition: clip-path 0.36s cubic-bezier(0.22, 0.68, 0.22, 1);
+      transition: clip-path 0.36s cubic-bezier(0.22, 0.68, 0.22, 1), opacity 0.26s ease;
+    }
+    .spotlight-layer--baked {
+      opacity: 0;
+      z-index: 3;
+      transition: opacity 0.28s ease;
+    }
+    .spotlight-layer--baked.is-visible {
+      opacity: 1;
     }
     .spotlight-svg {
       position: absolute;
@@ -218,45 +249,169 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       transition: left 0.36s cubic-bezier(0.22, 0.68, 0.22, 1), top 0.36s cubic-bezier(0.22, 0.68, 0.22, 1), opacity 0.2s ease;
     }
-    .stage-badge {
+    .stage-hud {
       position: absolute;
       top: 0.85rem;
-      left: 0.95rem;
+      left: 0.9rem;
+      right: 0.9rem;
       z-index: 6;
-      background: rgba(12, 30, 52, 0.9);
-      border: 1px solid rgba(168, 203, 232, 0.38);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+    .stage-badge {
+      background: rgba(12, 30, 52, 0.88);
+      border: 1px solid rgba(168, 203, 232, 0.36);
       color: var(--accent-bright);
       padding: 0.28rem 0.65rem;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+    .stage-mode {
+      background: rgba(12, 30, 52, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2edf7;
+      padding: 0.28rem 0.6rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
     }
 
-    /* Aspect Selector Bar */
-    .aspect-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .aspect-btn { appearance: none; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); padding: 0.58rem 0.95rem; font: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: all 0.14s ease; }
-    .aspect-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .aspect-btn.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    /* Detail Card with F&B Deliverables */
-    .detail-card { background: var(--surface); border: 1px solid var(--line-strong); border-left: 4px solid var(--accent); padding: 1.35rem 1.5rem; box-shadow: var(--shadow-flat); display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
-    .detail-card__main { flex: 1 1 520px; }
-    .detail-card__eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.25rem; }
-    .detail-card h2 { font-family: var(--font-serif); font-size: 1.65rem; margin: 0 0 0.35rem; color: var(--ink); line-height: 1.1; }
-    .detail-card p { margin: 0 0 0.75rem; font-size: 0.9rem; color: var(--muted); max-width: 680px; }
-    .detail-checks { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; padding: 0; margin: 0; }
-    .detail-checks li { background: var(--paper-2); border: 1px solid var(--line); padding: 0.25rem 0.6rem; font-size: 0.75rem; font-weight: 600; color: var(--ink); }
-    .detail-card__actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; align-self: center; }
-    .detail-card .btn--cta { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .detail-card .btn--cta:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-    @media (max-width: 960px) {
-      .explorer { grid-template-columns: 1fr; }
-      .setup-nav__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Visible Multi-Column Zone Selector Grid (no hidden/clipped names) */
+    .aspect-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
     }
-    @media (max-width: 600px) {
-      .setup-nav__list { grid-template-columns: 1fr; }
+    .aspect-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.68rem 0.78rem;
+      font: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.22;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: left;
+      gap: 0.5rem;
+      transition: all 0.14s ease;
+    }
+    .aspect-btn__num {
+      flex: 0 0 auto;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      padding: 0.16rem 0.34rem;
+    }
+    .aspect-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--paper); }
+    .aspect-btn:hover .aspect-btn__num { color: var(--accent); border-color: var(--accent); }
+    .aspect-btn.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .aspect-btn.is-active .aspect-btn__num { color: var(--accent-bright); background: rgba(255,255,255,0.08); border-color: rgba(168,203,232,0.35); }
+
+    /* Right Column: Fixed-Height Editorial Inspector Card */
+    .inspector {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-top: 4px solid var(--accent);
+      box-shadow: var(--shadow-flat);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 572px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .inspector__top { padding: 1.25rem 1.35rem 1rem; display: flex; flex-direction: column; gap: 0.8rem; flex: 1 1 auto; overflow-y: auto; }
+    .inspector__meta-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .inspector__eyebrow { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0; }
+    .inspector__counter { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: var(--paper-2); border: 1px solid var(--line); padding: 0.18rem 0.45rem; }
+    .inspector h2 { font-family: var(--font-serif); font-size: 1.62rem; font-weight: 600; margin: 0; color: var(--ink); line-height: 1.12; }
+    .inspector__desc { margin: 0; font-size: 0.88rem; line-height: 1.58; color: var(--muted); }
+    .inspector__divider { border: 0; border-top: 1px solid var(--line); margin: 0.15rem 0; }
+    .inspector__sublabel { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+    .detail-checks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.48rem; }
+    .detail-checks li {
+      position: relative;
+      padding: 0.46rem 0.65rem 0.46rem 1.85rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .detail-checks li::before {
+      content: "";
+      position: absolute;
+      left: 0.72rem;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      transform: translateY(-50%);
+      background: var(--accent);
+    }
+
+    .inspector__footer { padding: 1rem 1.35rem 1.25rem; background: var(--paper-2); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.7rem; }
+    .inspector__actions { display: flex; flex-direction: column; gap: 0.5rem; }
+    .inspector__actions .btn { width: 100%; justify-content: center; text-align: center; }
+    .inspector .btn--cta { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .inspector .btn--cta:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .inspector__pager { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+    .pager-btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 0.48rem 0.65rem;
+      font: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: all 0.14s ease;
+    }
+    .pager-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .pager-hint { font-size: 0.68rem; color: var(--muted); text-align: center; margin: 0; }
+
+    @media (max-width: 1080px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+      .inspector { height: auto; min-height: 440px; }
+      .hero-stats { width: 100%; }
+      .hero-stat { flex: 1; min-width: 0; }
+    }
+    @media (max-width: 720px) {
+      .aspect-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .wrap-wide { width: min(100% - 1.5rem, 1420px); }
+      .stage-hud { top: 0.55rem; left: 0.55rem; right: 0.55rem; }
+      .stage-badge, .stage-mode { font-size: 0.6rem; padding: 0.22rem 0.45rem; }
+      .aspect-btn { padding: 0.58rem 0.68rem; font-size: 0.68rem; }
+    }
+    @media (max-width: 420px) {
+      .aspect-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -315,48 +470,76 @@
     <section class="sub-hero">
       <div class="wrap-wide sub-hero__row">
         <div>
-          <p class="eyebrow">Culfusion Turnkey Services · Format &amp; Zone Breakdown</p>
+          <p class="eyebrow">Culfusion Interactive Tool · Format &amp; Zone Breakdown</p>
           <h1><em id="hero-format-name">Food Truck</em>: operational zones &amp; build scope.</h1>
-          <p>Inspect each zone below for equipment planning, utility loads, compliance checkpoints, and budget scoping, or switch formats on the left.</p>
+          <p>Switch formats below and step through each zone for equipment specs, utility loads, compliance checkpoints, and budget scoping.</p>
         </div>
-        <div class="sub-hero__actions">
-          <a class="btn btn--primary" href="../tools/budget-and-resource-calculator.html">Estimate Setup Budget</a>
-          <a class="btn btn--outline-light" id="hero-wa-btn" data-direct-wa href="https://wa.me/919789330590?text=Hi%20Culfusion%2C%20I%27d%20like%20to%20discuss%20a%20Food%20Truck%20setup." target="_blank" rel="noopener">Discuss This Setup</a>
+        <div class="hero-stats" aria-label="Format quick facts">
+          <div class="hero-stat">
+            <span class="hero-stat__label">Footprint</span>
+            <span class="hero-stat__val" id="hero-size">14–20 ft</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat__label">Build Time</span>
+            <span class="hero-stat__val" id="hero-timeline">8–10 wks</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat__label">Zones</span>
+            <span class="hero-stat__val" id="hero-zones">5 zones</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="wrap-wide explorer">
-      <aside class="setup-nav" aria-label="Food setup formats">
-        <div class="setup-nav__head">Select Food Setup</div>
-        <div class="setup-nav__list" id="setup-nav-list"></div>
-      </aside>
+    <div class="format-bar" role="region" aria-label="Food setup formats">
+      <div class="wrap-wide format-bar__inner" id="setup-nav-list"></div>
+    </div>
 
-      <div class="stage-panel">
-        <div class="spotlight-stage" id="spotlight-stage">
-          <span class="stage-badge" id="stage-badge">01 · Food Truck</span>
-          <img class="spotlight-layer spotlight-layer--gray" id="img-gray" src="../static/img/setup-truck.webp" alt="">
-          <img class="spotlight-layer spotlight-layer--color" id="img-color" src="../static/img/setup-truck.webp" alt="Food setup cutaway illustration">
-          <svg class="spotlight-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <polygon class="spotlight-poly" id="spotlight-poly" points="0,0 100,0 100,100 0,100"></polygon>
-          </svg>
-          <span class="spotlight-label" id="spotlight-label">Vehicle Selection</span>
+    <section class="wrap-wide explorer-shell" aria-label="Interactive zone explorer">
+      <div class="explorer-grid">
+        <div class="stage-col">
+          <div class="spotlight-stage" id="spotlight-stage">
+            <div class="stage-hud">
+              <span class="stage-badge" id="stage-badge">01 · Food Truck</span>
+              <span class="stage-mode" id="stage-mode">Full Overview</span>
+            </div>
+            <img class="spotlight-layer spotlight-layer--gray" id="img-gray" src="../static/img/setup-truck.webp" alt="">
+            <img class="spotlight-layer spotlight-layer--color" id="img-color" src="../static/img/setup-truck.webp" alt="Food setup cutaway illustration">
+            <img class="spotlight-layer spotlight-layer--baked" id="img-baked" src="" alt="" aria-hidden="true">
+            <svg class="spotlight-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <polygon class="spotlight-poly" id="spotlight-poly" points="0,0 100,0 100,100 0,100"></polygon>
+            </svg>
+            <span class="spotlight-label" id="spotlight-label">Vehicle Selection</span>
+          </div>
+
+          <div class="aspect-row" id="aspect-row" role="group" aria-label="Setup zones"></div>
         </div>
 
-        <div class="aspect-row" id="aspect-row" role="group" aria-label="Setup aspects"></div>
-
-        <div class="detail-card">
-          <div class="detail-card__main">
-            <p class="detail-card__eyebrow" id="detail-eyebrow">Zone 01 · Vehicle Selection</p>
-            <h2 id="detail-title">Chassis, Payload &amp; Vehicle Selection</h2>
-            <p id="detail-desc"></p>
+        <aside class="inspector" aria-live="polite">
+          <div class="inspector__top">
+            <div class="inspector__meta-row">
+              <p class="inspector__eyebrow" id="detail-eyebrow">Food Truck · Overview</p>
+              <span class="inspector__counter" id="detail-counter">1 / 6</span>
+            </div>
+            <h2 id="detail-title">Complete Food Truck Setup</h2>
+            <p class="inspector__desc" id="detail-desc"></p>
+            <hr class="inspector__divider">
+            <p class="inspector__sublabel">Key Scope &amp; Deliverables</p>
             <ul class="detail-checks" id="detail-checks"></ul>
           </div>
-          <div class="detail-card__actions">
-            <a class="btn btn--cta" id="detail-cta" href="../tools/budget-and-resource-calculator.html">Estimate Full Budget</a>
-            <a class="btn btn--ghost" id="detail-wa-cta" data-direct-wa href="https://wa.me/919789330590?text=Hi%20Culfusion%2C%20I%27d%20like%20to%20discuss%20a%20Food%20Truck%20setup." target="_blank" rel="noopener">Contact Us via WhatsApp</a>
+
+          <div class="inspector__footer">
+            <div class="inspector__actions">
+              <a class="btn btn--cta" id="detail-cta" href="../tools/budget-and-resource-calculator.html">Estimate Full Budget</a>
+              <a class="btn btn--ghost" id="detail-wa-cta" data-direct-wa href="https://wa.me/919789330590?text=Hi%20Culfusion%2C%20I%27d%20like%20to%20discuss%20a%20Food%20Truck%20setup." target="_blank" rel="noopener">Contact Us via WhatsApp</a>
+            </div>
+            <div class="inspector__pager">
+              <button type="button" class="pager-btn" id="btn-prev" aria-label="Previous zone">&larr; Prev</button>
+              <button type="button" class="pager-btn" id="btn-next" aria-label="Next zone">Next &rarr;</button>
+            </div>
+            <p class="pager-hint">Tip: Use left/right arrow keys to step through zones</p>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
   </main>
@@ -493,6 +676,7 @@
             },
             {
               id: 'selection', label: 'Vehicle & Chassis',
+              img: '../static/img/setup-truck-selection.webp',
               title: 'Chassis, Cab & Axle Payload Selection',
               desc: 'Matching wheelbase, Gross Vehicle Weight (GVW), rear-axle load distribution, and standing clearance (>= 6 ft 3 in) to your equipment weight before cutting metal.',
               checks: ['Wheelbase & headroom check', 'Axle load balancing', 'RTO food-van approval'],
@@ -500,6 +684,7 @@
             },
             {
               id: 'fabrication', label: 'SS Fabrication & Hood',
+              img: '../static/img/setup-truck-fabrication.webp',
               title: 'SS 304 Interior, Water Tanks & Exhaust',
               desc: 'Food-grade 304 stainless steel cooking line, anti-skid flooring, rattle-proof chiller latches, fresh/grey water tanks, and rooftop baffle exhaust canopy.',
               checks: ['304 SS & anti-skid floor', 'Rooftop baffle exhaust', 'Fresh & grey water tanks'],
@@ -507,6 +692,7 @@
             },
             {
               id: 'electrical', label: 'Electrical & Gas',
+              img: '../static/img/setup-truck-electrical.webp',
               title: 'Generator Bay, Shore Power & LPG Manifold',
               desc: 'Exterior-vented rear utility locker housing a silent DG/inverter set, twin LPG cylinders with auto-shutoff manifold, and dedicated MCB distribution for shore hookup.',
               checks: ['DG + 3-phase shore feed', 'Vented LPG + solenoid shutoff', 'Dedicated MCB panel'],
@@ -514,6 +700,7 @@
             },
             {
               id: 'branding', label: 'Serving & Branding',
+              img: '../static/img/setup-truck-branding.webp',
               title: 'Serving Hatch, Awning & Menu Board',
               desc: 'Hydraulic gullwing service hatch, fold-down customer shelf, weather awning, dual-POS order flow, illuminated menu hierarchy, and full-body 3M vinyl livery.',
               checks: ['Hydraulic hatch & awning', 'Eye-level menu hierarchy', 'Weatherproof vinyl wrap'],
@@ -521,6 +708,7 @@
             },
             {
               id: 'parking', label: 'Parking & Commissary',
+              img: '../static/img/setup-truck-parking.webp',
               title: 'Pitch Clearance, Utilities & Base Kitchen',
               desc: 'Service-side queue clearance on site, overnight base-kitchen docking for heavy prep, fresh water refill, greywater/oil disposal, and municipal vending permits.',
               checks: ['Service & queue clearance', 'Commissary prep & refill', 'Municipal & FSSAI permits'],
@@ -760,39 +948,79 @@
       var setupNavList = document.getElementById('setup-nav-list');
       var aspectRow = document.getElementById('aspect-row');
       var stageBadge = document.getElementById('stage-badge');
+      var stageMode = document.getElementById('stage-mode');
       var imgGray = document.getElementById('img-gray');
       var imgColor = document.getElementById('img-color');
+      var imgBaked = document.getElementById('img-baked');
       var polyEl = document.getElementById('spotlight-poly');
       var labelEl = document.getElementById('spotlight-label');
       var detailEyebrow = document.getElementById('detail-eyebrow');
+      var detailCounter = document.getElementById('detail-counter');
       var detailTitle = document.getElementById('detail-title');
       var detailDesc = document.getElementById('detail-desc');
       var detailChecks = document.getElementById('detail-checks');
       var detailCta = document.getElementById('detail-cta');
       var detailWaCta = document.getElementById('detail-wa-cta');
-      var heroWaBtn = document.getElementById('hero-wa-btn');
+      var btnPrev = document.getElementById('btn-prev');
+      var btnNext = document.getElementById('btn-next');
       var heroFormatName = document.getElementById('hero-format-name');
+      var heroSize = document.getElementById('hero-size');
+      var heroTimeline = document.getElementById('hero-timeline');
+      var heroZones = document.getElementById('hero-zones');
 
       var activeSetup = SETUPS[0];
+      var activeIdx = 0;
 
-      function selectAspect(idx) {
-        var a = activeSetup.aspects[idx];
+      function updateHash() {
+        var a = activeSetup.aspects[activeIdx];
+        var nextHash = a.full ? '#' + activeSetup.id : '#' + activeSetup.id + '/' + a.id;
+        if (window.location.hash !== nextHash && window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', nextHash);
+        }
+      }
+
+      function selectAspect(idx, shouldUpdateHash) {
+        var total = activeSetup.aspects.length;
+        activeIdx = ((idx % total) + total) % total;
+        var a = activeSetup.aspects[activeIdx];
+
         aspectRow.querySelectorAll('.aspect-btn').forEach(function (b, i) {
-          b.classList.toggle('is-active', i === idx);
+          var isOn = i === activeIdx;
+          b.classList.toggle('is-active', isOn);
+          b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
         });
 
         if (a.full) {
+          imgBaked.classList.remove('is-visible');
+          imgGray.src = activeSetup.img;
+          imgColor.src = activeSetup.img;
           imgColor.style.clipPath = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
           polyEl.style.opacity = '0';
           labelEl.style.opacity = '0';
+        } else if (a.img) {
+          imgColor.style.clipPath = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+          polyEl.style.opacity = '0';
+          labelEl.style.opacity = '0';
+          if (imgBaked.getAttribute('src') !== a.img) {
+            imgBaked.classList.remove('is-visible');
+            imgBaked.src = a.img;
+            imgBaked.alt = activeSetup.name + ' - ' + a.label;
+            requestAnimationFrame(function () {
+              imgBaked.classList.add('is-visible');
+            });
+          } else {
+            imgBaked.classList.add('is-visible');
+          }
         } else {
+          imgBaked.classList.remove('is-visible');
+          imgGray.src = activeSetup.img;
+          imgColor.src = activeSetup.img;
           var clipStr = a.poly.map(function (pt) { return pt[0] + '% ' + pt[1] + '%'; }).join(', ');
           var svgStr = a.poly.map(function (pt) { return pt[0] + ',' + pt[1]; }).join(' ');
           imgColor.style.clipPath = 'polygon(' + clipStr + ')';
           polyEl.setAttribute('points', svgStr);
           polyEl.style.opacity = '1';
 
-          // Position floating label cleanly centered at top edge of polygon
           var minY = 100, sumX = 0;
           a.poly.forEach(function (pt) {
             if (pt[1] < minY) minY = pt[1];
@@ -805,7 +1033,11 @@
           labelEl.style.opacity = '1';
         }
 
-        detailEyebrow.textContent = a.full ? activeSetup.name + ' · Overview' : 'Zone 0' + idx + ' · ' + a.label;
+        if (stageMode) {
+          stageMode.textContent = a.full ? 'Full Overview' : 'Zone 0' + activeIdx + ' · ' + a.label;
+        }
+        detailEyebrow.textContent = a.full ? activeSetup.name + ' · Overview' : 'Zone 0' + activeIdx + ' · ' + a.label;
+        if (detailCounter) detailCounter.textContent = (activeIdx + 1) + ' / ' + total;
         detailTitle.textContent = a.title;
         detailDesc.textContent = a.desc;
         detailChecks.innerHTML = (a.checks || []).map(function (c) {
@@ -834,43 +1066,86 @@
             if (detailWaCta) detailWaCta.style.display = 'none';
           }
         }
+
+        if (shouldUpdateHash !== false) updateHash();
       }
 
-      function selectSetup(id) {
+      function selectSetup(id, initialAspectId) {
         activeSetup = SETUPS.filter(function (s) { return s.id === id; })[0] || SETUPS[0];
-        setupNavList.querySelectorAll('.setup-btn').forEach(function (b) {
-          b.classList.toggle('is-active', b.getAttribute('data-id') === activeSetup.id);
+        setupNavList.querySelectorAll('.format-tab').forEach(function (b) {
+          var isOn = b.getAttribute('data-id') === activeSetup.id;
+          b.classList.toggle('is-active', isOn);
+          b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
         });
         stageBadge.textContent = activeSetup.no + ' · ' + activeSetup.name;
         if (heroFormatName) heroFormatName.textContent = activeSetup.name;
+
+        var parts = (activeSetup.meta || '').split('·');
+        if (heroSize) heroSize.textContent = (parts[0] || '').trim();
+        if (heroTimeline) heroTimeline.textContent = (parts[1] || '').trim();
+        if (heroZones) heroZones.textContent = (activeSetup.aspects.length - 1) + ' zones';
+
+        imgBaked.classList.remove('is-visible');
+        imgBaked.src = '';
         imgGray.src = activeSetup.img;
         imgColor.src = activeSetup.img;
         imgColor.alt = activeSetup.name + ' cutaway illustration';
-        heroWaBtn.href = 'https://wa.me/919789330590?text=' + encodeURIComponent("Hi Culfusion, I'd like to discuss a " + activeSetup.name + " setup.");
+        activeSetup.aspects.forEach(function (a) {
+          if (a.img) {
+            var pre = new Image();
+            pre.src = a.img;
+          }
+        });
 
         aspectRow.innerHTML = activeSetup.aspects.map(function (a, i) {
-          return '<button type="button" class="aspect-btn" data-idx="' + i + '">' + a.label + '</button>';
+          var num = i === 0 ? '00' : '0' + i;
+          return '<button type="button" class="aspect-btn" data-idx="' + i + '" aria-pressed="false">' +
+            '<span class="aspect-btn__num">' + num + '</span>' +
+            '<span>' + a.label + '</span>' +
+            '</button>';
         }).join('');
         aspectRow.querySelectorAll('.aspect-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
             selectAspect(parseInt(btn.getAttribute('data-idx'), 10));
           });
         });
-        selectAspect(0);
+
+        var startIdx = 0;
+        if (initialAspectId) {
+          activeSetup.aspects.forEach(function (a, i) {
+            if (a.id === initialAspectId) startIdx = i;
+          });
+        }
+        selectAspect(startIdx, false);
       }
 
-      setupNavList.innerHTML = SETUPS.map(function (s) {
-        return '<button type="button" class="setup-btn" data-id="' + s.id + '">' +
-          '<span class="setup-btn__no">' + s.no + ' · Format</span>' +
-          '<span class="setup-btn__name">' + s.name + '</span>' +
-          '<span class="setup-btn__meta">' + s.meta + '</span>' +
-          '</button>';
-      }).join('');
-      setupNavList.querySelectorAll('.setup-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () { selectSetup(btn.getAttribute('data-id')); });
+      if (btnPrev) btnPrev.addEventListener('click', function () { selectAspect(activeIdx - 1); });
+      if (btnNext) btnNext.addEventListener('click', function () { selectAspect(activeIdx + 1); });
+
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.key === 'ArrowRight') { selectAspect(activeIdx + 1); }
+        else if (e.key === 'ArrowLeft') { selectAspect(activeIdx - 1); }
       });
 
-      selectSetup('truck');
+      setupNavList.innerHTML = SETUPS.map(function (s) {
+        return '<button type="button" class="format-tab" data-id="' + s.id + '" aria-pressed="false">' +
+          '<span class="format-tab__no">' + s.no + ' · Format</span>' +
+          '<span class="format-tab__name">' + s.name + '</span>' +
+          '</button>';
+      }).join('');
+      setupNavList.querySelectorAll('.format-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectSetup(btn.getAttribute('data-id'));
+          updateHash();
+        });
+      });
+
+      // Deep-link support (e.g. #truck/electrical or #cafe)
+      var rawHash = (window.location.hash || '').replace(/^#/, '');
+      var hashParts = rawHash.split('/');
+      selectSetup(hashParts[0] || 'truck', hashParts[1] || '');
     })();
   </script>
 
