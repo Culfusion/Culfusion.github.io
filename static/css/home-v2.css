@@ -83,7 +83,7 @@ body {
   /* Original food-doodle artwork, washed back so copy stays legible */
   background-image:
     linear-gradient(rgba(248, 249, 251, 0.52), rgba(248, 249, 251, 0.52)),
-    url("../img/white-bg-small.webp");
+    url("../img/shared/white-bg-small.webp");
   background-size: auto, 620px;
   background-repeat: no-repeat, repeat;
   color: var(--text);
@@ -561,7 +561,7 @@ div[id] {
   background-image:
     radial-gradient(110% 90% at 82% 4%, rgba(88, 148, 200, 0.32), transparent 56%),
     linear-gradient(180deg, rgba(12, 30, 52, 0.8) 0%, rgba(12, 30, 52, 0.86) 62%, rgba(12, 30, 52, 0.82) 100%),
-    url("../img/design-bg-blueblack.webp");
+    url("../img/shared/design-bg-blueblack.webp");
   background-size: auto, auto, 760px;
   background-repeat: no-repeat, no-repeat, repeat;
   color: var(--on-dark);
@@ -679,7 +679,7 @@ div[id] {
   background-image:
     radial-gradient(75% 42% at 50% 102%, rgba(235, 146, 68, 0.28), transparent 72%),
     linear-gradient(155deg, rgba(29, 64, 95, 0.9) 0%, rgba(12, 30, 52, 0.95) 75%),
-    url("../img/design-bg-blueblack.webp");
+    url("../img/shared/design-bg-blueblack.webp");
   background-size: 100% 100%, 100% 100%, 420px;
   background-position: 50% 100%, 0 0, 0 0;
   background-repeat: no-repeat, no-repeat, repeat;
@@ -1110,7 +1110,7 @@ div[id] {
   background-color: var(--paper);
   background-image:
     linear-gradient(rgba(248, 249, 251, 0.52), rgba(248, 249, 251, 0.52)),
-    url("../img/white-bg-small.webp");
+    url("../img/shared/white-bg-small.webp");
   background-size: auto, 560px;
   background-repeat: no-repeat, repeat;
 }
@@ -1210,7 +1210,7 @@ div[id] {
   background-color: var(--paper-2);
   background-image:
     linear-gradient(rgba(241, 244, 247, 0.52), rgba(241, 244, 247, 0.52)),
-    url("../img/white-bg-small.webp");
+    url("../img/shared/white-bg-small.webp");
   background-size: auto, 560px;
   background-repeat: no-repeat, repeat;
 }
@@ -1224,7 +1224,7 @@ div[id] {
   /* Old food-doodle artwork, tinted deep navy */
   background-image:
     linear-gradient(180deg, rgba(14, 33, 56, 0.86) 0%, rgba(12, 30, 52, 0.9) 55%, rgba(14, 33, 56, 0.88) 100%),
-    url("../img/design-bg-blueblack.webp");
+    url("../img/shared/design-bg-blueblack.webp");
   background-size: auto, 760px;
   background-repeat: no-repeat, repeat;
   color: var(--on-dark);
@@ -1577,7 +1577,7 @@ div[id] {
   background-color: var(--paper);
   background-image:
     linear-gradient(rgba(248, 249, 251, 0.52), rgba(248, 249, 251, 0.52)),
-    url("../img/white-bg-small.webp");
+    url("../img/shared/white-bg-small.webp");
   background-size: auto, 620px;
   background-repeat: no-repeat, repeat;
   color: var(--text);

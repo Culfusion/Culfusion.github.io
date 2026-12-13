@@ -13,13 +13,14 @@
     gtag('js', new Date());
     gtag('config', 'G-WT3BSGK681');
   </script>
-
-  <script type="text/javascript">
-    (function (c, l, a, r, i, t, y) {
-      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(window, document, "clarity", "script", "tb2zw4yjtg");
+  <script>
+    window.addEventListener('load', function () {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "tb2zw4yjtg");
+    });
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,7 +42,7 @@
   <meta property="og:title" content="F&amp;B Budget &amp; Resource Estimator - Culfusion Consultants">
   <meta property="og:description"
     content="Check indicative setup budget ranges, space guidance, team headcount and launch timelines across 6 F&amp;B formats in India and global markets (US, UK, Singapore &amp; Europe), then book a consultation.">
-  <meta property="og:image" content="https://www.culfusion.com/static/img/og-cover.png">
+  <meta property="og:image" content="https://www.culfusion.com/static/img/shared/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Culfusion - F&amp;B Budget and Resource Estimator">
@@ -53,7 +54,7 @@
   <meta name="twitter:title" content="F&amp;B Budget &amp; Resource Estimator - Culfusion Consultants">
   <meta name="twitter:description"
     content="Indicative setup budget ranges, space, team size and timeline estimator for cafés, cloud kitchens, restaurants, food trucks, kiosks and restobars across India and globally (US, UK, Singapore &amp; Europe).">
-  <meta name="twitter:image" content="https://www.culfusion.com/static/img/og-cover.png">
+  <meta name="twitter:image" content="https://www.culfusion.com/static/img/shared/og-cover.png">
   <meta name="twitter:image:alt" content="Culfusion - F&amp;B Budget and Resource Estimator">
 
   <meta name="author" content="Culfusion">
@@ -108,7 +109,7 @@
   }
   </script>
 
-  <link rel="icon" type="image/png" href="../static/img/favicon.png">
+  <link rel="icon" type="image/png" href="../static/img/shared/favicon.png">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,34 +121,30 @@
   <link rel="stylesheet" type="text/css" href="../static/css/home-v2.css">
 
   <style>
+    /* Compact Dark Subpage Hero (matching Setup Explorer) */
+    .wrap-wide { width: min(1420px, 100% - 2.5rem); margin: 0 auto; }
+    .sub-hero { background: var(--ink); color: var(--on-dark); padding: 1.15rem 0 1.25rem; border-bottom: 1px solid var(--line-dark-solid); }
+    .sub-hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
+    .sub-hero .eyebrow { margin: 0 0 0.25rem; font-size: 0.68rem; color: var(--accent-bright); }
+    .sub-hero h1 { font-family: var(--font-serif); font-size: clamp(1.65rem, 2.7vw, 2.2rem); font-weight: 600; line-height: 1.06; margin: 0 0 0.28rem; color: #fff; }
+    .sub-hero h1 em { font-style: italic; color: var(--accent-bright); }
+    .sub-hero p { max-width: 680px; color: var(--on-dark-muted); margin: 0; font-size: 0.88rem; line-height: 1.45; }
+    .hero-stats { display: flex; align-items: stretch; gap: 0; border: 1px solid var(--line-dark); background: rgba(255,255,255,0.03); }
+    .hero-stat { padding: 0.55rem 0.95rem; border-right: 1px solid var(--line-dark); display: flex; flex-direction: column; gap: 0.1rem; min-width: 96px; }
+    .hero-stat:last-child { border-right: 0; }
+    .hero-stat__label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-bright); }
+    .hero-stat__val { font-size: 0.84rem; font-weight: 600; color: #fff; white-space: nowrap; }
+    @media (max-width: 1080px) {
+      .hero-stats { width: 100%; }
+      .hero-stat { flex: 1; min-width: 0; }
+    }
+    @media (max-width: 640px) {
+      .wrap-wide { width: min(100% - 1.5rem, 1420px); }
+    }
+
     /* Single-section calculator framing */
     .calc-section {
-      padding-block: clamp(2rem, 4vw, 3.25rem);
-    }
-
-    .calc-head {
-      margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
-      padding: 0;
-      border-top: 0;
-    }
-
-    .calc-head h1 {
-      max-width: 30ch;
-      font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      line-height: 1.08;
-      color: var(--text);
-    }
-
-    .calc-head p:last-child {
-      max-width: 38rem;
-      margin-top: 1rem;
-      color: var(--muted);
-      font-family: var(--font-serif);
-      font-size: clamp(1.08rem, 1.4vw, 1.25rem);
-      line-height: 1.6;
+      padding-block: clamp(1.75rem, 3.2vw, 2.75rem);
     }
 
     .btn--ink {
@@ -600,7 +597,7 @@
   <header class="site-header">
     <div class="container header__inner">
       <a class="brand" href="../index.html" aria-label="Culfusion - back to home">
-        <img class="brand__mark" src="../static/img/Logo.webp" alt="" width="435" height="385">
+        <img class="brand__mark" src="../static/img/shared/Logo.webp" alt="" width="435" height="385">
         <span class="brand__text">
           <span class="brand__name">Culfusion</span>
           <span class="brand__tag">Food &amp; Beverage Consultants</span>
@@ -652,17 +649,33 @@
   </header>
 
   <main id="main" tabindex="-1">
+    <section class="sub-hero" id="home" aria-labelledby="calc-title">
+      <div class="wrap-wide sub-hero__row">
+        <div>
+          <p class="eyebrow">Culfusion Planning Guide · India &amp; Global</p>
+          <h1 id="calc-title"><em>F&amp;B budget</em> &amp; resource estimator.</h1>
+          <p>Pick your market (Domestic or Global), city or location, and setup type for a quick directional benchmark, then speak with our consultants to build your tailored project plan.</p>
+        </div>
+        <div class="hero-stats" aria-label="Estimator quick facts">
+          <div class="hero-stat">
+            <span class="hero-stat__label">Markets</span>
+            <span class="hero-stat__val">India &amp; Global</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat__label">Formats</span>
+            <span class="hero-stat__val">6 setups</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat__label">Output</span>
+            <span class="hero-stat__val">CapEx + Team</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Calculator -->
-    <section class="section calc-section" id="home" aria-labelledby="calc-title">
+    <section class="section calc-section" aria-label="Budget and resource calculator">
       <div class="container">
-        <header class="calc-head reveal">
-          <p class="eyebrow">Culfusion Planning Guide · India &amp; Global</p>
-          <h1 id="calc-title">F&amp;B budget &amp; resource estimator</h1>
-          <p>Pick your market (Domestic or Global), city or location, and setup type for a quick directional benchmark, then speak with our consultants to
-            build your tailored project plan.</p>
-        </header>
-
         <div class="calc-layout">
 
           <!-- Left column: 3-step flow (Market -> Location -> Setup type) -->
@@ -824,7 +837,7 @@
   <footer class="site-footer" id="site-footer">
     <div class="container footer__grid">
       <div class="footer__brand">
-        <img src="../static/img/Logopartial.webp" width="1280" height="452" loading="lazy" decoding="async"
+        <img src="../static/img/shared/Logopartial.webp" width="1280" height="452" loading="lazy" decoding="async"
           alt="Culfusion logo">
         <p>Restaurant and café consultants in India &amp; globally, helping hospitality founders across India, the US, UK, Singapore and Europe move from concept to a business that works.</p>
       </div>
@@ -1320,6 +1333,18 @@
     if (!link) return;
 
     var href = link.getAttribute('href') || '';
+    if (link.closest('#region-row') && link.hasAttribute('data-region')) {
+      track('budget_region_select', { market_region: link.getAttribute('data-region'), page_section: 'calculator' });
+      return;
+    }
+    if (link.closest('#format-grid') && link.hasAttribute('data-format')) {
+      track('budget_format_select', { setup_format: link.getAttribute('data-format'), page_section: 'calculator' });
+      return;
+    }
+    if (link.closest('#tier-row') && link.hasAttribute('data-tier')) {
+      track('budget_tier_select', { build_tier: link.getAttribute('data-tier'), page_section: 'calculator' });
+      return;
+    }
     if (!href) return;
 
     var lowerHref = href.toLowerCase();

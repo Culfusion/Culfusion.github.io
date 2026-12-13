@@ -12,13 +12,14 @@
     gtag('js', new Date());
     gtag('config', 'G-WT3BSGK681');
   </script>
-
-  <script type="text/javascript">
-    (function (c, l, a, r, i, t, y) {
-      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(window, document, "clarity", "script", "tb2zw4yjtg");
+  <script>
+    window.addEventListener('load', function () {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "tb2zw4yjtg");
+    });
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,7 +38,7 @@
   <meta property="og:url" content="https://www.culfusion.com/tools/setup-explorer.html">
   <meta property="og:title" content="Interactive F&amp;B Setup Explorer - Food Trucks, Cafes, Cloud Kitchens &amp; More | Culfusion">
   <meta property="og:description" content="Explore every operational zone across food trucks, cafes, food kiosks, restobars, cloud kitchens, and restaurants: equipment planning, utilities, compliance, and budget scoping.">
-  <meta property="og:image" content="https://www.culfusion.com/static/img/og-cover.png">
+  <meta property="og:image" content="https://www.culfusion.com/static/img/shared/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Culfusion Interactive F&amp;B Setup Explorer">
@@ -48,7 +49,7 @@
   <meta name="twitter:url" content="https://www.culfusion.com/tools/setup-explorer.html">
   <meta name="twitter:title" content="Interactive F&amp;B Setup Explorer - Food Trucks, Cafes, Cloud Kitchens &amp; More | Culfusion">
   <meta name="twitter:description" content="Explore every operational zone across food trucks, cafes, food kiosks, restobars, cloud kitchens, and restaurants: equipment planning, utilities, compliance, and budget scoping.">
-  <meta name="twitter:image" content="https://www.culfusion.com/static/img/og-cover.png">
+  <meta name="twitter:image" content="https://www.culfusion.com/static/img/shared/og-cover.png">
   <meta name="twitter:image:alt" content="Culfusion Interactive F&amp;B Setup Explorer">
 
   <meta name="author" content="Culfusion">
@@ -96,7 +97,7 @@
   }
   </script>
 
-  <link rel="icon" type="image/png" href="../static/img/favicon.png">
+  <link rel="icon" type="image/png" href="../static/img/shared/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="../static/font/Jamel.otf" as="font" type="font/otf" crossorigin>
@@ -421,7 +422,7 @@
   <header class="site-header">
     <div class="container header__inner">
       <a class="brand" href="../index.html">
-        <img class="brand__mark" src="../static/img/Logo.webp" alt="" width="435" height="385">
+        <img class="brand__mark" src="../static/img/shared/Logo.webp" alt="" width="435" height="385">
         <span class="brand__text">
           <span class="brand__name">Culfusion</span>
           <span class="brand__tag">Food &amp; Beverage Consultants</span>
@@ -503,8 +504,8 @@
               <span class="stage-badge" id="stage-badge">01 · Food Truck</span>
               <span class="stage-mode" id="stage-mode">Full Overview</span>
             </div>
-            <img class="spotlight-layer spotlight-layer--gray" id="img-gray" src="../static/img/setup-truck.webp" alt="">
-            <img class="spotlight-layer spotlight-layer--color" id="img-color" src="../static/img/setup-truck.webp" alt="Food setup cutaway illustration">
+            <img class="spotlight-layer spotlight-layer--gray" id="img-gray" src="../static/img/setup-explorer/setup-truck.webp" alt="">
+            <img class="spotlight-layer spotlight-layer--color" id="img-color" src="../static/img/setup-explorer/setup-truck.webp" alt="Food setup cutaway illustration">
             <img class="spotlight-layer spotlight-layer--baked" id="img-baked" src="" alt="" aria-hidden="true">
             <svg class="spotlight-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <polygon class="spotlight-poly" id="spotlight-poly" points="0,0 100,0 100,100 0,100"></polygon>
@@ -547,7 +548,7 @@
   <footer class="site-footer" id="site-footer">
     <div class="container footer__grid">
       <div class="footer__brand">
-        <img src="../static/img/Logopartial.webp" width="1280" height="452" loading="lazy" decoding="async"
+        <img src="../static/img/shared/Logopartial.webp" width="1280" height="452" loading="lazy" decoding="async"
           alt="Culfusion logo">
         <p>Restaurant and café consultants in India &amp; globally, helping hospitality founders across India, the US, UK, Singapore and Europe move from concept to a business that works.</p>
       </div>
@@ -665,7 +666,7 @@
           no: '01',
           name: 'Food Truck',
           meta: '14–20 ft · 8–10 wks',
-          img: '../static/img/setup-truck.webp',
+          img: '../static/img/setup-explorer/setup-truck.webp',
           aspects: [
             {
               id: 'all', label: 'Full Overview',
@@ -676,7 +677,7 @@
             },
             {
               id: 'selection', label: 'Vehicle & Chassis',
-              img: '../static/img/setup-truck-selection.webp',
+              imgHold: '../static/img/setup-explorer/setup-truck-selection.webp',
               title: 'Chassis, Cab & Axle Payload Selection',
               desc: 'Matching wheelbase, Gross Vehicle Weight (GVW), rear-axle load distribution, and standing clearance (>= 6 ft 3 in) to your equipment weight before cutting metal.',
               checks: ['Wheelbase & headroom check', 'Axle load balancing', 'RTO food-van approval'],
@@ -684,7 +685,7 @@
             },
             {
               id: 'fabrication', label: 'SS Fabrication & Hood',
-              img: '../static/img/setup-truck-fabrication.webp',
+              imgHold: '../static/img/setup-explorer/setup-truck-fabrication.webp',
               title: 'SS 304 Interior, Water Tanks & Exhaust',
               desc: 'Food-grade 304 stainless steel cooking line, anti-skid flooring, rattle-proof chiller latches, fresh/grey water tanks, and rooftop baffle exhaust canopy.',
               checks: ['304 SS & anti-skid floor', 'Rooftop baffle exhaust', 'Fresh & grey water tanks'],
@@ -692,7 +693,7 @@
             },
             {
               id: 'electrical', label: 'Electrical & Gas',
-              img: '../static/img/setup-truck-electrical.webp',
+              imgHold: '../static/img/setup-explorer/setup-truck-electrical.webp',
               title: 'Generator Bay, Shore Power & LPG Manifold',
               desc: 'Exterior-vented rear utility locker housing a silent DG/inverter set, twin LPG cylinders with auto-shutoff manifold, and dedicated MCB distribution for shore hookup.',
               checks: ['DG + 3-phase shore feed', 'Vented LPG + solenoid shutoff', 'Dedicated MCB panel'],
@@ -700,7 +701,7 @@
             },
             {
               id: 'branding', label: 'Serving & Branding',
-              img: '../static/img/setup-truck-branding.webp',
+              imgHold: '../static/img/setup-explorer/setup-truck-branding.webp',
               title: 'Serving Hatch, Awning & Menu Board',
               desc: 'Hydraulic gullwing service hatch, fold-down customer shelf, weather awning, dual-POS order flow, illuminated menu hierarchy, and full-body 3M vinyl livery.',
               checks: ['Hydraulic hatch & awning', 'Eye-level menu hierarchy', 'Weatherproof vinyl wrap'],
@@ -708,7 +709,7 @@
             },
             {
               id: 'parking', label: 'Parking & Commissary',
-              img: '../static/img/setup-truck-parking.webp',
+              imgHold: '../static/img/setup-explorer/setup-truck-parking.webp',
               title: 'Pitch Clearance, Utilities & Base Kitchen',
               desc: 'Service-side queue clearance on site, overnight base-kitchen docking for heavy prep, fresh water refill, greywater/oil disposal, and municipal vending permits.',
               checks: ['Service & queue clearance', 'Commissary prep & refill', 'Municipal & FSSAI permits'],
@@ -721,7 +722,7 @@
           no: '02',
           name: 'Cafés & Bistros',
           meta: '600–1,400 sq.ft. · 10–14 wks',
-          img: '../static/img/setup-cafe.webp',
+          img: '../static/img/setup-explorer/setup-cafe.webp',
           aspects: [
             {
               id: 'all', label: 'Full Overview',
@@ -765,7 +766,7 @@
           no: '03',
           name: 'Food Kiosks',
           meta: '100–250 sq.ft. · 6–8 wks',
-          img: '../static/img/setup-kiosk.webp',
+          img: '../static/img/setup-explorer/setup-kiosk.webp',
           aspects: [
             {
               id: 'all', label: 'Full Overview',
@@ -809,7 +810,7 @@
           no: '04',
           name: 'Pubs & Restobars',
           meta: '1,800–4,500 sq.ft. · 14–20 wks',
-          img: '../static/img/setup-restobar.webp',
+          img: '../static/img/setup-explorer/setup-restobar.webp',
           aspects: [
             {
               id: 'all', label: 'Full Overview',
@@ -853,7 +854,7 @@
           no: '05',
           name: 'Cloud Kitchens',
           meta: '300–800 sq.ft. · 6–10 wks',
-          img: '../static/img/setup-cloud.webp',
+          img: '../static/img/setup-explorer/setup-cloud.webp',
           aspects: [
             {
               id: 'all', label: 'Full Overview',
@@ -904,7 +905,7 @@
           no: '06',
           name: 'Restaurants',
           meta: '1,400–3,500 sq.ft. · 14–22 wks',
-          img: '../static/img/setup-restaurant.webp',
+          img: '../static/img/setup-explorer/setup-restaurant.webp',
           aspects: [
             {
               id: 'all', label: 'Full Overview',
@@ -1203,11 +1204,24 @@
     var link = event.target.closest('a, button');
     if (!link) return;
     var href = link.getAttribute('href') || '';
-    if (!href) return;
     var lowerHref = href.toLowerCase();
     var section = getSection(link);
     var label = getLabel(link);
     var common = { link_url: href, link_text: label, page_section: section };
+    if (link.classList.contains('format-tab')) {
+      track('setup_format_select', { setup_format: link.getAttribute('data-id') || '', page_section: 'format_bar' });
+      return;
+    }
+    if (link.classList.contains('aspect-btn')) {
+      track('setup_zone_select', { zone_label: label, page_section: 'stage' });
+      return;
+    }
+    if ((link.id === 'detail-cta' || link.id === 'detail-wa-cta') && lowerHref.indexOf('wa.me') !== -1) {
+      var eyebrowEl = document.getElementById('detail-eyebrow');
+      track('zone_budget_whatsapp_click', { zone_context: eyebrowEl ? eyebrowEl.textContent.trim().slice(0, 100) : '', page_section: 'inspector' });
+      return;
+    }
+    if (!href) return;
 
     if (lowerHref.indexOf('tel:') === 0) { track('call_button_click', common); return; }
     if (lowerHref.indexOf('mailto:') === 0) { track('email_click', common); return; }

@@ -1,6 +1,6 @@
 # Culfusion
 
-> Culfusion is a food and beverage business consultancy based in Chennai, India. We help founders launch and fix cafes, cloud kitchens, restaurants, food trucks, kiosks and restobars across India and internationally (US, UK, Singapore and Europe) — from concept and kitchen design to menu R&D, costing, SOPs, staff training and grand opening.
+> Culfusion is a food and beverage business consultancy based in Chennai, India. We help founders launch and fix cafes, cloud kitchens, restaurants, food trucks, kiosks and restobars across India and internationally (US, UK, Singapore and Europe) - from concept and kitchen design to menu R&D, costing, SOPs, staff training and grand opening.
 
 Founded in 2024 by Santhosh Kumar, Culfusion has delivered 14+ F&B projects across Chennai, Mumbai, Bangalore, Delhi NCR, Hyderabad, Pune, Kolkata and Kochi.
 
@@ -30,7 +30,7 @@ Cafes and bistros, cloud and dark kitchens, restaurants and diners, food trucks,
 
 ## Cities served
 
-- [Chennai](https://www.culfusion.com/location/chennai.html) — headquarters
+- [Chennai](https://www.culfusion.com/location/chennai.html) - headquarters
 - [Mumbai](https://www.culfusion.com/location/mumbai.html)
 - [Bangalore](https://www.culfusion.com/location/bangalore.html)
 - [Delhi NCR](https://www.culfusion.com/location/delhi.html)
@@ -41,10 +41,10 @@ Cafes and bistros, cloud and dark kitchens, restaurants and diners, food trucks,
 
 ## International markets
 
-- [United States](https://www.culfusion.com/location/us.html) — remote-first & milestone on-site consulting (FDA/NSF-aligned layouts, USD costing)
-- [United Kingdom](https://www.culfusion.com/location/uk.html) — remote-first & milestone on-site consulting (EHO/Natasha's Law SOPs, GBP costing)
-- [Singapore](https://www.culfusion.com/location/singapore.html) — hybrid remote & on-site consulting (SFA/SCDF-aligned layouts, SGD costing)
-- [Europe](https://www.culfusion.com/location/europe.html) — remote-first & milestone on-site consulting (HACCP/CE specs, EUR costing)
+- [United States](https://www.culfusion.com/location/us.html) - remote-first & milestone on-site consulting (FDA/NSF-aligned layouts, USD costing)
+- [United Kingdom](https://www.culfusion.com/location/uk.html) - remote-first & milestone on-site consulting (EHO/Natasha's Law SOPs, GBP costing)
+- [Singapore](https://www.culfusion.com/location/singapore.html) - hybrid remote & on-site consulting (SFA/SCDF-aligned layouts, SGD costing)
+- [Europe](https://www.culfusion.com/location/europe.html) - remote-first & milestone on-site consulting (HACCP/CE specs, EUR costing)
 
 ## Planning tools
 
@@ -53,9 +53,9 @@ Cafes and bistros, cloud and dark kitchens, restaurants and diners, food trucks,
 
 ## Store & resources
 
-- [Food and Beverage Setup Playbook](https://www.culfusion.com/store/playbook.html): upcoming launch playbook for hospitality founders.
-- [Commercial Recipes](https://www.culfusion.com/store/recipes.html): custom R&D studio and standardized commercial recipe sheets.
-- [Products We Use](https://www.culfusion.com/store/products-we-use.html): chef-recommended kitchen smallwares, thermometers, scales and coffee equipment.
+- [Food and Beverage Setup Playbook](https://www.culfusion.com/store/playbook.html): upcoming India Launch Playbook (Digital PDF) for hospitality founders - contact on WhatsApp for details.
+- [Custom Recipe R&D & Menu Ideas](https://www.culfusion.com/store/recipes.html): custom recipe brief builder plus 120 menu ideas across 6 F&B formats, refined for each setup with full costing sheet, SOP, and commercial specs.
+- [Products We Use](https://www.culfusion.com/store/products-we-use.html): kitchen tools, knives, chopping boards, appliances, measuring sets, storage jars, and baking ingredients we use across commercial launches and R&D.
 
 ## How to start
 
