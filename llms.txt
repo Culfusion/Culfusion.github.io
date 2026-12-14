@@ -1,8 +1,8 @@
 # Culfusion
 
-> Culfusion is a food and beverage business consultancy based in Chennai, India. We help founders launch and fix cafes, cloud kitchens, restaurants, food trucks, kiosks and restobars across India and internationally (US, UK, Singapore and Europe) - from concept and kitchen design to menu R&D, costing, SOPs, staff training and grand opening.
+> Culfusion is a food and beverage business consultancy based in Chennai, India. We help founders launch and fix cafes, cloud kitchens, restaurants, food trucks, kiosks and restobars across India and internationally (US, UK, Singapore, Dubai/UAE and Europe) - from concept and kitchen design to menu R&D, costing, SOPs, staff training and grand opening.
 
-Founded in 2024 by Santhosh Kumar, Culfusion has delivered 14+ F&B projects across Chennai, Mumbai, Bangalore, Delhi NCR, Hyderabad, Pune, Kolkata and Kochi.
+Founded in 2024 by Santhosh Kumar, Culfusion has delivered 14+ F&B projects across Chennai, Mumbai, Bangalore, Delhi NCR, Hyderabad, Pune, Kolkata, Kochi and Coimbatore.
 
 ## Core services
 
@@ -45,11 +45,12 @@ Cafes and bistros, cloud and dark kitchens, restaurants and diners, food trucks,
 - [United States](https://www.culfusion.com/location/us.html) - remote-first & milestone on-site consulting (FDA/NSF-aligned layouts, USD costing)
 - [United Kingdom](https://www.culfusion.com/location/uk.html) - remote-first & milestone on-site consulting (EHO/Natasha's Law SOPs, GBP costing)
 - [Singapore](https://www.culfusion.com/location/singapore.html) - hybrid remote & on-site consulting (SFA/SCDF-aligned layouts, SGD costing)
+- [Dubai / UAE](https://www.culfusion.com/location/dubai.html) - Middle East hub consulting covering Dubai, Abu Dhabi, Sharjah & GCC (DM/DCD-aligned layouts, AED costing)
 - [Europe](https://www.culfusion.com/location/europe.html) - remote-first & milestone on-site consulting (HACCP/CE specs, EUR costing)
 
 ## Planning tools
 
-- [F&B Budget & Resource Estimator](https://www.culfusion.com/tools/budget-and-resource-calculator.html): interactive directional estimator with a Domestic (India) and Global (US, UK, Singapore, Europe) toggle for indicative hospitality setup budget ranges, space sizing, team headcount, capital split and launch timeline across 6 formats (for initial discussion only; exact budgets depend on project-specific factors).
+- [F&B Budget & Resource Estimator](https://www.culfusion.com/tools/budget-and-resource-calculator.html): interactive directional estimator with a Domestic (India) and Global (US, UK, Singapore, Dubai/UAE, Europe) toggle for indicative hospitality setup budget ranges, space sizing, team headcount, capital split and launch timeline across 6 formats (for initial discussion only; exact budgets depend on project-specific factors).
 - [F&B Setup Explorer](https://www.culfusion.com/tools/setup-explorer.html): interactive format and operational-zone breakdown across food trucks, cafés, kiosks, restobars, cloud kitchens and restaurants.
 
 ## Store & resources
