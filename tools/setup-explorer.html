@@ -101,7 +101,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="../static/font/Jamel.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Raleway:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Raleway:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Raleway:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="../static/css/home-v2.css">
   <style>
     .wrap-wide { width: min(1420px, 100% - 2.5rem); margin: 0 auto; }
@@ -517,6 +518,7 @@
       .inspector__sublabel { display: none; }
     }
   </style>
+  <link rel="preload" as="image" href="../static/img/setup-explorer/setup-truck.webp" fetchpriority="high">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -611,7 +613,7 @@
               <span class="stage-mode" id="stage-mode">Full Overview</span>
             </div>
             <img class="spotlight-layer spotlight-layer--gray" id="img-gray" src="../static/img/setup-explorer/setup-truck.webp" alt="">
-            <img class="spotlight-layer spotlight-layer--color" id="img-color" src="../static/img/setup-explorer/setup-truck.webp" alt="Food setup cutaway illustration">
+            <img class="spotlight-layer spotlight-layer--color" id="img-color" fetchpriority="high" decoding="sync" src="../static/img/setup-explorer/setup-truck.webp" alt="Food setup cutaway illustration">
             <img class="spotlight-layer spotlight-layer--baked" id="img-baked" src="" alt="" aria-hidden="true">
             <svg class="spotlight-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <polygon class="spotlight-poly" id="spotlight-poly" points="0,0 100,0 100,100 0,100"></polygon>
