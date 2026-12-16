@@ -26,7 +26,7 @@
   <meta name="theme-color" content="#0c1e34">
 
   <title>Interactive F&amp;B Setup Explorer - Food Trucks, Cafes, Cloud Kitchens &amp; More | Culfusion</title>
-  <meta name="description" content="Explore every operational zone across food trucks, cafes, food kiosks, restobars, cloud kitchens, and restaurants: equipment planning, utilities, compliance, and budget scoping.">
+  <meta name="description" content="Explore every part of the setup across food trucks, cafes, food kiosks, restobars, cloud kitchens, and restaurants: equipment planning, utilities, compliance, and budget scoping.">
   <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
 
   <link rel="canonical" href="https://www.culfusion.com/tools/setup-explorer.html">
@@ -37,7 +37,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.culfusion.com/tools/setup-explorer.html">
   <meta property="og:title" content="Interactive F&amp;B Setup Explorer - Food Trucks, Cafes, Cloud Kitchens &amp; More | Culfusion">
-  <meta property="og:description" content="Explore every operational zone across food trucks, cafes, food kiosks, restobars, cloud kitchens, and restaurants: equipment planning, utilities, compliance, and budget scoping.">
+  <meta property="og:description" content="Explore every part of the setup across food trucks, cafes, food kiosks, restobars, cloud kitchens, and restaurants: equipment planning, utilities, compliance, and budget scoping.">
   <meta property="og:image" content="https://www.culfusion.com/static/img/shared/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -48,12 +48,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.culfusion.com/tools/setup-explorer.html">
   <meta name="twitter:title" content="Interactive F&amp;B Setup Explorer - Food Trucks, Cafes, Cloud Kitchens &amp; More | Culfusion">
-  <meta name="twitter:description" content="Explore every operational zone across food trucks, cafes, food kiosks, restobars, cloud kitchens, and restaurants: equipment planning, utilities, compliance, and budget scoping.">
+  <meta name="twitter:description" content="Explore every part of the setup across food trucks, cafes, food kiosks, restobars, cloud kitchens, and restaurants: equipment planning, utilities, compliance, and budget scoping.">
   <meta name="twitter:image" content="https://www.culfusion.com/static/img/shared/og-cover.png">
   <meta name="twitter:image:alt" content="Culfusion Interactive F&amp;B Setup Explorer">
 
   <meta name="author" content="Culfusion">
-  <meta name="keywords" content="restaurant setup explorer, food truck layout zones, cloud kitchen operational zones, cafe floorplan zoning, F&amp;B kitchen setup tool, Culfusion">
+  <meta name="keywords" content="restaurant setup explorer, food truck setup parts, cloud kitchen setup layout, cafe setup breakdown, F&amp;B kitchen setup tool, Culfusion">
 
   <script type="application/ld+json">
   {
@@ -65,7 +65,7 @@
         "name": "Interactive F&amp;B Setup Explorer - Food Trucks, Cafes, Cloud Kitchens &amp; More | Culfusion",
         "url": "https://www.culfusion.com/tools/setup-explorer.html",
         "inLanguage": "en-IN",
-        "description": "Explore every operational zone across food trucks, cafes, food kiosks, restobars, cloud kitchens, and restaurants: equipment planning, utilities, compliance, and budget scoping.",
+        "description": "Explore every part of the setup across food trucks, cafes, food kiosks, restobars, cloud kitchens, and restaurants: equipment planning, utilities, compliance, and budget scoping.",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "isAccessibleForFree": true,
@@ -174,7 +174,7 @@
     .explorer-shell { padding: 1.35rem 0 3.25rem; }
     .explorer-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 390px;
+      grid-template-columns: minmax(0, 1fr) 300px;
       gap: 1.25rem;
       align-items: start;
     }
@@ -321,7 +321,7 @@
     .aspect-btn.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
     .aspect-btn.is-active .aspect-btn__num { color: var(--accent-bright); background: rgba(255,255,255,0.08); border-color: rgba(168,203,232,0.35); }
 
-    /* Right Column: Fixed-Height Editorial Inspector Card */
+    /* Right Column: Compact Action Panel */
     .inspector {
       background: var(--surface);
       border: 1px solid var(--line-strong);
@@ -329,43 +329,10 @@
       box-shadow: var(--shadow-flat);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      height: 572px;
-      overflow: hidden;
       min-width: 0;
     }
-    .inspector__top { padding: 1.25rem 1.35rem 1rem; display: flex; flex-direction: column; gap: 0.8rem; flex: 1 1 auto; overflow-y: auto; }
-    .inspector__meta-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-    .inspector__eyebrow { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0; }
-    .inspector__counter { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: var(--paper-2); border: 1px solid var(--line); padding: 0.18rem 0.45rem; }
-    .inspector h2 { font-family: var(--font-serif); font-size: 1.62rem; font-weight: 600; margin: 0; color: var(--ink); line-height: 1.12; }
-    .inspector__desc { margin: 0; font-size: 0.88rem; line-height: 1.58; color: var(--muted); }
-    .inspector__divider { border: 0; border-top: 1px solid var(--line); margin: 0.15rem 0; }
-    .inspector__sublabel { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0; }
-    .detail-checks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.48rem; }
-    .detail-checks li {
-      position: relative;
-      padding: 0.46rem 0.65rem 0.46rem 1.85rem;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-    .detail-checks li::before {
-      content: "";
-      position: absolute;
-      left: 0.72rem;
-      top: 50%;
-      width: 6px;
-      height: 6px;
-      transform: translateY(-50%);
-      background: var(--accent);
-    }
-
-    .inspector__footer { padding: 1rem 1.35rem 1.25rem; background: var(--paper-2); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.7rem; }
-    .inspector__actions { display: flex; flex-direction: column; gap: 0.5rem; }
+    .inspector__footer { padding: 1.15rem; background: var(--surface); display: flex; flex-direction: column; gap: 0.65rem; }
+    .inspector__actions { display: flex; flex-direction: column; gap: 0.65rem; }
     .inspector__actions .btn { width: 100%; justify-content: center; text-align: center; }
     .inspector .btn--cta { background: var(--ink); border-color: var(--ink); color: #fff; }
     .inspector .btn--cta:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -575,22 +542,14 @@
     <section class="sub-hero">
       <div class="wrap-wide sub-hero__row">
         <div>
-          <p class="eyebrow">Culfusion Interactive Tool · Format &amp; Zone Breakdown</p>
-          <h1><em id="hero-format-name">Food Truck</em>: operational zones &amp; build scope.</h1>
-          <p>Switch formats below and step through each zone for equipment specs, utility loads, compliance checkpoints, and budget scoping.</p>
+          <p class="eyebrow">Culfusion Interactive Tool · Format &amp; Setup Breakdown</p>
+          <h1><em id="hero-format-name">Food Truck</em>: setup parts &amp; build scope.</h1>
+          <p>Switch formats below and step through each part of the setup for equipment specs, utility loads, compliance checkpoints, and budget scoping.</p>
         </div>
         <div class="hero-stats" aria-label="Format quick facts">
           <div class="hero-stat">
             <span class="hero-stat__label">Footprint</span>
             <span class="hero-stat__val" id="hero-size">14–20 ft</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat__label">Build Time</span>
-            <span class="hero-stat__val" id="hero-timeline">8–10 wks</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat__label">Zones</span>
-            <span class="hero-stat__val" id="hero-zones">5 zones</span>
           </div>
         </div>
       </div>
@@ -604,7 +563,7 @@
       <div class="wrap-wide format-bar__inner" id="setup-nav-list"></div>
     </div>
 
-    <section class="wrap-wide explorer-shell" aria-label="Interactive zone explorer">
+    <section class="wrap-wide explorer-shell" aria-label="Interactive setup explorer">
       <div class="explorer-grid">
         <div class="stage-col">
           <div class="spotlight-stage" id="spotlight-stage">
@@ -621,41 +580,24 @@
             <span class="spotlight-label" id="spotlight-label">Vehicle Selection</span>
           </div>
 
-          <div class="mobile-stepper" aria-label="Step through zones">
+          <div class="mobile-stepper" aria-label="Step through setup parts">
             <div class="mobile-stepper__row">
-              <button type="button" class="mobile-stepper__btn" id="m-btn-prev" aria-label="Previous zone">&larr;</button>
-              <select class="mobile-stepper__select" id="m-zone-select" aria-label="Jump to zone"></select>
-              <button type="button" class="mobile-stepper__btn" id="m-btn-next" aria-label="Next zone">&rarr;</button>
+              <button type="button" class="mobile-stepper__btn" id="m-btn-prev" aria-label="Previous part">&larr;</button>
+              <select class="mobile-stepper__select" id="m-zone-select" aria-label="Jump to setup part"></select>
+              <button type="button" class="mobile-stepper__btn" id="m-btn-next" aria-label="Next part">&rarr;</button>
             </div>
             <div class="mobile-progress" id="m-progress" aria-hidden="true"></div>
           </div>
 
-          <div class="aspect-row" id="aspect-row" role="group" aria-label="Setup zones"></div>
+          <div class="aspect-row" id="aspect-row" role="group" aria-label="Setup parts"></div>
         </div>
 
-        <aside class="inspector" aria-live="polite">
-          <div class="inspector__top">
-            <div class="inspector__meta-row">
-              <p class="inspector__eyebrow" id="detail-eyebrow">Food Truck · Overview</p>
-              <span class="inspector__counter" id="detail-counter">1 / 6</span>
-            </div>
-            <h2 id="detail-title">Complete Food Truck Setup</h2>
-            <p class="inspector__desc" id="detail-desc"></p>
-            <hr class="inspector__divider">
-            <p class="inspector__sublabel">Key Scope &amp; Deliverables</p>
-            <ul class="detail-checks" id="detail-checks"></ul>
-          </div>
-
+        <aside class="inspector" aria-label="Setup actions">
           <div class="inspector__footer">
             <div class="inspector__actions">
               <a class="btn btn--cta" id="detail-cta" href="../tools/budget-and-resource-calculator.html">Estimate Full Budget</a>
               <a class="btn btn--ghost" id="detail-wa-cta" data-direct-wa href="https://wa.me/919789330590?text=Hi%20Culfusion%2C%20I%27d%20like%20to%20discuss%20a%20Food%20Truck%20setup." target="_blank" rel="noopener">Contact Us via WhatsApp</a>
             </div>
-            <div class="inspector__pager">
-              <button type="button" class="pager-btn" id="btn-prev" aria-label="Previous zone">&larr; Prev</button>
-              <button type="button" class="pager-btn" id="btn-next" aria-label="Next zone">Next &rarr;</button>
-            </div>
-            <p class="pager-hint">Tip: Use left/right arrow keys to step through zones</p>
           </div>
         </aside>
       </div>
@@ -678,8 +620,11 @@
           <li><a href="../index.html#process">Process &amp; engagements</a></li>
           <li><a href="../index.html#about">Who we are</a></li>
           <li><a href="../index.html#faq">FAQs</a></li>
-          <li><a href="../tools/setup-explorer.html" aria-current="page">Setup explorer</a></li>
+          <li><a href="../tools/setup-explorer.html">Setup explorer</a></li>
           <li><a href="../tools/budget-and-resource-calculator.html">Budget estimator</a></li>
+          <li><a href="../store/playbook.html">Playbook</a></li>
+          <li><a href="../store/recipes.html">Recipes</a></li>
+          <li><a href="../store/products-we-use.html">Products we use</a></li>
         </ul>
       </nav>
 
@@ -687,15 +632,15 @@
         <h2 class="footer__heading" id="footer-locations">Locations</h2>
         <p class="footer__sublabel">Domestic · India</p>
         <div class="footer__locations">
-          <a href="../location/mumbai.html">Mumbai</a>
-          <a href="../location/bangalore.html">Bangalore</a>
-          <a href="../location/delhi.html">Delhi NCR</a>
           <a href="../location/chennai.html">Chennai</a>
+          <a href="../location/bangalore.html">Bangalore</a>
+          <a href="../location/coimbatore.html">Coimbatore</a>
+          <a href="../location/kochi.html">Kochi</a>
+          <a href="../location/mumbai.html">Mumbai</a>
+          <a href="../location/delhi.html">Delhi NCR</a>
           <a href="../location/hyderabad.html">Hyderabad</a>
           <a href="../location/pune.html">Pune</a>
           <a href="../location/kolkata.html">Kolkata</a>
-          <a href="../location/kochi.html">Kochi</a>
-          <a href="../location/coimbatore.html">Coimbatore</a>
         </div>
         <p class="footer__sublabel">Global</p>
         <div class="footer__locations">
@@ -795,7 +740,7 @@
               full: true
             },
             {
-              id: 'selection', label: 'Vehicle & Chassis',
+              id: 'selection', label: 'Vehicle',
               img: '../static/img/setup-explorer/setup-truck-selection.webp',
               title: 'Chassis, Cab & Axle Payload Selection',
               desc: 'Matching wheelbase, Gross Vehicle Weight (GVW), rear-axle load distribution, and standing clearance (>= 6 ft 3 in) to your equipment weight before cutting metal.',
@@ -803,7 +748,7 @@
               poly: [[19, 62], [53, 55], [69, 26], [76, 23], [84, 41], [84, 57], [47, 83], [19, 71]]
             },
             {
-              id: 'fabrication', label: 'SS Fabrication & Hood',
+              id: 'fabrication', label: 'Equipment',
               img: '../static/img/setup-explorer/setup-truck-fabrication.webp',
               title: 'SS 304 Interior, Water Tanks & Exhaust',
               desc: 'Food-grade 304 stainless steel cooking line, anti-skid flooring, rattle-proof chiller latches, fresh/grey water tanks, and rooftop baffle exhaust canopy.',
@@ -827,7 +772,7 @@
               poly: [[54.5, 33.5], [67.5, 27], [73, 33], [71, 52], [54.5, 60]]
             },
             {
-              id: 'parking', label: 'Parking & Commissary',
+              id: 'parking', label: 'Parking',
               img: '../static/img/setup-explorer/setup-truck-parking.webp',
               title: 'Pitch Clearance, Utilities & Base Kitchen',
               desc: 'Service-side queue clearance on site, overnight base-kitchen docking for heavy prep, fresh water refill, greywater/oil disposal, and municipal vending permits.',
@@ -851,7 +796,7 @@
               full: true
             },
             {
-              id: 'bar', label: 'Espresso Bar & Display',
+              id: 'bar', label: 'Coffee Bar',
               img: '../static/img/setup-explorer/setup-cafe-bar.webp',
               title: 'Barista Triangle, RO Water & Pastry Case',
               desc: 'Zero-step barista workflow linking 2-group espresso, dual grinders, knock-box, under-counter milk chillers, mineral-balanced RO water (50–75 ppm TDS), and pastry POS.',
@@ -859,7 +804,7 @@
               poly: [[56, 40], [65, 27], [81, 41], [81, 61], [68, 70], [56, 56]]
             },
             {
-              id: 'kitchen', label: 'Prep Kitchen & Hood',
+              id: 'kitchen', label: 'Kitchen',
               img: '../static/img/setup-explorer/setup-cafe-kitchen.webp',
               title: 'All-Day Brunch Kitchen & Pass Hatch',
               desc: 'Compact combi-oven and hot brunch line with balanced exhaust hood, separated dish/scullery wash, cold prep tables, and direct food pass to the floor.',
@@ -867,7 +812,7 @@
               poly: [[37, 25], [51, 10], [67, 25], [56, 46], [41, 42]]
             },
             {
-              id: 'seating', label: 'Seating & Flow',
+              id: 'seating', label: 'Dining Setup',
               img: '../static/img/setup-explorer/setup-cafe-seating.webp',
               title: 'Banquette, 2-Tops & Acoustic Zoning',
               desc: 'Perimeter upholstered banquettes paired with joinable 2-tops, outlet-equipped work tables, acoustic ceiling baffles, and >= 900 mm server circulation aisles.',
@@ -875,7 +820,7 @@
               poly: [[20, 38], [37, 25], [45, 34], [54, 59], [62, 65], [52, 74], [20, 55]]
             },
             {
-              id: 'branding', label: 'Storefront & Awning',
+              id: 'branding', label: 'Branding',
               img: '../static/img/setup-explorer/setup-cafe-branding.webp',
               title: 'Street Glazing, Awning & Blade Signage',
               desc: 'Full-height street glazing showcasing interior bar energy, weather awning, air-curtain threshold for HVAC retention, and perpendicular pedestrian blade signage.',
@@ -907,7 +852,7 @@
               poly: [[35, 55], [52, 48], [67, 56], [67, 71], [52, 82], [35, 69]]
             },
             {
-              id: 'equipment', label: 'Equipment & Sinks',
+              id: 'equipment', label: 'Equipment',
               img: '../static/img/setup-explorer/setup-kiosk-equipment.webp',
               title: 'High-Output Line, Chillers & Dual Sinks',
               desc: 'Load-balanced beverage/grill kit within mall 3-phase kW allocations, ventless/hood filtration, under-counter chillers, dry storage, and dual handwash/dish sinks.',
@@ -915,20 +860,12 @@
               poly: [[31, 41], [50, 30], [71, 46], [69, 57], [51, 67], [31, 55]]
             },
             {
-              id: 'branding', label: 'Canopy & Menu Boards',
+              id: 'branding', label: 'Branding',
               img: '../static/img/setup-explorer/setup-kiosk-branding.webp',
               title: 'Structural Canopy & Readable Menu Boards',
               desc: 'Landlord height-compliant 4-post gantry supporting glare-free backlit menu boards readable from 15 m away plus directional task lighting.',
               checks: ['Mall height compliance', 'High-contrast pricing', 'Track task illumination'],
               poly: [[26, 24], [50, 7], [74, 24], [74, 35], [50, 44], [26, 35]]
-            },
-            {
-              id: 'access', label: 'Queue & Floor Pad',
-              img: '../static/img/setup-explorer/setup-kiosk-access.webp',
-              title: 'Raised Utility Floor & Queue Stanchions',
-              desc: 'Concealed sub-floor trench routing water, drainage, and power without core-drilling mall slabs, framed by anti-slip edges and stanchion queue paths.',
-              checks: ['Concealed MEP floor deck', 'Anti-slip perimeter ramp', 'Fire-corridor queue cap'],
-              poly: [[18.5, 67], [50, 94.5], [81.5, 67], [50, 43]]
             }
           ]
         },
@@ -942,12 +879,12 @@
             {
               id: 'all', label: 'Full Overview',
               title: 'Complete Pub & Restobar Layout',
-              desc: 'High-ticket hospitality design anchoring an island service bar with heavy kitchen production, acoustic dining/booth zones, and Fire NOC + Excise compliance.',
+              desc: 'High-ticket hospitality design anchoring an island service bar with heavy kitchen production, acoustic dining/booth areas, and Fire NOC + Excise compliance.',
               checks: ['1,800–4,500 sq.ft.', 'Island bar + BOH sync', 'Excise & Fire NOC ready'],
               full: true
             },
             {
-              id: 'bar', label: 'Island Bar & Back-Bar',
+              id: 'bar', label: 'Open Bar',
               img: '../static/img/setup-explorer/setup-restobar-bar.webp',
               title: '360° Service Wells, Draught & Stock Display',
               desc: 'Dual bartender wells eliminating step crossovers, insulated glycol draught lines, underbar chillers, triple-sink glasswash, and lockable back-bar inventory control.',
@@ -955,7 +892,7 @@
               poly: [[37, 41], [49, 27], [61, 38], [59, 57], [49, 68], [37, 56]]
             },
             {
-              id: 'kitchen', label: 'Rear Kitchen Line',
+              id: 'kitchen', label: 'Kitchen',
               img: '../static/img/setup-explorer/setup-restobar-kitchen.webp',
               title: 'High-BTU Bar Bites Kitchen & Scullery',
               desc: 'Heavy-duty fryer, grill, and range line under balanced fresh-air exhaust, separate prep/pot wash, walk-in cold room access, and acoustic double-swing doors.',
@@ -963,20 +900,12 @@
               poly: [[40, 22], [50.5, 8], [73.5, 34], [64, 46], [49, 31]]
             },
             {
-              id: 'seating', label: 'Booths & Dining Zones',
+              id: 'seating', label: 'Booths & Dining',
               img: '../static/img/setup-explorer/setup-restobar-seating.webp',
               title: 'Acoustic Booths, High-Tops & Service Trunks',
               desc: 'High-back acoustic booths for group bottle service paired with movable high-top tables near the bar and >= 1.2 m server/busser walkways.',
               checks: ['Sightlines to bar & stage', 'Acoustic booth absorbers', '1.2 m server trunk aisles'],
               poly: [[18.5, 43], [38, 28], [42, 48], [50, 68], [63, 57], [70, 66], [50, 90], [18.5, 58]]
-            },
-            {
-              id: 'compliance', label: 'Fire Exit & Compliance',
-              img: '../static/img/setup-explorer/setup-restobar-compliance.webp',
-              title: 'Panic Egress, Fire NOC & Excise Store Norms',
-              desc: 'Unobstructed illuminated emergency egress corridor with push-bar panic doors, sprinkler/hydrant access, and state Excise bonded liquor storage compliance.',
-              checks: ['1.5 m+ Fire NOC egress', 'Panic push-bar hardware', 'Bonded excise liquor store'],
-              poly: [[66, 40], [74, 34], [81.5, 43], [81.5, 57], [72, 65], [66, 56]]
             }
           ]
         },
@@ -995,7 +924,7 @@
               full: true
             },
             {
-              id: 'cold', label: 'Walk-In & Cold Chain',
+              id: 'cold', label: 'Storage',
               img: '../static/img/setup-explorer/setup-cloud-cold.webp',
               title: 'Receiving, Walk-In Chiller & Segregated Cold Line',
               desc: 'Insulated cold room with stainless dunnage racks plus upright chillers separating vegetarian, raw protein, and prepped sauces under strict FIFO batch dates.',
@@ -1003,7 +932,7 @@
               poly: [[39.5, 17], [52, 6], [69, 22], [60, 41], [48, 35], [39.5, 25]]
             },
             {
-              id: 'hotline', label: 'Hot Line & Exhaust',
+              id: 'hotline', label: 'Kitchen',
               img: '../static/img/setup-explorer/setup-cloud-hotline.webp',
               title: 'Modular Cook Line & Make-Up Air Hood',
               desc: 'Multi-brand hot line pairing high-BTU wok burners, twin fryers, and combi ovens under a fresh-air-balanced baffle hood for sub-12-minute ticket pacing.',
@@ -1025,14 +954,6 @@
               desc: 'Outward pass-through pickup hatch and weather-protected waiting curb keeping delivery riders completely outside kitchen hygiene boundaries.',
               checks: ['Zero rider entry barrier', 'Numbered order cubbies', 'Weather-shaded waiting bay'],
               poly: [[63, 62], [81, 38], [91, 61], [68, 94], [63, 86]]
-            },
-            {
-              id: 'mep', label: 'Grease Trap & Drainage',
-              img: '../static/img/setup-explorer/setup-cloud-mep.webp',
-              title: 'Sloped Epoxy Floors, Trench Drains & Grease Trap',
-              desc: 'Heavy-duty sloped epoxy flooring with SS grate floor troughs feeding a serviced grease interceptor tank plus sanitary cove-base wall corners.',
-              checks: ['Sloped SS trench drains', 'Accessible grease trap', 'Sanitary coved wall joints'],
-              poly: [[10, 56], [34, 72], [44, 79], [34, 95], [10, 69]]
             }
           ]
         },
@@ -1051,9 +972,9 @@
               full: true
             },
             {
-              id: 'kitchen', label: 'Commercial Kitchen',
+              id: 'kitchen', label: 'Kitchen',
               img: '../static/img/setup-explorer/setup-restaurant-kitchen.webp',
-              title: 'Zone-Split Kitchen, Exhaust MEP & Dish Pit',
+              title: 'Sectioned Kitchen, Exhaust MEP & Dish Pit',
               desc: 'Segregated raw/veg prep, garde manger, heavy range/tandoor line with balanced fresh-air extraction, and isolated dirty-to-clean scullery flow.',
               checks: ['Veg / non-veg prep split', 'Fresh-air balanced hood', 'One-way scullery wash'],
               poly: [[20, 29], [46, 8], [56, 20], [34, 49], [20, 40]]
@@ -1112,8 +1033,6 @@
       var spotlightStage = document.getElementById('spotlight-stage');
       var heroFormatName = document.getElementById('hero-format-name');
       var heroSize = document.getElementById('hero-size');
-      var heroTimeline = document.getElementById('hero-timeline');
-      var heroZones = document.getElementById('hero-zones');
 
       var activeSetup = SETUPS[0];
       var activeIdx = 0;
@@ -1181,7 +1100,7 @@
         }
 
         if (stageMode) {
-          stageMode.textContent = a.full ? 'Full Overview' : 'Zone 0' + activeIdx + ' · ' + a.label;
+          stageMode.textContent = a.full ? 'Full Overview' : 'Part 0' + activeIdx + ' · ' + a.label;
         }
         if (mZoneSelect) mZoneSelect.value = String(activeIdx);
         if (mProgress) {
@@ -1189,35 +1108,31 @@
             seg.classList.toggle('is-active', i === activeIdx);
           });
         }
-        detailEyebrow.textContent = a.full ? activeSetup.name + ' · Overview' : 'Zone 0' + activeIdx + ' · ' + a.label;
+        if (detailEyebrow) detailEyebrow.textContent = a.full ? activeSetup.name + ' · Overview' : 'Part 0' + activeIdx + ' · ' + a.label;
         if (detailCounter) detailCounter.textContent = (activeIdx + 1) + ' / ' + total;
-        detailTitle.textContent = a.title;
-        detailDesc.textContent = a.desc;
-        detailChecks.innerHTML = (a.checks || []).map(function (c) {
-          return '<li>' + c + '</li>';
-        }).join('');
+        if (detailTitle) detailTitle.textContent = a.title;
+        if (detailDesc) detailDesc.textContent = a.desc;
+        if (detailChecks) {
+          detailChecks.innerHTML = (a.checks || []).map(function (c) {
+            return '<li>' + c + '</li>';
+          }).join('');
+        }
 
         if (detailCta) {
           detailCta.className = 'btn btn--cta';
-          if (a.full) {
-            detailCta.href = '../tools/budget-and-resource-calculator.html';
-            detailCta.removeAttribute('target');
-            detailCta.removeAttribute('rel');
-            detailCta.removeAttribute('data-direct-wa');
-            detailCta.textContent = 'Estimate Full Budget';
-            if (detailWaCta) {
-              detailWaCta.style.display = '';
-              detailWaCta.href = 'https://wa.me/919789330590?text=' + encodeURIComponent("Hi Culfusion, I'd like to discuss setting up a " + activeSetup.name + ".");
-            }
-          } else {
-            var msg = "Hi Culfusion, I'd like a specific budget estimate for " + activeSetup.name + ' - ' + a.label + ' (' + a.title + ').';
-            detailCta.href = 'https://wa.me/919789330590?text=' + encodeURIComponent(msg);
-            detailCta.setAttribute('target', '_blank');
-            detailCta.setAttribute('rel', 'noopener');
-            detailCta.setAttribute('data-direct-wa', '');
-            detailCta.textContent = 'Get Area Budget via WhatsApp';
-            if (detailWaCta) detailWaCta.style.display = 'none';
-          }
+          var calcFormat = activeSetup.id === 'cloud' ? 'darkkitchen' : activeSetup.id;
+          detailCta.href = '../tools/budget-and-resource-calculator.html?format=' + encodeURIComponent(calcFormat);
+          detailCta.removeAttribute('target');
+          detailCta.removeAttribute('rel');
+          detailCta.removeAttribute('data-direct-wa');
+          detailCta.textContent = 'Estimate Full Budget';
+        }
+        if (detailWaCta) {
+          detailWaCta.style.display = '';
+          var waMsg = a.full
+            ? "Hi Culfusion, I'd like to discuss setting up a " + activeSetup.name + "."
+            : "Hi Culfusion, I'd like to discuss the " + a.label + " part of a " + activeSetup.name + " setup.";
+          detailWaCta.href = 'https://wa.me/919789330590?text=' + encodeURIComponent(waMsg);
         }
 
         if (shouldUpdateHash !== false) updateHash();
@@ -1235,8 +1150,6 @@
 
         var parts = (activeSetup.meta || '').split('·');
         if (heroSize) heroSize.textContent = (parts[0] || '').trim();
-        if (heroTimeline) heroTimeline.textContent = (parts[1] || '').trim();
-        if (heroZones) heroZones.textContent = (activeSetup.aspects.length - 1) + ' zones';
 
         imgBaked.classList.remove('is-visible');
         imgBaked.src = '';

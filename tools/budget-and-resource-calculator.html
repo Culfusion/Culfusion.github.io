@@ -74,7 +74,7 @@
         "operatingSystem": "Web",
         "inLanguage": "en-IN",
         "isAccessibleForFree": true,
-        "description": "Indicative setup budget range, space requirement, team size, capital split and launch timeline estimator for cafes, kiosks, food trucks, restobars, dark kitchens and restaurants across India and globally (US, UK, Singapore, Dubai &amp; Europe).",
+        "description": "Indicative setup budget range, space requirement, team size, capital split and launch timeline estimator for cafes, kiosks, food trucks, restobars, cloud kitchens and restaurants across India and globally (US, UK, Singapore, Dubai &amp; Europe).",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -159,20 +159,22 @@
       color: #fff;
     }
 
-    /* Main two-column layout */
-    .calc-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
-      align-items: start;
-      gap: clamp(1.5rem, 3vw, 2.5rem);
+    /* Unified 3-step input card + balanced output card */
+    .calc-section {
+      padding-top: clamp(1.5rem, 2.8vw, 2.25rem);
+      padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
     }
 
-    .calc-controls {
+    .calc-layout {
       display: grid;
-      gap: 1.75rem;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      align-items: stretch;
+      gap: clamp(1.25rem, 2.5vw, 2rem);
     }
 
     .calc-group {
+      display: flex;
+      flex-direction: column;
       border: 1px solid var(--line);
       background: var(--surface);
     }
@@ -183,7 +185,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 0.5rem 1rem;
-      padding: 1rem 1.3rem;
+      padding: 0.9rem 1.3rem;
       border-bottom: 1px solid var(--line);
       background: var(--paper-2);
     }
@@ -191,7 +193,7 @@
     .calc-group__title {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: clamp(1.22rem, 1.6vw, 1.42rem);
+      font-size: clamp(1.2rem, 1.5vw, 1.38rem);
       font-weight: 600;
       color: var(--ink);
     }
@@ -204,11 +206,93 @@
       color: var(--accent);
     }
 
-    .choice-grid {
+    .calc-panel-body {
+      flex: 1;
+      padding: 1.15rem 1.3rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+    }
+
+    .calc-step-block {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .format-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1px;
-      background: var(--line);
+      border: 1px solid var(--line-strong);
+      background: var(--line-strong);
+    }
+
+    .format-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      padding: 0.68rem 0.78rem;
+      border: 0;
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+    }
+
+    .format-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s var(--ease);
+    }
+
+    .format-btn:hover {
+      background: var(--paper-2);
+    }
+
+    .format-btn:hover::before,
+    .format-btn[aria-pressed="true"]::before {
+      transform: scaleX(1);
+    }
+
+    .format-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .format-btn__no {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .format-btn[aria-pressed="true"] .format-btn__no {
+      color: var(--accent-bright);
+    }
+
+    .format-btn__name {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .format-btn[aria-pressed="true"] .format-btn__name {
+      color: #fff;
     }
 
     .choice-btn {
@@ -319,17 +403,30 @@
     }
 
     .seg-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.16rem;
       padding: 0.68rem 0.5rem;
       border: 0;
       background: var(--surface);
       color: var(--muted);
       font-family: var(--font-sans);
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
       transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .seg-btn__sub {
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      opacity: 0.78;
     }
 
     .seg-btn:hover {
@@ -342,10 +439,27 @@
       color: var(--paper);
     }
 
-    /* Sticky summary panel */
+    .calc-subblock {
+      padding: 1.05rem 1.3rem 1.2rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .calc-subblock:last-child {
+      border-bottom: 0;
+    }
+
+    .calc-subblock__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Summary & conversion card */
     .calc-summary {
-      position: sticky;
-      top: calc(var(--header-h) + 1.25rem);
+      display: flex;
+      flex-direction: column;
       border: 1px solid var(--ink);
       background: var(--surface);
       box-shadow: var(--shadow-flat);
@@ -412,69 +526,72 @@
       color: var(--muted);
     }
 
-    .calc-breakdown {
-      padding: 1.35rem 1.5rem;
+    .calc-consult {
+      flex: 1;
+      padding: 1.1rem 1.5rem 0.95rem;
+      background: var(--surface);
     }
 
-    .calc-bar {
-      display: flex;
-      height: 10px;
-      margin-bottom: 1.1rem;
-      border: 1px solid var(--line-strong);
-      background: var(--paper-2);
-      overflow: hidden;
+    .calc-consult__title {
+      margin: 0 0 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
     }
 
-    .calc-bar__seg {
-      height: 100%;
-      transition: width 0.35s var(--ease);
-    }
-
-    .seg-kitchen { background: var(--ink); }
-    .seg-interior { background: var(--accent); }
-    .seg-deposit { background: #5a8cb8; }
-    .seg-working { background: var(--mist); }
-
-    .calc-rows {
+    .calc-consult__list {
       margin: 0;
       padding: 0;
       list-style: none;
-      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 0.52rem;
     }
 
-    .calc-rows li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.65rem 0;
-      border-bottom: 1px solid var(--line);
+    .calc-consult__list li {
+      position: relative;
+      padding-left: 1.25rem;
       font-size: 0.85rem;
-    }
-
-    .calc-row__name {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
+      line-height: 1.42;
       color: var(--text);
     }
 
-    .calc-swatch {
-      width: 8px;
-      height: 8px;
-      flex: none;
-    }
-
-    .calc-row__amt {
-      font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
+    .calc-consult__list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.42rem;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
     }
 
     .calc-summary__actions {
       display: grid;
       gap: 0.65rem;
-      padding: 0 1.5rem 1.5rem;
+      padding: 0 1.5rem 1.45rem;
+    }
+
+    .calc-summary__actions .btn--primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(12, 30, 52, 0.2);
+    }
+
+    .calc-summary__actions .btn--primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .calc-trust {
+      margin: 0;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
     }
 
     .calc-disclaimer {
@@ -558,16 +675,16 @@
       gap: 0.75rem;
       box-shadow: 0 -10px 28px rgba(5, 14, 28, 0.32);
     }
-    .m-est-bar__info { min-width: 0; display: flex; flex-direction: column; gap: 0.08rem; }
+    .m-est-bar__info { min-width: 0; display: flex; flex-direction: column; gap: 0.08rem; text-decoration: none; color: inherit; }
     .m-est-bar__lbl { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .m-est-bar__val { font-family: var(--font-serif); font-size: 1.32rem; font-weight: 600; line-height: 1.05; color: #fff; white-space: nowrap; }
     .m-est-bar__btn {
       flex: 0 0 auto;
       appearance: none;
       border: 1px solid var(--accent-bright);
-      background: var(--paper);
-      color: var(--ink);
-      padding: 0.52rem 0.85rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.58rem 0.9rem;
       font: inherit;
       font-size: 0.68rem;
       font-weight: 700;
@@ -583,7 +700,6 @@
       }
 
       .calc-summary {
-        position: static;
         scroll-margin-top: calc(var(--header-h) + 1rem);
       }
 
@@ -597,12 +713,8 @@
     }
 
     @media (max-width: 720px) {
-      .choice-grid {
+      .format-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .calc-fields {
-        grid-template-columns: minmax(0, 1fr);
       }
 
       .calc-summary__kpis {
@@ -618,21 +730,17 @@
       .hero-stat { padding: 0.4rem 0.6rem; }
       .hero-stat__val { font-size: 0.76rem; }
       .calc-section { padding-top: 1.15rem; padding-bottom: 5.75rem; }
-      .calc-controls { gap: 0.95rem; }
       .calc-group__head { padding: 0.72rem 0.9rem; }
       .calc-group__title { font-size: 1.14rem; }
-      .calc-fields { padding: 0.85rem; gap: 0.9rem; }
-      .seg-btn { padding: 0.6rem 0.5rem; font-size: 0.74rem; }
-      .loc-pills { gap: 0.38rem; padding: 0.8rem; }
+      .calc-panel-body { padding: 0.9rem; gap: 0.95rem; }
+      .seg-btn { padding: 0.6rem 0.45rem; font-size: 0.72rem; }
+      .loc-pills { gap: 0.38rem; }
       .loc-pill { padding: 0.42rem 0.64rem; font-size: 0.75rem; }
-      .choice-btn { padding: 0.72rem 0.75rem; gap: 0.16rem; }
-      .choice-btn__name { font-size: 1.02rem; }
-      .choice-btn__meta { display: none; }
       .calc-summary__top { padding: 1.15rem 1.05rem 1rem; }
       .calc-kpi { padding: 0.65rem 0.45rem; }
       .calc-kpi__val { font-size: 0.88rem; }
       .calc-kpi__lbl { font-size: 0.58rem; }
-      .calc-breakdown { padding: 0.95rem 1.05rem; }
+      .calc-consult { padding: 1rem 1.05rem 0.85rem; }
       .calc-summary__actions { padding: 0 1.05rem 1.15rem; }
       .calc-disclaimer { margin-top: 1.25rem; padding: 0.9rem 1rem; }
       .calc-disclaimer p { font-size: 0.8rem; line-height: 1.48; }
@@ -751,136 +859,98 @@
       <div class="container">
         <div class="calc-layout">
 
-          <!-- Left column: 3-step flow (Market -> Location -> Setup type) -->
-          <div class="calc-controls">
-
-            <!-- 1. Market Region -->
-            <div class="calc-group reveal">
-              <div class="calc-group__head">
-                <h3 class="calc-group__title">1. Market region</h3>
-                <span class="calc-group__step">Domestic or Global</span>
-              </div>
-              <div class="seg-row seg-row--2" role="group" aria-label="Select market region" id="region-row">
-                <button type="button" class="seg-btn" data-region="domestic" aria-pressed="true">Domestic · India (INR)</button>
-                <button type="button" class="seg-btn" data-region="global" aria-pressed="false">Global · US, UK, SG, EU, UAE</button>
-              </div>
+          <!-- Left column: Unified 3-step configurator (Format -> Market & City -> Scale) -->
+          <div class="calc-group reveal">
+            <div class="calc-group__head">
+              <h3 class="calc-group__title">Build your estimate</h3>
+              <span class="calc-group__step" id="loc-list-label">3 quick steps</span>
             </div>
 
-            <!-- 2. City or Location -->
-            <div class="calc-group reveal">
-              <div class="calc-group__head">
-                <h3 class="calc-group__title">2. City or location</h3>
-                <span class="calc-group__step" id="loc-list-label">Locations: Domestic (India)</span>
-              </div>
-              <div class="loc-pills" role="group" aria-labelledby="loc-list-label" id="loc-pills"></div>
-            </div>
-
-            <!-- 3. Type of Setup & Scale -->
-            <div class="calc-group reveal">
-              <div class="calc-group__head">
-                <h3 class="calc-group__title">3. Type of setup</h3>
-                <span class="calc-group__step">Format &amp; scale</span>
-              </div>
-              <div class="calc-fields calc-fields--stack">
-                <div class="choice-grid" role="group" aria-label="Select type of setup" id="format-grid">
-                  <button type="button" class="choice-btn" data-format="cafe" aria-pressed="true">
-                    <span class="choice-btn__no">01 · Format</span>
-                    <span class="choice-btn__name">Cafés &amp; Bistros</span>
-                    <span class="choice-btn__meta">Specialty coffee, curated menu &amp; seating</span>
+            <div class="calc-panel-body">
+              <div class="calc-step-block">
+                <span class="calc-label">1. Choose format</span>
+                <div class="format-grid" role="group" aria-label="Select type of setup" id="format-grid">
+                  <button type="button" class="format-btn" data-format="truck" aria-pressed="true">
+                    <span class="format-btn__no">01</span>
+                    <span class="format-btn__name">Food Trucks</span>
                   </button>
-                  <button type="button" class="choice-btn" data-format="kiosk" aria-pressed="false">
-                    <span class="choice-btn__no">02 · Format</span>
-                    <span class="choice-btn__name">Kiosks</span>
-                    <span class="choice-btn__meta">Grab-and-go counter &amp; low manpower</span>
+                  <button type="button" class="format-btn" data-format="kiosk" aria-pressed="false">
+                    <span class="format-btn__no">02</span>
+                    <span class="format-btn__name">Kiosks</span>
                   </button>
-                  <button type="button" class="choice-btn" data-format="truck" aria-pressed="false">
-                    <span class="choice-btn__no">03 · Format</span>
-                    <span class="choice-btn__name">Food Trucks</span>
-                    <span class="choice-btn__meta">Mobile kitchen fabrication &amp; fast service</span>
+                  <button type="button" class="format-btn" data-format="cafe" aria-pressed="false">
+                    <span class="format-btn__no">03</span>
+                    <span class="format-btn__name">Cafés &amp; Bistros</span>
                   </button>
-                  <button type="button" class="choice-btn" data-format="restobar" aria-pressed="false">
-                    <span class="choice-btn__no">04 · Format</span>
-                    <span class="choice-btn__name">Pubs &amp; Restobars</span>
-                    <span class="choice-btn__meta">Bar flow, mixology &amp; excise licensing</span>
+                  <button type="button" class="format-btn" data-format="restaurant" aria-pressed="false">
+                    <span class="format-btn__no">04</span>
+                    <span class="format-btn__name">Restaurants &amp; Diners</span>
                   </button>
-                  <button type="button" class="choice-btn" data-format="darkkitchen" aria-pressed="false">
-                    <span class="choice-btn__no">05 · Format</span>
-                    <span class="choice-btn__name">Dark Kitchens &amp; Takeaways</span>
-                    <span class="choice-btn__meta">Delivery-first &amp; lean operations</span>
+                  <button type="button" class="format-btn" data-format="darkkitchen" aria-pressed="false">
+                    <span class="format-btn__no">05</span>
+                    <span class="format-btn__name">Cloud Kitchens</span>
                   </button>
-                  <button type="button" class="choice-btn" data-format="restaurant" aria-pressed="false">
-                    <span class="choice-btn__no">06 · Format</span>
-                    <span class="choice-btn__name">Restaurants &amp; Diners</span>
-                    <span class="choice-btn__meta">Full kitchen, dining room &amp; SOPs</span>
+                  <button type="button" class="format-btn" data-format="restobar" aria-pressed="false">
+                    <span class="format-btn__no">06</span>
+                    <span class="format-btn__name">Pubs &amp; Restobars</span>
                   </button>
                 </div>
+              </div>
 
-                <div class="calc-field">
-                  <span class="calc-label">Build &amp; scale tier</span>
-                  <div class="seg-row" role="group" aria-label="Build and scale tier" id="tier-row">
-                    <button type="button" class="seg-btn" data-tier="compact" aria-pressed="false">Compact</button>
-                    <button type="button" class="seg-btn" data-tier="standard" aria-pressed="true">Standard</button>
-                    <button type="button" class="seg-btn" data-tier="flagship" aria-pressed="false">Flagship</button>
-                  </div>
+              <div class="calc-step-block">
+                <span class="calc-label">2. Market &amp; city</span>
+                <div class="seg-row seg-row--2" role="group" aria-label="Select market region" id="region-row">
+                  <button type="button" class="seg-btn" data-region="domestic" aria-pressed="true">Domestic · India (INR)</button>
+                  <button type="button" class="seg-btn" data-region="global" aria-pressed="false">Global · US, UK, SG, EU, UAE</button>
+                </div>
+                <div class="loc-pills" role="group" aria-labelledby="loc-list-label" id="loc-pills"></div>
+              </div>
+
+              <div class="calc-step-block">
+                <span class="calc-label">3. Build &amp; scale tier</span>
+                <div class="seg-row" role="group" aria-label="Build and scale tier" id="tier-row">
+                  <button type="button" class="seg-btn" data-tier="compact" aria-pressed="false">Compact <span class="seg-btn__sub">Lean footprint</span></button>
+                  <button type="button" class="seg-btn" data-tier="standard" aria-pressed="true">Standard <span class="seg-btn__sub">Balanced build</span></button>
+                  <button type="button" class="seg-btn" data-tier="flagship" aria-pressed="false">Flagship <span class="seg-btn__sub">Signature fit-out</span></button>
                 </div>
               </div>
             </div>
-
           </div>
 
-          <!-- Right column: concise directional summary -->
+          <!-- Right column: Live Benchmark & Consultation CTA -->
           <aside class="calc-summary reveal" id="breakdown" aria-labelledby="summary-title">
             <div class="calc-summary__top">
-              <p class="calc-summary__eyebrow" id="summary-eyebrow">Chennai · Cafés &amp; Bistros · Standard</p>
-              <h3 class="calc-summary__total" id="summary-title" aria-live="polite">₹21 L – ₹29 L</h3>
-              <p class="calc-summary__sub" id="summary-sub">Indicative total setup range including initial launch buffer</p>
+              <p class="calc-summary__eyebrow" id="summary-eyebrow">Chennai · Food Trucks · Standard</p>
+              <h3 class="calc-summary__total" id="summary-title" aria-live="polite">₹11.5 L – ₹16 L</h3>
+              <p class="calc-summary__sub" id="summary-sub">Indicative total setup range in INR including initial launch buffer</p>
             </div>
 
             <div class="calc-summary__kpis">
               <div class="calc-kpi">
-                <p class="calc-kpi__val" id="kpi-space">700–1,100 sq.ft.</p>
+                <p class="calc-kpi__val" id="kpi-space">14–20 ft</p>
                 <p class="calc-kpi__lbl">Space guide</p>
               </div>
               <div class="calc-kpi">
-                <p class="calc-kpi__val" id="kpi-team">7–10 staff</p>
+                <p class="calc-kpi__val" id="kpi-team">3–4 staff</p>
                 <p class="calc-kpi__lbl">Team size</p>
               </div>
               <div class="calc-kpi">
-                <p class="calc-kpi__val" id="kpi-timeline">12–16 wks</p>
+                <p class="calc-kpi__val" id="kpi-timeline">8–10 wks</p>
                 <p class="calc-kpi__lbl">Launch window</p>
               </div>
             </div>
 
-            <div class="calc-breakdown">
-              <div class="calc-bar" aria-hidden="true">
-                <span class="calc-bar__seg seg-kitchen" id="bar-kitchen" style="width: 30%"></span>
-                <span class="calc-bar__seg seg-interior" id="bar-interior" style="width: 40%"></span>
-                <span class="calc-bar__seg seg-deposit" id="bar-deposit" style="width: 15%"></span>
-                <span class="calc-bar__seg seg-working" id="bar-working" style="width: 15%"></span>
-              </div>
-
-              <ul class="calc-rows" aria-live="polite">
-                <li>
-                  <span class="calc-row__name"><span class="calc-swatch seg-kitchen"></span>Commercial Kitchen &amp; MEP</span>
-                  <span class="calc-row__amt" id="row-kitchen">~30%</span>
-                </li>
-                <li>
-                  <span class="calc-row__name" id="row-interior-label"><span class="calc-swatch seg-interior"></span>Interiors, Seating &amp; Signage</span>
-                  <span class="calc-row__amt" id="row-interior">~40%</span>
-                </li>
-                <li>
-                  <span class="calc-row__name"><span class="calc-swatch seg-deposit"></span>Lease Deposit &amp; Pre-opening</span>
-                  <span class="calc-row__amt" id="row-deposit">~15%</span>
-                </li>
-                <li>
-                  <span class="calc-row__name"><span class="calc-swatch seg-working"></span>Licences &amp; Working Buffer</span>
-                  <span class="calc-row__amt" id="row-working">~15%</span>
-                </li>
+            <div class="calc-consult">
+              <p class="calc-consult__title">What we discuss on your 15-min call</p>
+              <ul class="calc-consult__list">
+                <li>Budget &amp; kitchen setup direction for <strong id="consult-format">Food Trucks</strong></li>
+                <li>Menu concept, pricing &amp; operational priorities</li>
+                <li>Licensing, layout &amp; launch timeline in <strong id="consult-city">Chennai</strong></li>
               </ul>
             </div>
 
             <div class="calc-summary__actions">
-              <a class="btn btn--ink btn--block"
+              <a class="btn btn--primary btn--block"
                 href="https://wa.me/919789330590?text=Hi%20Culfusion%2C%20I%27d%20like%20to%20book%20a%20free%2015-min%20discovery%20call."
                 target="_blank" rel="noopener">
                 Book a free 15-min consultation
@@ -889,6 +959,7 @@
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </a>
+              <p class="calc-trust">Free 15-min discovery call · No obligation</p>
             </div>
           </aside>
 
@@ -907,11 +978,13 @@
   </main>
 
   <div class="m-est-bar" aria-live="polite">
-    <div class="m-est-bar__info">
-      <span class="m-est-bar__lbl" id="m-est-lbl">Chennai · Cafés &amp; Bistros · Standard</span>
-      <span class="m-est-bar__val" id="m-est-val">₹21 L – ₹29 L</span>
-    </div>
-    <a class="m-est-bar__btn" href="#breakdown">Breakdown &darr;</a>
+    <a class="m-est-bar__info" href="#breakdown">
+      <span class="m-est-bar__lbl" id="m-est-lbl">Chennai · Food Trucks · Standard</span>
+      <span class="m-est-bar__val" id="m-est-val">₹11.5 L – ₹16 L</span>
+    </a>
+    <a class="m-est-bar__btn"
+      href="https://wa.me/919789330590?text=Hi%20Culfusion%2C%20I%27d%20like%20to%20book%20a%20free%2015-min%20discovery%20call."
+      target="_blank" rel="noopener">Book free call &rarr;</a>
   </div>
 
   <!-- Footer -->
@@ -926,12 +999,16 @@
       <nav aria-labelledby="footer-explore">
         <h2 class="footer__heading" id="footer-explore">Explore</h2>
         <ul class="footer__list">
-          <li><a href="../index.html">Home</a></li>
           <li><a href="../index.html#services">What we do</a></li>
           <li><a href="../index.html#niche">Niche services</a></li>
           <li><a href="../index.html#process">Process &amp; engagements</a></li>
+          <li><a href="../index.html#about">Who we are</a></li>
+          <li><a href="../index.html#faq">FAQs</a></li>
           <li><a href="../tools/setup-explorer.html">Setup explorer</a></li>
-          <li><a href="../tools/budget-and-resource-calculator.html" aria-current="page">Budget estimator</a></li>
+          <li><a href="../tools/budget-and-resource-calculator.html">Budget estimator</a></li>
+          <li><a href="../store/playbook.html">Playbook</a></li>
+          <li><a href="../store/recipes.html">Recipes</a></li>
+          <li><a href="../store/products-we-use.html">Products we use</a></li>
         </ul>
       </nav>
 
@@ -939,15 +1016,15 @@
         <h2 class="footer__heading" id="footer-locations">Locations</h2>
         <p class="footer__sublabel">Domestic · India</p>
         <div class="footer__locations">
-          <a href="../location/mumbai.html">Mumbai</a>
-          <a href="../location/bangalore.html">Bangalore</a>
-          <a href="../location/delhi.html">Delhi NCR</a>
           <a href="../location/chennai.html">Chennai</a>
+          <a href="../location/bangalore.html">Bangalore</a>
+          <a href="../location/coimbatore.html">Coimbatore</a>
+          <a href="../location/kochi.html">Kochi</a>
+          <a href="../location/mumbai.html">Mumbai</a>
+          <a href="../location/delhi.html">Delhi NCR</a>
           <a href="../location/hyderabad.html">Hyderabad</a>
           <a href="../location/pune.html">Pune</a>
           <a href="../location/kolkata.html">Kolkata</a>
-          <a href="../location/kochi.html">Kochi</a>
-          <a href="../location/coimbatore.html">Coimbatore</a>
         </div>
         <p class="footer__sublabel">Global</p>
         <div class="footer__locations">
@@ -1135,7 +1212,7 @@
           shares: [22, 34, 18, 26]
         },
         darkkitchen: {
-          name: 'Dark Kitchens & Takeaways',
+          name: 'Cloud Kitchens & Takeaways',
           baseBudget: 850000,
           cityElasticity: 0.85,
           space: { compact: '250–400 sq.ft.', standard: '450–700 sq.ft.', flagship: '800–1,300 sq.ft.' },
@@ -1225,13 +1302,18 @@
         flagship: { label: 'Flagship', mult: 1.60 }
       };
 
-      var state = { region: 'domestic', format: 'cafe', city: 'chennai', tier: 'standard' };
+      var state = { region: 'domestic', format: 'truck', city: 'chennai', tier: 'standard' };
 
       // Support ?region=global&city=us pre-selection from location pages
       if (window.URLSearchParams) {
         var params = new URLSearchParams(window.location.search);
         var qRegion = params.get('region');
         var qCity = params.get('city');
+        var qFormat = params.get('format');
+        if (qFormat === 'cloud') qFormat = 'darkkitchen';
+        if (qFormat && FORMATS[qFormat]) {
+          state.format = qFormat;
+        }
         if (qRegion && REGIONS[qRegion]) {
           state.region = qRegion;
           state.city = REGIONS[qRegion].cities[0].id;
@@ -1249,7 +1331,7 @@
       }
 
       var el = {
-        formatBtns: Array.prototype.slice.call(document.querySelectorAll('#format-grid .choice-btn')),
+        formatBtns: Array.prototype.slice.call(document.querySelectorAll('#format-grid .format-btn')),
         regionBtns: Array.prototype.slice.call(document.querySelectorAll('#region-row .seg-btn')),
         tierBtns: Array.prototype.slice.call(document.querySelectorAll('#tier-row .seg-btn')),
         locListLabel: document.getElementById('loc-list-label'),
@@ -1262,15 +1344,8 @@
         kpiSpace: document.getElementById('kpi-space'),
         kpiTeam: document.getElementById('kpi-team'),
         kpiTimeline: document.getElementById('kpi-timeline'),
-        barKitchen: document.getElementById('bar-kitchen'),
-        barInterior: document.getElementById('bar-interior'),
-        barDeposit: document.getElementById('bar-deposit'),
-        barWorking: document.getElementById('bar-working'),
-        rowKitchen: document.getElementById('row-kitchen'),
-        rowInteriorLabel: document.getElementById('row-interior-label'),
-        rowInterior: document.getElementById('row-interior'),
-        rowDeposit: document.getElementById('row-deposit'),
-        rowWorking: document.getElementById('row-working')
+        consultFormat: document.getElementById('consult-format'),
+        consultCity: document.getElementById('consult-city')
       };
 
       function fmtRangeINR(val) {
@@ -1349,17 +1424,8 @@
         el.kpiSpace.textContent = f.space[state.tier];
         el.kpiTeam.textContent = f.team[state.tier];
         el.kpiTimeline.textContent = f.weeks[0] + '–' + f.weeks[1] + ' wks';
-
-        el.rowInteriorLabel.innerHTML = '<span class="calc-swatch seg-interior"></span>' + f.interiorLabel;
-        el.barKitchen.style.width = f.shares[0] + '%';
-        el.barInterior.style.width = f.shares[1] + '%';
-        el.barDeposit.style.width = f.shares[2] + '%';
-        el.barWorking.style.width = f.shares[3] + '%';
-
-        el.rowKitchen.textContent = '~' + f.shares[0] + '%';
-        el.rowInterior.textContent = '~' + f.shares[1] + '%';
-        el.rowDeposit.textContent = '~' + f.shares[2] + '%';
-        el.rowWorking.textContent = '~' + f.shares[3] + '%';
+        if (el.consultFormat) el.consultFormat.textContent = f.name;
+        if (el.consultCity) el.consultCity.textContent = c.name;
       }
 
       el.regionBtns.forEach(function (btn) {
@@ -1378,6 +1444,7 @@
       });
 
       el.formatBtns.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-format') === state.format ? 'true' : 'false');
         btn.addEventListener('click', function () {
           el.formatBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
           btn.setAttribute('aria-pressed', 'true');
@@ -1648,14 +1715,20 @@
     var locInput = document.getElementById('cf-wa-location');
     if (!formatInput || !locInput) return;
 
-    // 1. If on budget estimator, pre-fill selected format and city
-    var activeFormat = document.querySelector('#format-grid .choice-btn[aria-pressed="true"] .choice-btn__name');
+    // 1. If on budget estimator, pre-fill selected format, city, and live estimate
+    var activeFormat = document.querySelector('#format-grid .format-btn[aria-pressed="true"] .format-btn__name');
     var activeCity = document.querySelector('#loc-pills .loc-pill[aria-pressed="true"]');
+    var summaryEyebrow = document.getElementById('summary-eyebrow');
+    var summaryTotal = document.getElementById('summary-title');
+    var infoInput = document.getElementById('cf-wa-info');
     if (activeFormat && !formatInput.value) {
       formatInput.value = activeFormat.textContent.trim();
     }
     if (activeCity && !locInput.value) {
       locInput.value = activeCity.textContent.trim();
+    }
+    if (summaryEyebrow && summaryTotal && infoInput && !infoInput.value) {
+      infoInput.value = 'Budget Estimator: ' + summaryEyebrow.textContent.trim() + ' (' + summaryTotal.textContent.trim() + ')';
     }
 
     // 2. If on a location page, pre-fill location from path

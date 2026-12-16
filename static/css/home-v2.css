@@ -1249,12 +1249,18 @@ div[id] {
 }
 
 .section__head p {
-  max-width: 38rem;
+  max-width: none;
   margin-top: 1rem;
   color: var(--muted);
   font-family: var(--font-serif);
   font-size: clamp(1.08rem, 1.4vw, 1.25rem);
   line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+  #about .section__head p:last-child {
+    white-space: nowrap;
+  }
 }
 
 .section__no {

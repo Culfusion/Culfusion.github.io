@@ -311,7 +311,7 @@
 
     .proof__grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 1px;
       border: 1px solid var(--line-dark);
       background: var(--line-dark-solid);
@@ -538,6 +538,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
+      .proof__stat:last-child {
+        grid-column: 1 / -1;
+      }
+
       .engage__grid {
         grid-template-columns: 1fr;
       }
@@ -611,7 +615,7 @@
         <div class="hero__content">
           <p class="eyebrow reveal">Culinary × Fusion · Hyderabad</p>
           <h1 id="hero-title" class="reveal" style="--delay: .05s">Establish the next legendary food destination in <em>India’s fastest-growing culinary hub</em>.</h1>
-          <p class="hero__lead reveal" style="--delay: .1s">Expert consulting for high-performance cafés and cloud kitchens across Hyderabad, from signature menu curation to a high-profile grand opening, we define your success.</p>
+          <p class="hero__lead reveal" style="--delay: .1s">We take Hyderabad food trucks, kiosks and cloud kitchens, plus cafés and restaurants, from idea to launch-ready operations across the city.</p>
 
           <div class="hero__actions reveal" style="--delay: .15s">
             <a class="btn btn--primary"
@@ -628,12 +632,12 @@
           </div>
 
           <ul class="hero__tags reveal" style="--delay: .2s" aria-label="Ventures we support in Hyderabad">
-            <li>Cafés &amp; bistros</li>
-            <li>Cloud kitchens</li>
-            <li>Restaurants</li>
             <li>Food trucks</li>
-            <li>Pubs &amp; restobars</li>
             <li>Kiosks</li>
+            <li>Cafés &amp; bistros</li>
+            <li>Restaurants</li>
+            <li>Cloud kitchens</li>
+            <li>Pubs &amp; restobars</li>
           </ul>
         </div>
 
@@ -896,12 +900,15 @@
             <p class="proof__label">Venture formats</p>
           </div>
           <div class="proof__stat reveal">
-            <p class="proof__value">3+</p>
-            <p class="proof__label">Years in F&amp;B operations</p>
+            <p class="proof__value">8+</p>
+            <p class="proof__label">Years culinary experience</p>
+          </div>
+          <div class="proof__stat reveal">
+            <p class="proof__value">4+</p>
+            <p class="proof__label">Years F&amp;B consulting</p>
           </div>
         </div>
-        <p class="proof__clients reveal">Recent work with <strong>The Loupe Café</strong>, <strong>Only
-            Grilled</strong>, <strong>Made In China</strong> and <strong>Aru Suvai Masala</strong>.</p>
+        <p class="proof__clients reveal">Recent work with <strong>Only Grilled</strong> and <strong>MONDAE</strong>.</p>
         <p class="proof__clients reveal">Based in Chennai, working on site across India and remotely with milestone on-site support for clients in the US, UK, Singapore, Dubai/UAE and Europe.</p>
       </div>
     </section>
@@ -917,7 +924,7 @@
           <article class="city-context__card reveal">
             <p class="city-context__tag">Key corridors</p>
             <h3>Jubilee Hills, Banjara Hills, Madhapur & Gachibowli</h3>
-            <p>Hyderabad’s rapid IT-corridor growth drives strong demand for large-format cafés, progressive regional restaurants, and high-output dark kitchens serving HITEC City, Kondapur and Financial District.</p>
+            <p>Hyderabad’s rapid IT-corridor growth drives strong demand for large-format cafés, progressive regional restaurants, and high-output cloud kitchens serving HITEC City, Kondapur and Financial District.</p>
           </article>
           <article class="city-context__card reveal">
             <p class="city-context__tag">Local licensing</p>
@@ -947,17 +954,16 @@
         <div class="cards">
           <article class="card reveal">
             <div class="card__media">
-              <img src="../static/img/home/01-cafes-bistros.webp" width="900" height="675" loading="lazy" decoding="async"
-                alt="Café and bistro interior in Hyderabad - menu design, staff training and interior setup">
+              <img src="../static/img/home/03-food-trucks.webp" width="900" height="600" loading="lazy" decoding="async"
+                alt="Food truck in Hyderabad - mobile kitchen setup and menu planning">
               <span class="card__index" aria-hidden="true">01</span>
             </div>
             <div class="card__body">
-              <h3>Cafés &amp; Bistros</h3>
+              <h3>Food Trucks</h3>
               <ul>
-                <li>Specialty coffee programs &amp; crafted beverages</li>
-                <li>Curated, contemporary food menus</li>
-                <li>Operational engineering &amp; workflow optimization</li>
-                <li>Clean, efficient kitchen &amp; back-of-house design</li>
+                <li>Compact, compliant mobile kitchen design</li>
+                <li>Menu engineering for speed &amp; consistency</li>
+                <li>Fast-paced, high-turnover operations</li>
               </ul>
             </div>
           </article>
@@ -980,32 +986,34 @@
 
           <article class="card reveal">
             <div class="card__media">
-              <img src="../static/img/home/03-food-trucks.webp" width="900" height="600" loading="lazy" decoding="async"
-                alt="Food truck in Hyderabad - mobile kitchen setup and menu planning">
+              <img src="../static/img/home/01-cafes-bistros.webp" width="900" height="675" loading="lazy" decoding="async"
+                alt="Café and bistro interior in Hyderabad - menu design, staff training and interior setup">
               <span class="card__index" aria-hidden="true">03</span>
             </div>
             <div class="card__body">
-              <h3>Food Trucks</h3>
+              <h3>Cafés &amp; Bistros</h3>
               <ul>
-                <li>Compact, compliant mobile kitchen design</li>
-                <li>Menu engineering for speed &amp; consistency</li>
-                <li>Fast-paced, high-turnover operations</li>
+                <li>Specialty coffee programs &amp; crafted beverages</li>
+                <li>Curated, contemporary food menus</li>
+                <li>Operational engineering &amp; workflow optimization</li>
+                <li>Clean, efficient kitchen &amp; back-of-house design</li>
               </ul>
             </div>
           </article>
 
           <article class="card reveal">
             <div class="card__media">
-              <img src="../static/img/home/04-pubs-restobars.webp" width="900" height="675" loading="lazy" decoding="async"
-                alt="Restobar in Hyderabad - bar setup, mixology and licensing support">
+              <img src="../static/img/home/06-restaurants-diners.webp" width="900" height="600" loading="lazy" decoding="async"
+                alt="Restaurant in Hyderabad - full-scale kitchen planning and staff training">
               <span class="card__index" aria-hidden="true">04</span>
             </div>
             <div class="card__body">
-              <h3>Pubs &amp; Restobars</h3>
+              <h3>Restaurants &amp; Diners</h3>
               <ul>
-                <li>Mixology &amp; beverage program development</li>
-                <li>Bar layout &amp; service flow design</li>
-                <li>High-volume, fast-output menu engineering</li>
+                <li>End-to-end concept development</li>
+                <li>Standardized yet locally relevant menus</li>
+                <li>High-volume kitchen &amp; service design</li>
+                <li>SOP creation &amp; structured staff training</li>
               </ul>
             </div>
           </article>
@@ -1017,7 +1025,7 @@
               <span class="card__index" aria-hidden="true">05</span>
             </div>
             <div class="card__body">
-              <h3>Dark Kitchens &amp; Takeaways</h3>
+              <h3>Cloud Kitchens &amp; Takeaways</h3>
               <ul>
                 <li>Seamless aggregator onboarding &amp; integration</li>
                 <li>Lean, cost-efficient kitchen operations</li>
@@ -1028,17 +1036,16 @@
 
           <article class="card reveal">
             <div class="card__media">
-              <img src="../static/img/home/06-restaurants-diners.webp" width="900" height="600" loading="lazy" decoding="async"
-                alt="Restaurant in Hyderabad - full-scale kitchen planning and staff training">
+              <img src="../static/img/home/04-pubs-restobars.webp" width="900" height="675" loading="lazy" decoding="async"
+                alt="Restobar in Hyderabad - bar setup, mixology and licensing support">
               <span class="card__index" aria-hidden="true">06</span>
             </div>
             <div class="card__body">
-              <h3>Restaurants &amp; Diners</h3>
+              <h3>Pubs &amp; Restobars</h3>
               <ul>
-                <li>End-to-end concept development</li>
-                <li>Standardized yet locally relevant menus</li>
-                <li>High-volume kitchen &amp; service design</li>
-                <li>SOP creation &amp; structured staff training</li>
+                <li>Mixology &amp; beverage program development</li>
+                <li>Bar layout &amp; service flow design</li>
+                <li>High-volume, fast-output menu engineering</li>
               </ul>
             </div>
           </article>
@@ -1060,21 +1067,6 @@
         <div class="cards cards--4">
           <article class="card card--compact reveal">
             <div class="card__media">
-              <img src="../static/img/home/pop-ups.webp" width="236" height="269" loading="lazy" decoding="async"
-                alt="Food pop-up event in Hyderabad - culinary experience and event planning">
-            </div>
-            <div class="card__body">
-              <h3>Food Pop-Ups</h3>
-              <ul>
-                <li>Themed menu curation &amp; concept storytelling</li>
-                <li>Experience-led formats &amp; live engagement</li>
-                <li>Brand building through food</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card card--compact reveal">
-            <div class="card__media">
               <img src="../static/img/home/recipes.webp" width="500" height="569" loading="lazy" decoding="async"
                 alt="Recipe development and menu creation for food businesses in Hyderabad">
             </div>
@@ -1090,21 +1082,6 @@
 
           <article class="card card--compact reveal">
             <div class="card__media">
-              <img src="../static/img/home/catering.webp" width="235" height="269" loading="lazy" decoding="async"
-                alt="Private event catering in Hyderabad - bespoke menus and service planning">
-            </div>
-            <div class="card__body">
-              <h3>Private Catering</h3>
-              <ul>
-                <li>Bespoke, tailor-made menu curation</li>
-                <li>Corporate events &amp; private celebrations</li>
-                <li>Live cooking and on-site service</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card card--compact reveal">
-            <div class="card__media">
               <img src="../static/img/home/foodstyling.webp" width="512" height="585" loading="lazy" decoding="async"
                 alt="Food styling and photography in Hyderabad for advertising and packaging">
             </div>
@@ -1114,6 +1091,36 @@
                 <li>Styling for photography &amp; packaging</li>
                 <li>Visual styling for ads &amp; film shoots</li>
                 <li>Texture, colour &amp; composition-led design</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card card--compact reveal">
+            <div class="card__media">
+              <img src="../static/img/home/pop-ups.webp" width="236" height="269" loading="lazy" decoding="async"
+                alt="Food pop-up event in Hyderabad - culinary experience and event planning">
+            </div>
+            <div class="card__body">
+              <h3>Food Pop-Ups</h3>
+              <ul>
+                <li>Themed menu curation &amp; concept storytelling</li>
+                <li>Experience-led formats &amp; live engagement</li>
+                <li>Brand building through food</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card card--compact reveal">
+            <div class="card__media">
+              <img src="../static/img/home/catering.webp" width="235" height="269" loading="lazy" decoding="async"
+                alt="Private event catering in Hyderabad - bespoke menus and service planning">
+            </div>
+            <div class="card__body">
+              <h3>Private Catering</h3>
+              <ul>
+                <li>Bespoke, tailor-made menu curation</li>
+                <li>Corporate events &amp; private celebrations</li>
+                <li>Live cooking and on-site service</li>
               </ul>
             </div>
           </article>
@@ -1160,24 +1167,24 @@
             <div class="step__head">
               <span class="step__num" aria-hidden="true">03</span>
               <span class="step__icon">
-                <img src="../static/img/home/Process_3_1.webp" width="512" height="512" loading="lazy" decoding="async"
-                  alt="">
-              </span>
-            </div>
-            <h3>Kitchen Design</h3>
-            <p>Commercial kitchen layout, planning, and equipment sourcing.</p>
-          </li>
-
-          <li class="step reveal">
-            <div class="step__head">
-              <span class="step__num" aria-hidden="true">04</span>
-              <span class="step__icon">
                 <img src="../static/img/home/Process_4.webp" width="512" height="512" loading="lazy" decoding="async"
                   alt="">
               </span>
             </div>
             <h3>Menu Development</h3>
             <p>Recipe creation, food trials, and cost engineering.</p>
+          </li>
+
+          <li class="step reveal">
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">04</span>
+              <span class="step__icon">
+                <img src="../static/img/home/Process_3_1.webp" width="512" height="512" loading="lazy" decoding="async"
+                  alt="">
+              </span>
+            </div>
+            <h3>Kitchen Design</h3>
+            <p>Commercial kitchen layout, planning, and equipment sourcing.</p>
           </li>
 
           <li class="step reveal">
@@ -1204,49 +1211,6 @@
             <p>Marketing strategy, soft launch, and operations handover.</p>
           </li>
         </ol>
-
-        <div class="engage-block" id="engagements" aria-labelledby="engagements-title">
-          <div class="engage-block__head reveal">
-            <p class="eyebrow">How we work</p>
-            <h3 id="engagements-title" class="engage-block__title">Three ways to work with a Culfusion consultant</h3>
-            <p>Start with a focused audit, hand over the full launch, or keep us on retainer once you are open.</p>
-          </div>
-
-          <div class="engage__grid">
-            <article class="engage__card reveal">
-              <p class="engage__tag">01 · Launch audit</p>
-              <h4>Test the idea before you sign the lease</h4>
-              <ul class="engage__list">
-                <li>Concept and location review</li>
-                <li>Feasibility and budget model</li>
-                <li>Menu direction and price positioning</li>
-                <li>Licensing and opening roadmap</li>
-              </ul>
-            </article>
-
-            <article class="engage__card reveal">
-              <p class="engage__tag">02 · Full launch</p>
-              <h4>From empty shell to opening night</h4>
-              <ul class="engage__list">
-                <li>Concept, brand and business plan</li>
-                <li>Commercial kitchen design and equipment list</li>
-                <li>Menu development, trials and costing</li>
-                <li>Hiring, SOPs, training and soft launch</li>
-              </ul>
-            </article>
-
-            <article class="engage__card reveal">
-              <p class="engage__tag">03 · Growth retainer</p>
-              <h4>Fix the numbers after you open</h4>
-              <ul class="engage__list">
-                <li>Menu engineering and food costing</li>
-                <li>Kitchen and service audits</li>
-                <li>SOPs, training and vendor review</li>
-                <li>Monthly operations review</li>
-              </ul>
-            </article>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1265,9 +1229,8 @@
           <article class="about__card reveal">
             <p class="about__kicker">Our founder</p>
             <h3>Santhosh Kumar</h3>
-            <p>Founder and food business consultant with 3+ years in F&amp;B operations. He has led 14+ projects
-              across cafés, cloud kitchens, restobars and food trucks, including Director of Culinary Operations at
-              Epiphane Ventures.</p>
+            <p>Founder and food business consultant with 8+ years of culinary experience and 4+ years of F&amp;B consulting experience. He has led 14+ projects
+              across cafés, cloud kitchens, restobars and food trucks.</p>
             <img class="about__logo" src="../static/img/home/SantoCooks Logo 2 white.webp" width="1280" height="720"
               loading="lazy" decoding="async" alt="SantoCooks - Santhosh Kumar, founder of Culfusion">
             <div class="about__actions">
@@ -1384,7 +1347,11 @@
           <li><a href="#process">Process &amp; engagements</a></li>
           <li><a href="#about">Who we are</a></li>
           <li><a href="#faq">FAQs</a></li>
+          <li><a href="../tools/setup-explorer.html">Setup explorer</a></li>
           <li><a href="../tools/budget-and-resource-calculator.html">Budget estimator</a></li>
+          <li><a href="../store/playbook.html">Playbook</a></li>
+          <li><a href="../store/recipes.html">Recipes</a></li>
+          <li><a href="../store/products-we-use.html">Products we use</a></li>
         </ul>
       </nav>
 
@@ -1392,15 +1359,14 @@
         <h2 class="footer__heading" id="footer-locations">Locations</h2>
         <p class="footer__sublabel">Domestic · India</p>
         <div class="footer__locations">
-          <a href="mumbai.html">Mumbai</a>
-          <a href="bangalore.html">Bangalore</a>
-          <a href="delhi.html">Delhi NCR</a>
           <a href="chennai.html">Chennai</a>
-          <a href="hyderabad.html" aria-current="page">Hyderabad</a>
+          <a href="bangalore.html">Bangalore</a>
+          <a href="coimbatore.html">Coimbatore</a>
+          <a href="kochi.html">Kochi</a>
+          <a href="mumbai.html">Mumbai</a>
+          <a href="delhi.html">Delhi NCR</a>
           <a href="pune.html">Pune</a>
           <a href="kolkata.html">Kolkata</a>
-          <a href="kochi.html">Kochi</a>
-          <a href="coimbatore.html">Coimbatore</a>
         </div>
         <p class="footer__sublabel">Global</p>
         <div class="footer__locations">

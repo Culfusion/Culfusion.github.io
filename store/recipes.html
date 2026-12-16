@@ -108,14 +108,15 @@
     .rc-hero {
       background: var(--ink);
       color: var(--on-dark);
-      padding: clamp(1.75rem, 3.2vw, 2.75rem) 0;
+      padding: 1.15rem 0 1.25rem;
       border-bottom: 1px solid var(--line-dark-solid);
     }
     .rc-hero__grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 460px);
-      gap: clamp(1.5rem, 3.5vw, 3rem);
-      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
     }
     .rc-hero .eyebrow { margin: 0 0 0.25rem; font-size: 0.68rem; color: var(--accent-bright); }
     .rc-hero h1 {
@@ -130,100 +131,82 @@
     .rc-hero__sub {
       max-width: 680px;
       color: var(--on-dark-muted);
-      margin: 0 0 1.15rem;
+      margin: 0;
       font-size: 0.88rem;
       line-height: 1.45;
     }
-    .rc-steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem;
-      max-width: 620px;
-      border-top: 1px solid var(--line-dark);
-      padding-top: 1rem;
-    }
-    .rc-step { display: flex; flex-direction: column; gap: 0.12rem; }
-    .rc-step__no { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-bright); }
-    .rc-step__lbl { font-size: 0.8rem; font-weight: 600; color: #fff; line-height: 1.3; }
+    .rc-hero__cta { flex: 0 0 auto; }
 
-    /* Inline Quick Custom Brief Card */
-    .brief-card {
-      background: var(--ink-2);
-      border: 1px solid rgba(168, 203, 232, 0.32);
-      border-top: 3px solid var(--accent-bright);
-      padding: 1.25rem 1.35rem 1.3rem;
-      box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.25);
-    }
+    /* Custom Recipe Modal */
+    .rc-modal-bg { position: fixed; inset: 0; z-index: 900; background: rgba(12,30,52,0.78); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .rc-modal-bg.is-open { display: flex; }
+    .rc-modal { position: relative; width: 100%; max-width: 500px; background: var(--paper); border: 1px solid var(--line-strong); border-top: 4px solid var(--accent); padding: 1.65rem; box-shadow: 10px 10px 0 rgba(5,14,28,0.28); }
+    .rc-close { position: absolute; top: 0.9rem; right: 0.9rem; width: 34px; height: 34px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 1.1rem; cursor: pointer; display: grid; place-items: center; }
+    .rc-close:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
     .brief-card__title {
       font-family: var(--font-serif);
-      font-size: 1.38rem;
+      font-size: 1.65rem;
       font-weight: 600;
-      margin: 0 0 0.15rem;
-      color: #fff;
+      margin: 0.15rem 0 0.2rem;
+      color: var(--ink);
       line-height: 1.1;
     }
-    .brief-card__sub { margin: 0 0 0.9rem; font-size: 0.78rem; color: var(--on-dark-muted); }
-    .brief-form { display: flex; flex-direction: column; gap: 0.65rem; }
-    .brief-field { display: flex; flex-direction: column; gap: 0.25rem; }
-    .brief-field label { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-bright); }
+    .brief-card__sub { margin: 0 0 1.05rem; font-size: 0.84rem; color: var(--muted); }
+    .brief-form { display: flex; flex-direction: column; gap: 0.75rem; }
+    .brief-field { display: flex; flex-direction: column; gap: 0.28rem; }
+    .brief-field label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
     .brief-field input, .brief-field select {
       width: 100%;
       box-sizing: border-box;
-      border: 1px solid rgba(226, 238, 248, 0.26);
-      background: #0c1e34;
-      color: #fff;
-      padding: 0.54rem 0.68rem;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.62rem 0.78rem;
       font: inherit;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       border-radius: 0;
     }
-    .brief-field input::placeholder { color: rgba(200, 214, 228, 0.58); }
-    .brief-field input:focus, .brief-field select:focus { outline: none; border-color: var(--accent-bright); }
+    .brief-field input:focus, .brief-field select:focus { outline: none; border-color: var(--accent); }
     .brief-submit {
       width: 100%;
       justify-content: center;
       margin-top: 0.25rem;
-      background: var(--paper);
-      border-color: var(--paper);
-      color: var(--ink);
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
     }
-    .brief-submit:hover { background: var(--accent-bright); border-color: var(--accent-bright); color: var(--ink); }
+    .brief-submit:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     /* Catalog Section Header */
-    .catalog-head { padding: 2rem 0 0.95rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
-    .catalog-head .eyebrow { margin: 0 0 0.2rem; font-size: 0.66rem; }
-    .catalog-head h2 { font-family: var(--font-serif); font-size: clamp(1.55rem, 2.4vw, 2rem); font-weight: 600; margin: 0; color: var(--ink); line-height: 1.08; }
+    .catalog-head { padding: 0 0 0.9rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .catalog-head .eyebrow { margin: 0 0 0.2rem; font-size: 0.66rem; color: var(--accent); }
+    .catalog-head h2 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.3vw, 1.95rem); font-weight: 600; margin: 0; color: var(--ink); line-height: 1.08; }
     .catalog-head p { margin: 0; font-size: 0.84rem; color: var(--muted); }
 
-    /* Format Filter Bar */
-    .format-bar { background: var(--surface); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
-    .format-bar__inner { display: flex; flex-wrap: wrap; align-items: stretch; }
+    /* Format Filter Pills (clean wrap inside left explore card) */
+    .format-bar { padding: 0.15rem 0 0.2rem; }
+    .format-bar__inner { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .filter-btn {
-      flex: 1 0 auto;
       appearance: none;
-      background: transparent;
-      border: 0;
-      border-right: 1px solid var(--line);
-      border-bottom: 3px solid transparent;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
       color: var(--ink);
-      padding: 0.78rem 0.9rem 0.68rem;
+      padding: 0.5rem 0.78rem;
       font: inherit;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
+      gap: 0.42rem;
       transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
-    .filter-btn:last-child { border-right: 0; }
-    .filter-btn__count { font-size: 0.63rem; color: var(--muted); background: var(--paper-2); border: 1px solid var(--line); padding: 0.08rem 0.34rem; }
-    .filter-btn:hover { background: var(--paper-2); color: var(--accent); }
-    .filter-btn.is-active { background: var(--paper); border-bottom-color: var(--accent); color: var(--ink); }
-    .filter-btn.is-active .filter-btn__count { background: var(--ink); color: var(--accent-bright); border-color: var(--ink); }
+    .filter-btn__count { font-size: 0.62rem; color: var(--muted); background: var(--surface); border: 1px solid var(--line); padding: 0.06rem 0.34rem; }
+    .filter-btn:hover { background: var(--mist-soft); border-color: var(--accent); color: var(--ink); }
+    .filter-btn.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .filter-btn.is-active .filter-btn__count { background: rgba(255, 255, 255, 0.14); color: var(--accent-bright); border-color: rgba(255, 255, 255, 0.22); }
 
     /* Utility Toolbar: Search, Sort, View Toggle */
     .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.85rem; flex-wrap: wrap; padding: 1.15rem 0 1.15rem; }
@@ -281,25 +264,90 @@
     .rc-card__actions .btn--buy, .btn--ink { background: var(--ink); border-color: var(--ink); color: #fff; }
     .rc-card__actions .btn--buy:hover, .btn--ink:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
+    /* Split Bottom Workspace: Recipe List (Left) + Sticky Custom Recipe Form (Right) */
+    .rc-split {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+      gap: 1.5rem;
+      align-items: start;
+      padding-top: 1.75rem;
+      padding-bottom: 4rem;
+    }
+    .rc-split__main {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-top: 4px solid var(--accent);
+      padding: 1.35rem 1.35rem 1.5rem;
+      box-shadow: var(--shadow-flat);
+    }
+    .rc-side-form {
+      position: sticky;
+      top: calc(var(--header-h) + 1.25rem);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-top: 4px solid var(--accent);
+      padding: 1.35rem 1.35rem 1.4rem;
+      box-shadow: var(--shadow-flat);
+    }
+    .rc-side-form .eyebrow { margin: 0 0 0.2rem; font-size: 0.66rem; color: var(--accent); }
+    .rc-side-form .brief-card__title { font-size: 1.45rem; }
+    .rc-side-form .brief-card__sub { margin: 0 0 0.95rem; font-size: 0.82rem; line-height: 1.45; }
+    .rc-side-form__deliverables {
+      margin: 0.95rem 0 0;
+      padding: 0.8rem 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .rc-side-form__deliverables li {
+      position: relative;
+      padding-left: 1rem;
+    }
+    .rc-side-form__deliverables li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.42rem;
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+    }
+
     /* Compact Ledger List View */
     .recipe-grid.is-list { grid-template-columns: 1fr; gap: 0; border: 1px solid var(--line-strong); background: var(--surface); margin-bottom: 1.5rem; padding-bottom: 0; }
-    .recipe-grid.is-list .rc-card { border: 0; border-bottom: 1px solid var(--line); box-shadow: none; transform: none; }
+    .recipe-grid.is-list .rc-card { border: 0; border-bottom: 1px solid var(--line); box-shadow: none; transform: none; cursor: pointer; transition: background-color 0.14s ease; }
     .recipe-grid.is-list .rc-card:last-child { border-bottom: 0; }
     .recipe-grid.is-list .rc-card:hover { background: var(--paper); transform: none; box-shadow: none; }
+    .recipe-grid.is-list .rc-card.is-selected { background: var(--mist-soft); box-shadow: inset 3px 0 0 var(--accent); }
+    .recipe-grid.is-list .rc-card:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     .recipe-grid.is-list .rc-card__body {
       display: grid;
-      grid-template-columns: 140px minmax(200px, 1.1fr) 170px minmax(0, 1.3fr) auto;
+      grid-template-columns: 125px minmax(170px, 0.9fr) minmax(0, 1.4fr);
       align-items: center;
-      gap: 0.9rem;
-      padding: 0.72rem 1rem;
+      gap: 0.85rem;
+      padding: 0.78rem 1rem;
     }
     .recipe-grid.is-list .rc-card__top { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
-    .recipe-grid.is-list .rc-card__body h3 { font-size: 1.15rem; }
+    .recipe-grid.is-list .rc-card__body h3 { font-size: 1.12rem; }
     .recipe-grid.is-list .rc-card__meta { font-size: 0.7rem; }
     .recipe-grid.is-list .rc-card__body p { font-size: 0.8rem; margin: 0; }
     .recipe-grid.is-list .rc-card__actions { margin: 0; padding: 0; border: 0; display: flex; gap: 0.4rem; }
+    @media (max-width: 1080px) {
+      .rc-split { grid-template-columns: 1fr; padding-bottom: 2.5rem; }
+      .rc-side-form { position: static; }
+    }
+    @media (max-width: 960px) {
+      .recipe-grid.is-list .rc-card__body { display: flex; flex-direction: column; align-items: stretch; gap: 0.42rem; padding: 0.9rem 1rem; }
+      .recipe-grid.is-list .rc-card__top { flex-direction: row; justify-content: space-between; align-items: center; }
+      .recipe-grid.is-list .rc-card__actions { margin-top: 0.35rem; }
+      .recipe-grid.is-list .rc-card__actions .btn { width: 100%; justify-content: center; }
+    }
 
-    .rc-more-wrap { display: flex; justify-content: center; padding: 0.5rem 0 4rem; }
+    .rc-more-wrap { display: flex; justify-content: center; padding: 0.5rem 0 0; }
     .rc-empty { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; border: 1px dashed var(--line-strong); background: var(--surface); color: var(--muted); font-size: 0.92rem; }
 
     /* Details Modal */
@@ -351,18 +399,12 @@
     @media (max-width: 960px) { .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) {
       .rc-wrap { width: min(100% - 1.5rem, 1420px); }
-      .rc-hero { padding: 1.25rem 0 1.35rem; }
-      .rc-hero__grid { gap: 1rem; }
-      .rc-hero h1 { font-size: 1.65rem; line-height: 1.08; margin: 0 0 0.35rem; }
-      .rc-hero__sub { font-size: 0.86rem; line-height: 1.48; margin: 0; }
-      .rc-steps { display: none; }
-      .brief-card { padding: 1.1rem 1.05rem 1.15rem; box-shadow: none; border-width: 1px; border-top-width: 3px; }
-      .brief-card__title { font-size: 1.26rem; }
-      .brief-card__sub { font-size: 0.78rem; margin: 0 0 0.8rem; }
-      .brief-form { gap: 0.7rem; }
-      .brief-field input, .brief-field select { min-height: 44px; font-size: 0.88rem; padding: 0.6rem 0.75rem; }
-      .brief-submit { min-height: 46px; font-size: 0.76rem; letter-spacing: 0.12em; }
-      .m-jump-catalog { display: block; }
+      .rc-hero { padding: 0.85rem 0 0.95rem; }
+      .rc-hero__grid { gap: 0.75rem; align-items: stretch; }
+      .rc-hero h1 { font-size: 1.48rem; line-height: 1.08; margin: 0; }
+      .rc-hero__sub { display: none; }
+      .rc-hero__cta { width: 100%; }
+      .rc-hero__cta .btn { width: 100%; justify-content: center; }
       .catalog-head { padding: 1.65rem 0 0.75rem; gap: 0.25rem; }
       .catalog-head h2 { font-size: 1.38rem; }
       .catalog-head p { font-size: 0.82rem; line-height: 1.45; }
@@ -532,124 +574,91 @@
     <section class="rc-hero">
       <div class="rc-wrap rc-hero__grid">
         <div>
-          <p class="eyebrow">Custom R&amp;D Studio · Culfusion Store</p>
-          <h1>Build your <em>custom recipe</em> for your menu.</h1>
-          <p class="rc-hero__sub">Need a signature dish, sauce, or beverage built around your exact kitchen equipment, shelf-life needs, and target COGS? Send us your brief and our chefs will formulate, test, and cost it for commercial launch.</p>
-          <div class="rc-steps" aria-label="Custom recipe process">
-            <div class="rc-step">
-              <span class="rc-step__no">01 · Share Brief</span>
-              <span class="rc-step__lbl">Format, dish idea &amp; target margin</span>
-            </div>
-            <div class="rc-step">
-              <span class="rc-step__no">02 · Chef R&amp;D</span>
-              <span class="rc-step__lbl">Trials, portion weights &amp; prep speed</span>
-            </div>
-            <div class="rc-step">
-              <span class="rc-step__no">03 · Handover</span>
-              <span class="rc-step__lbl">Full SOP, shelf-life &amp; costing sheet</span>
-            </div>
+          <p class="eyebrow">Custom Recipe R&amp;D · Culfusion</p>
+          <h1>Custom <em>recipe R&amp;D</em>, costed &amp; SOP-ready.</h1>
+          <p class="rc-hero__sub">Commercial recipes tailored to your kitchen with full costing sheets, SOPs, and specs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rc-wrap rc-split" aria-label="Recipe catalog and custom R&amp;D">
+      <div class="rc-split__main">
+        <div class="catalog-head" id="menu-ideas">
+          <p class="eyebrow">Menu Ideas Library · Starting Points for Refinement</p>
+          <h2>Explore 120 recipe ideas built to be adapted.</h2>
+          <p>Click any recipe below to load it into the custom R&amp;D form on the right. We work with you to fine-tune each recipe for your exact setup and deliver the full SOP, specs, and commercial costing sheet.</p>
+        </div>
+
+        <div class="format-bar" role="region" aria-label="Filter recipes by format">
+          <div class="format-bar__inner" id="rc-filters">
+            <button type="button" class="filter-btn is-active" data-cat="all">All <span class="filter-btn__count">120</span></button>
+            <button type="button" class="filter-btn" data-cat="truck">Food Truck <span class="filter-btn__count">20</span></button>
+            <button type="button" class="filter-btn" data-cat="kiosk">Food Kiosks <span class="filter-btn__count">20</span></button>
+            <button type="button" class="filter-btn" data-cat="cafe">Cafés &amp; Bistros <span class="filter-btn__count">20</span></button>
+            <button type="button" class="filter-btn" data-cat="restaurant">Restaurants <span class="filter-btn__count">20</span></button>
+            <button type="button" class="filter-btn" data-cat="cloud">Cloud Kitchens <span class="filter-btn__count">20</span></button>
+            <button type="button" class="filter-btn" data-cat="restobar">Pubs &amp; Restobars <span class="filter-btn__count">20</span></button>
           </div>
         </div>
 
-        <aside class="brief-card" aria-labelledby="brief-title">
-          <h2 class="brief-card__title" id="brief-title">Quick Custom Recipe Brief</h2>
-          <p class="brief-card__sub">Pre-fills your WhatsApp message straight to our R&amp;D chefs.</p>
-          <form class="brief-form" id="custom-brief-form">
-            <div class="brief-field">
-              <label for="cb-idea">Dish, Beverage or Sauce Idea *</label>
-              <input id="cb-idea" type="text" required placeholder="e.g. Signature peri-peri burger sauce or iced matcha">
-            </div>
-            <div class="brief-field">
-              <label for="cb-format">Format</label>
-              <select id="cb-format">
-                <option value="Food Truck">Food Truck</option>
-                <option value="Cafés & Bistros">Cafés &amp; Bistros</option>
-                <option value="Food Kiosks">Food Kiosks</option>
-                <option value="Pubs & Restobars">Pubs &amp; Restobars</option>
-                <option value="Cloud Kitchens">Cloud Kitchens</option>
-                <option value="Restaurants">Restaurants</option>
+        <div class="toolbar">
+          <span class="result-count" id="rc-count">Showing 24 of 120 recipes</span>
+          <div class="toolbar__controls">
+            <input type="search" class="search-input" id="rc-search" placeholder="Search recipes or formats..." aria-label="Search recipes">
+            <div class="m-rc-format">
+              <select id="m-rc-format" aria-label="Filter recipes by format">
+                <option value="all">All Formats (120)</option>
+                <option value="truck">Food Truck (20)</option>
+                <option value="cafe">Cafés &amp; Bistros (20)</option>
+                <option value="kiosk">Food Kiosks (20)</option>
+                <option value="restobar">Pubs &amp; Restobars (20)</option>
+                <option value="cloud">Cloud Kitchens (20)</option>
+                <option value="restaurant">Restaurants (20)</option>
               </select>
             </div>
-            <button type="submit" class="btn brief-submit">Start Custom Brief on WhatsApp</button>
-          </form>
-          <a class="m-jump-catalog" href="#menu-ideas">Or browse 120 menu ideas &darr;</a>
-        </aside>
-      </div>
-    </section>
-
-    <div class="rc-wrap catalog-head" id="menu-ideas">
-      <div>
-        <p class="eyebrow">Menu Ideas Library · Starting Points for Refinement</p>
-        <h2>Explore 120 recipe ideas built to be adapted.</h2>
-      </div>
-      <p>Use these as starting points for further refinement and adjustment. We work with you to fine-tune each recipe for your exact setup and deliver the full SOP, specs, and commercial costing sheet.</p>
-    </div>
-
-    <div class="format-bar" role="region" aria-label="Filter recipes by format">
-      <div class="rc-wrap format-bar__inner" id="rc-filters">
-        <button type="button" class="filter-btn is-active" data-cat="all">All <span class="filter-btn__count">120</span></button>
-        <button type="button" class="filter-btn" data-cat="truck">Food Truck <span class="filter-btn__count">20</span></button>
-        <button type="button" class="filter-btn" data-cat="cafe">Cafés &amp; Bistros <span class="filter-btn__count">20</span></button>
-        <button type="button" class="filter-btn" data-cat="kiosk">Food Kiosks <span class="filter-btn__count">20</span></button>
-        <button type="button" class="filter-btn" data-cat="restobar">Pubs &amp; Restobars <span class="filter-btn__count">20</span></button>
-        <button type="button" class="filter-btn" data-cat="cloud">Cloud Kitchens <span class="filter-btn__count">20</span></button>
-        <button type="button" class="filter-btn" data-cat="restaurant">Restaurants <span class="filter-btn__count">20</span></button>
-      </div>
-    </div>
-
-    <section class="rc-wrap" aria-label="Recipe catalog">
-      <div class="toolbar">
-        <span class="result-count" id="rc-count">Showing 24 of 120 recipes</span>
-        <div class="toolbar__controls">
-          <input type="search" class="search-input" id="rc-search" placeholder="Search recipes or formats..." aria-label="Search recipes">
-          <div class="m-rc-format">
-            <select id="m-rc-format" aria-label="Filter recipes by format">
-              <option value="all">All Formats (120)</option>
-              <option value="truck">Food Truck (20)</option>
-              <option value="cafe">Cafés &amp; Bistros (20)</option>
-              <option value="kiosk">Food Kiosks (20)</option>
-              <option value="restobar">Pubs &amp; Restobars (20)</option>
-              <option value="cloud">Cloud Kitchens (20)</option>
-              <option value="restaurant">Restaurants (20)</option>
+            <select class="sort-select" id="rc-sort" aria-label="Sort recipes">
+              <option value="default">Sort: Format Order</option>
+              <option value="cogs">Sort: Lowest COGS</option>
             </select>
           </div>
-          <select class="sort-select" id="rc-sort" aria-label="Sort recipes">
-            <option value="default">Sort: Format Order</option>
-            <option value="cogs">Sort: Lowest COGS</option>
-            <option value="time">Sort: Fastest Prep</option>
-          </select>
-          <div class="view-toggle" role="group" aria-label="Layout view">
-            <button type="button" class="view-btn is-active" data-view="cards">Cards</button>
-            <button type="button" class="view-btn" data-view="list">List</button>
-          </div>
+        </div>
+
+        <div class="recipe-grid is-list" id="rc-grid"></div>
+        <div class="rc-more-wrap" id="rc-more-wrap">
+          <button type="button" class="btn btn--ghost" id="rc-more-btn">Show All 120 Recipes</button>
         </div>
       </div>
 
-      <div class="recipe-grid" id="rc-grid"></div>
-      <div class="rc-more-wrap" id="rc-more-wrap">
-        <button type="button" class="btn btn--ghost" id="rc-more-btn">Show All 120 Recipes</button>
-      </div>
+      <aside class="rc-side-form" aria-labelledby="side-brief-title">
+        <p class="eyebrow" id="side-cb-eyebrow">Custom Recipe R&amp;D · All Formats</p>
+        <h3 class="brief-card__title" id="side-brief-title">Develop Your Custom Recipe</h3>
+        <p class="brief-card__sub" id="side-cb-sub">Need a custom dish, sauce, or beverage? Tell us your idea and format to start on WhatsApp.</p>
+        <form class="brief-form" id="side-brief-form">
+          <div class="brief-field">
+            <label for="side-cb-idea">Your Recipe Idea *</label>
+            <input id="side-cb-idea" type="text" required placeholder="e.g. Signature peri-peri burger sauce or iced matcha">
+          </div>
+          <div class="brief-field">
+            <label for="side-cb-format">Format</label>
+            <select id="side-cb-format">
+              <option value="Food Truck">Food Truck</option>
+              <option value="Food Kiosks">Food Kiosks</option>
+              <option value="Cafés & Bistros">Cafés &amp; Bistros</option>
+              <option value="Restaurants">Restaurants</option>
+              <option value="Cloud Kitchens">Cloud Kitchens</option>
+              <option value="Pubs & Restobars">Pubs &amp; Restobars</option>
+            </select>
+          </div>
+          <button type="submit" class="btn brief-submit">Contact us on WhatsApp</button>
+        </form>
+        <ul class="rc-side-form__deliverables">
+          <li>Standardised batch recipe (grams &amp; ml)</li>
+          <li>Full costing sheet &amp; target COGS %</li>
+          <li>Kitchen SOPs &amp; equipment specs</li>
+        </ul>
+      </aside>
     </section>
   </main>
-
-  <div class="rc-modal-bg" id="rc-modal-bg" role="dialog" aria-modal="true" aria-labelledby="rc-m-title">
-    <div class="rc-modal">
-      <button type="button" class="rc-close" id="rc-close" aria-label="Close recipe">&times;</button>
-      <p class="eyebrow" id="rc-m-cat">Format</p>
-      <h2 id="rc-m-title">Recipe Title</h2>
-      <div class="rc-modal__stats" id="rc-m-stats"></div>
-      <div class="rc-cols">
-        <div>
-          <h3>Key Ingredients (Overview)</h3>
-          <ul id="rc-m-ing"></ul>
-        </div>
-      </div>
-      <div class="rc-note-box">
-        <strong>Tailored to your setup:</strong> Treat this recipe as a starting idea for further refinement and adjustment. We will work with you to fine-tune flavors, portion weights, and workflow for your kitchen, and deliver the <strong>full costing sheet, SOP, and commercial specs</strong>.
-      </div>
-      <a class="btn btn--ink" id="rc-m-wa" data-direct-wa href="https://wa.me/919789330590" target="_blank" rel="noopener">Refine This Idea on WhatsApp</a>
-    </div>
-  </div>
 
   <footer class="site-footer" id="site-footer">
     <div class="container footer__grid">
@@ -669,6 +678,9 @@
           <li><a href="../index.html#faq">FAQs</a></li>
           <li><a href="../tools/setup-explorer.html">Setup explorer</a></li>
           <li><a href="../tools/budget-and-resource-calculator.html">Budget estimator</a></li>
+          <li><a href="../store/playbook.html">Playbook</a></li>
+          <li><a href="../store/recipes.html">Recipes</a></li>
+          <li><a href="../store/products-we-use.html">Products we use</a></li>
         </ul>
       </nav>
 
@@ -676,15 +688,15 @@
         <h2 class="footer__heading" id="footer-locations">Locations</h2>
         <p class="footer__sublabel">Domestic · India</p>
         <div class="footer__locations">
-          <a href="../location/mumbai.html">Mumbai</a>
-          <a href="../location/bangalore.html">Bangalore</a>
-          <a href="../location/delhi.html">Delhi NCR</a>
           <a href="../location/chennai.html">Chennai</a>
+          <a href="../location/bangalore.html">Bangalore</a>
+          <a href="../location/coimbatore.html">Coimbatore</a>
+          <a href="../location/kochi.html">Kochi</a>
+          <a href="../location/mumbai.html">Mumbai</a>
+          <a href="../location/delhi.html">Delhi NCR</a>
           <a href="../location/hyderabad.html">Hyderabad</a>
           <a href="../location/pune.html">Pune</a>
           <a href="../location/kolkata.html">Kolkata</a>
-          <a href="../location/kochi.html">Kochi</a>
-          <a href="../location/coimbatore.html">Coimbatore</a>
         </div>
         <p class="footer__sublabel">Global</p>
         <div class="footer__locations">
@@ -932,12 +944,70 @@
         };
       });
 
-      var briefForm = document.getElementById('custom-brief-form');
-      if (briefForm) {
-        briefForm.addEventListener('submit', function (e) {
+      var FORMAT_BRIEF_MAP = {
+        all: {
+          eyebrow: 'Custom Recipe R&D · All Formats',
+          formatVal: 'Food Truck',
+          sub: 'Need a custom dish, sauce, or beverage? Tell us your idea and format to start on WhatsApp.',
+          placeholder: 'e.g. Signature peri-peri burger sauce or iced matcha'
+        },
+        truck: {
+          eyebrow: 'Custom Recipe R&D · Food Truck',
+          formatVal: 'Food Truck',
+          sub: 'Developing a fast-turnaround Food Truck item? Share your idea for trials, costing, and compact-line SOPs.',
+          placeholder: 'e.g. Double smash burger sauce or loaded fries glaze'
+        },
+        cafe: {
+          eyebrow: 'Custom Recipe R&D · Cafés & Bistros',
+          formatVal: 'Cafés & Bistros',
+          sub: 'Building a signature Café or Bistro item? Share your beverage, pastry, or brunch idea to cost and standardise it.',
+          placeholder: 'e.g. Iced pistachio matcha or sourdough pesto melt'
+        },
+        kiosk: {
+          eyebrow: 'Custom Recipe R&D · Food Kiosks',
+          formatVal: 'Food Kiosks',
+          sub: 'Need a high-margin, low-equipment Food Kiosk item? Share your idea for ventless SOPs and batch costing.',
+          placeholder: 'e.g. Boba syrup base, churro dip, or momo chili oil'
+        },
+        restobar: {
+          eyebrow: 'Custom Recipe R&D · Pubs & Restobars',
+          formatVal: 'Pubs & Restobars',
+          sub: 'Creating bar bites or cocktail syrups for a Pub or Restobar? Share your concept for batch prep and costing.',
+          placeholder: 'e.g. Ghee roast slider glaze or smoked cocktail cordial'
+        },
+        cloud: {
+          eyebrow: 'Custom Recipe R&D · Cloud Kitchens',
+          formatVal: 'Cloud Kitchens',
+          sub: 'Engineering a delivery-resilient Cloud Kitchen dish? Share your idea for travel stability, packaging, and COGS.',
+          placeholder: 'e.g. Biryani base masala or travel-safe crispy glaze'
+        },
+        restaurant: {
+          eyebrow: 'Custom Recipe R&D · Restaurants',
+          formatVal: 'Restaurants',
+          sub: 'Developing a signature Restaurant dish or mother sauce? Share your idea for chef trials, costing, and SOPs.',
+          placeholder: 'e.g. House makhani gravy base or signature dessert'
+        }
+      };
+
+      function syncBriefForms(cat) {
+        var cfg = FORMAT_BRIEF_MAP[cat] || FORMAT_BRIEF_MAP.all;
+        var sideEyebrow = document.getElementById('side-cb-eyebrow');
+        var sideSub = document.getElementById('side-cb-sub');
+        var sideIdea = document.getElementById('side-cb-idea');
+        var sideFormat = document.getElementById('side-cb-format');
+        if (sideEyebrow) sideEyebrow.textContent = cfg.eyebrow;
+        if (sideSub) sideSub.textContent = cfg.sub;
+        if (sideIdea) sideIdea.placeholder = cfg.placeholder;
+        if (sideFormat) sideFormat.value = cfg.formatVal;
+      }
+
+      function bindBriefForm(formId, ideaId, formatId) {
+        var form = document.getElementById(formId);
+        if (!form) return;
+        form.addEventListener('submit', function (e) {
           e.preventDefault();
-          var idea = document.getElementById('cb-idea').value.trim();
-          var fmt = document.getElementById('cb-format').value;
+          var idea = document.getElementById(ideaId).value.trim();
+          var fmt = document.getElementById(formatId).value;
           var msg = "Hi Culfusion, I'd like to build a custom recipe.\n" +
             'Idea: ' + idea + '\n' +
             'Format: ' + fmt;
@@ -947,6 +1017,7 @@
           window.open('https://wa.me/919789330590?text=' + encodeURIComponent(msg), '_blank', 'noopener');
         });
       }
+      bindBriefForm('side-brief-form', 'side-cb-idea', 'side-cb-format');
 
       var grid = document.getElementById('rc-grid');
       var searchInput = document.getElementById('rc-search');
@@ -958,6 +1029,29 @@
       var activeCat = 'all';
       var activeSort = 'default';
       var showAll = false;
+      var selectedRecipeId = null;
+
+      function selectRecipeForForm(r) {
+        if (!r) return;
+        selectedRecipeId = r.id;
+        grid.querySelectorAll('.rc-card').forEach(function (card) {
+          card.classList.toggle('is-selected', card.getAttribute('data-id') === selectedRecipeId);
+        });
+        var cfg = FORMAT_BRIEF_MAP[r.cat] || FORMAT_BRIEF_MAP.all;
+        var sideEyebrow = document.getElementById('side-cb-eyebrow');
+        var sideSub = document.getElementById('side-cb-sub');
+        var sideIdea = document.getElementById('side-cb-idea');
+        var sideFormat = document.getElementById('side-cb-format');
+        if (sideEyebrow) sideEyebrow.textContent = 'Selected Recipe · ' + r.catLabel;
+        if (sideSub) sideSub.textContent = 'Customize "' + r.title + '" or edit your idea below to message our R&D team on WhatsApp.';
+        if (sideIdea) sideIdea.value = r.title;
+        if (sideFormat) sideFormat.value = cfg.formatVal;
+        if (window.innerWidth <= 1080) {
+          var sidePanel = document.querySelector('.rc-side-form');
+          if (sidePanel) sidePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        if (sideIdea) sideIdea.focus();
+      }
 
       function render() {
         var q = searchInput.value.trim().toLowerCase();
@@ -995,20 +1089,27 @@
         }
 
         grid.innerHTML = visible.map(function (r) {
-          return '<article class="rc-card">' +
+          var selCls = r.id === selectedRecipeId ? ' is-selected' : '';
+          return '<article class="rc-card' + selCls + '" data-id="' + r.id + '" tabindex="0" role="button" aria-label="Select ' + r.title + ' to customize">' +
             '<div class="rc-card__body">' +
             '<div class="rc-card__top"><span class="rc-card__tag">' + r.catLabel + '</span><span class="rc-card__cogs">' + r.cost + '</span></div>' +
             '<h3>' + r.title + '</h3>' +
-            '<div class="rc-card__meta"><span>' + r.yield + '</span><span>·</span><span>' + r.time + '</span></div>' +
             '<p>' + r.desc + '</p>' +
-            '<div class="rc-card__actions">' +
-            '<a class="btn btn--buy btn--sm" data-direct-wa href="https://wa.me/919789330590?text=' + encodeURIComponent("Hi Culfusion, I'd like to refine the \"" + r.title + "\" idea (" + r.catLabel + ") for my setup and get the full costing sheet, SOP, and specs.") + '" target="_blank" rel="noopener">Refine &amp; Cost</a>' +
-            '<button type="button" class="btn btn--ghost btn--sm open-rc" data-id="' + r.id + '">Details</button>' +
-            '</div>' +
             '</div></article>';
         }).join('');
-        grid.querySelectorAll('.open-rc').forEach(function (btn) {
-          btn.addEventListener('click', function () { openModal(btn.getAttribute('data-id')); });
+        grid.querySelectorAll('.rc-card').forEach(function (card) {
+          var handlePick = function () {
+            var id = card.getAttribute('data-id');
+            var match = RECIPES.filter(function (x) { return x.id === id; })[0];
+            selectRecipeForForm(match);
+          };
+          card.addEventListener('click', handlePick);
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handlePick();
+            }
+          });
         });
       }
 
@@ -1024,29 +1125,6 @@
           render();
         });
       }
-      document.querySelectorAll('.view-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.view-btn').forEach(function (b) { b.classList.remove('is-active'); });
-          btn.classList.add('is-active');
-          grid.classList.toggle('is-list', btn.getAttribute('data-view') === 'list');
-        });
-      });
-
-      var modalBg = document.getElementById('rc-modal-bg');
-      function openModal(id) {
-        var r = RECIPES.filter(function (x) { return x.id === id; })[0];
-        if (!r) return;
-        document.getElementById('rc-m-cat').textContent = r.catLabel + ' · Recipe #' + r.no;
-        document.getElementById('rc-m-title').textContent = r.title;
-        document.getElementById('rc-m-stats').innerHTML = '<span>' + r.yield + '</span><span>·</span><span>' + r.time + '</span><span>·</span><span>' + r.cost + '</span>';
-        document.getElementById('rc-m-ing').innerHTML = r.ing.map(function (i) { return '<li>' + i + '</li>'; }).join('');
-        var waMsg = "Hi Culfusion, I'd like to refine the \"" + r.title + "\" idea (" + r.catLabel + ") for my setup and get the full costing sheet, SOP, and specs.";
-        document.getElementById('rc-m-wa').href = 'https://wa.me/919789330590?text=' + encodeURIComponent(waMsg);
-        modalBg.classList.add('is-open');
-      }
-      document.getElementById('rc-close').addEventListener('click', function () { modalBg.classList.remove('is-open'); });
-      modalBg.addEventListener('click', function (e) { if (e.target === modalBg) modalBg.classList.remove('is-open'); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modalBg.classList.contains('is-open')) modalBg.classList.remove('is-open'); });
 
       document.querySelectorAll('#rc-filters .filter-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -1054,6 +1132,7 @@
           btn.classList.add('is-active');
           activeCat = btn.getAttribute('data-cat');
           if (mFormatSelect) mFormatSelect.value = activeCat;
+          syncBriefForms(activeCat);
           render();
         });
       });
@@ -1063,6 +1142,7 @@
           document.querySelectorAll('#rc-filters .filter-btn').forEach(function (b) {
             b.classList.toggle('is-active', b.getAttribute('data-cat') === activeCat);
           });
+          syncBriefForms(activeCat);
           render();
         });
       }
