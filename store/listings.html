@@ -76,6 +76,19 @@
           "@type": "WebSite",
           "url": "https://www.culfusion.com/",
           "name": "Culfusion"
+        },
+        "mainEntity": {
+          "@type": "ItemList",
+          "name": "F&B Spaces, Catering Facilities & Equipment Across India",
+          "numberOfItems": 1,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Operational Corporate Catering Facility (4,000 sq ft) - Bangalore",
+              "description": "Operational 4,000 sq ft corporate catering facility in Bangalore listed by owner Aakash, ready to sell with staffing, transportation, and active B2B orders."
+            }
+          ]
         }
       },
       {
@@ -91,7 +104,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Listings",
+            "name": "Marketplace",
             "item": "https://www.culfusion.com/store/listings.html"
           }
         ]
@@ -470,7 +483,7 @@
 
     .listing-actions {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1fr;
       gap: 0.5rem;
       margin-top: auto;
       padding-top: 0.5rem;
@@ -503,6 +516,90 @@
       background: var(--ink);
       color: #fff;
       border-color: var(--ink);
+    }
+
+    /* Detail Modal Site Photo Carousel */
+    .dm-carousel {
+      display: none;
+      margin-bottom: 0.95rem;
+      border: 1px solid var(--line-strong);
+      background: var(--ink);
+    }
+    .dm-carousel.is-visible { display: block; }
+    .dm-carousel__stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--ink);
+      overflow: hidden;
+    }
+    .dm-carousel__stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dm-carousel__nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line-dark);
+      background: rgba(12, 30, 52, 0.85);
+      color: #fff;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease);
+    }
+    .dm-carousel__nav:hover { background: var(--accent); border-color: var(--accent); }
+    .dm-carousel__nav--prev { left: 0.6rem; }
+    .dm-carousel__nav--next { right: 0.6rem; }
+    .dm-carousel__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+    .dm-carousel__caption {
+      font-size: 0.76rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dm-carousel__controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: none;
+    }
+    .dm-carousel__count {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+    .dm-carousel__dots {
+      display: flex;
+      gap: 0.3rem;
+    }
+    .dm-carousel__dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-2);
+      cursor: pointer;
+    }
+    .dm-carousel__dot.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
     /* Empty State */
@@ -591,32 +688,45 @@
       .india-band__grid { grid-template-columns: 1fr; }
     }
 
-    /* Bottom Owner CTA Band */
-    .list-cta { padding-block: clamp(2.5rem, 5vw, 4rem); }
+    /* Top Primary Owner CTA Card */
+    .list-cta {
+      margin-top: 1.35rem;
+      padding: 1.35rem 1.6rem;
+      background: var(--ink);
+      color: var(--on-dark);
+      border: 1px solid var(--line-dark-solid);
+      border-top: 3px solid var(--accent-bright);
+      box-shadow: var(--shadow-flat);
+    }
     .list-cta__grid {
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 2rem;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 1.5rem;
       align-items: center;
+    }
+    .list-cta .eyebrow {
+      margin: 0 0 0.35rem;
+      font-size: 0.66rem;
     }
     .list-cta h2 {
       font-family: var(--font-serif);
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-size: clamp(1.45rem, 2.3vw, 1.9rem);
       font-weight: 500;
       color: #fff;
-      line-height: 1.12;
-      margin-bottom: 0.65rem;
+      line-height: 1.14;
+      margin-bottom: 0.35rem;
     }
     .list-cta p {
       color: var(--on-dark-muted);
-      font-size: 0.95rem;
-      max-width: 40rem;
+      font-size: 0.88rem;
+      max-width: 44rem;
+      line-height: 1.5;
     }
     .list-cta__actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
     /* Modals */
@@ -869,9 +979,23 @@
     }
     @media (max-width: 680px) {
       .wrap-wide { width: min(100% - 1.5rem, 1420px); }
+      .hero-stats { flex-wrap: wrap; }
+      .hero-stat { flex: 1 1 30%; padding: 0.45rem 0.65rem; }
+      .hero-stat__val { white-space: normal; font-size: 0.78rem; }
+      .list-cta { padding: 1.15rem; }
+      .list-cta__actions, .list-cta__actions .btn { width: 100%; justify-content: center; }
+      .controls-block { padding: 0.9rem; gap: 0.8rem; }
+      .filter-row { gap: 0.35rem; }
+      .filter-btn { padding: 0.44rem 0.66rem; font-size: 0.68rem; }
+      .controls-right-group, .deal-toggle { width: 100%; }
+      .deal-btn { flex: 1; text-align: center; padding: 0.48rem 0.4rem; }
       .listings-grid { grid-template-columns: 1fr; }
-      .search-input { min-width: 100%; }
+      .search-input { min-width: 100%; flex: 1 1 100%; }
       .toolbar__controls { width: 100%; }
+      .sort-select { flex: 1 1 calc(50% - 0.25rem); min-width: 0; }
+      .rc-modal-bg { padding: 0.5rem; }
+      .rc-modal { padding: 1.15rem; }
+      .dm-carousel__stage { aspect-ratio: 4 / 3; }
       .modal-specs, .form-row-2, .check-grid { grid-template-columns: 1fr; }
     }
 
@@ -981,7 +1105,7 @@
             </ul>
           </li>
           <li class="nav__item--has-menu">
-            <button type="button" class="nav__link nav__trigger" aria-expanded="false">Store <svg class="nav__caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+            <button type="button" class="nav__link nav__trigger" aria-expanded="false">Marketplace <svg class="nav__caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
             <ul class="nav__menu">
               <li><a href="../store/playbook.html">Playbook</a></li>
               <li><a href="../store/recipes.html">Recipes</a></li>
@@ -1036,13 +1160,18 @@
     </section>
 
     <div class="wrap-wide">
-      <div class="preview-banner" role="note">
-        <p class="preview-banner__text">
-          <strong>List Your Asset</strong>
-          Have a commercial kitchen, catering facility, restaurant, food truck, or equipment lot to rent, sell, or lease?
-        </p>
-        <button type="button" class="preview-banner__btn" id="open-submit-btn">Submit a listing</button>
-      </div>
+      <section class="list-cta" aria-label="List your F&amp;B property or equipment">
+        <div class="list-cta__grid">
+          <div>
+            <p class="eyebrow eyebrow--light">For Landlords, Founders &amp; Fabricators</p>
+            <h2>Have a space, truck, or kitchen line to list?</h2>
+            <p>Share your property, food truck, or equipment details and we will connect you directly with interested hospitality buyers and operators.</p>
+          </div>
+          <div class="list-cta__actions">
+            <button type="button" class="btn btn--light" id="open-submit-btn">Submit a listing</button>
+          </div>
+        </div>
+      </section>
 
       <section class="controls-block" aria-label="Filter and search listings">
         <div class="controls-top">
@@ -1075,20 +1204,6 @@
             <input type="search" class="search-input" id="lst-search" placeholder="Search city, cuisine, facility, equipment..." aria-label="Search listings">
             <select class="sort-select" id="lst-city" aria-label="Filter by city">
               <option value="all">All India (All Cities)</option>
-              <option value="Ahmedabad">Ahmedabad</option>
-              <option value="Bangalore">Bangalore</option>
-              <option value="Chandigarh">Chandigarh</option>
-              <option value="Chennai">Chennai</option>
-              <option value="Coimbatore">Coimbatore</option>
-              <option value="Delhi NCR">Delhi NCR</option>
-              <option value="Goa">Goa</option>
-              <option value="Hyderabad">Hyderabad</option>
-              <option value="Jaipur">Jaipur</option>
-              <option value="Kochi">Kochi</option>
-              <option value="Kolkata">Kolkata</option>
-              <option value="Mumbai">Mumbai</option>
-              <option value="Pune">Pune</option>
-              <option value="Surat">Surat</option>
             </select>
             <select class="sort-select" id="lst-sort" aria-label="Sort listings">
               <option value="featured">Sort: Featured</option>
@@ -1127,36 +1242,7 @@
             <p>Culfusion connects asset owners directly with hospitality buyers and operators—site photos, videos, and terms are shared over WhatsApp after first contact.</p>
           </article>
         </div>
-        <div class="india-cities" aria-label="Supported Indian cities">
-          <span class="india-city-pill">Bangalore</span>
-          <span class="india-city-pill">Mumbai</span>
-          <span class="india-city-pill">Delhi NCR</span>
-          <span class="india-city-pill">Chennai</span>
-          <span class="india-city-pill">Hyderabad</span>
-          <span class="india-city-pill">Pune</span>
-          <span class="india-city-pill">Kolkata</span>
-          <span class="india-city-pill">Kochi</span>
-          <span class="india-city-pill">Coimbatore</span>
-          <span class="india-city-pill">Ahmedabad</span>
-          <span class="india-city-pill">Jaipur</span>
-          <span class="india-city-pill">Goa</span>
-          <span class="india-city-pill">Chandigarh</span>
-          <span class="india-city-pill">Surat</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section--dark list-cta" aria-label="List your F&amp;B property or equipment">
-      <div class="wrap-wide list-cta__grid">
-        <div>
-          <p class="eyebrow eyebrow--light">For Landlords, Founders &amp; Fabricators</p>
-          <h2>Have a space, truck, or kitchen line to list?</h2>
-          <p>Share your property, food truck, or equipment details and we will connect you directly with interested hospitality buyers and operators.</p>
-        </div>
-        <div class="list-cta__actions">
-          <button type="button" class="btn btn--light" id="open-submit-btn-2">Submit a listing</button>
-          <a class="btn btn--outline-light" href="https://wa.me/919789330590?text=Hi%20Culfusion%2C%20I%27d%20like%20to%20connect%20regarding%20an%20F%26B%20listing." target="_blank" rel="noopener">Connect on WhatsApp</a>
-        </div>
+        <div class="india-cities" id="india-cities" aria-label="Active listing cities"></div>
       </div>
     </section>
   </main>
@@ -1168,6 +1254,20 @@
       <p class="eyebrow" id="dm-eyebrow">Listing</p>
       <h2 class="modal-title" id="dm-title">Listing Title</h2>
       <p class="modal-sub" id="dm-sub">Location · Price</p>
+      <div class="dm-carousel" id="dm-carousel" aria-label="Site photos">
+        <div class="dm-carousel__stage">
+          <img id="dm-carousel-img" src="" alt="">
+          <button type="button" class="dm-carousel__nav dm-carousel__nav--prev" id="dm-prev" aria-label="Previous photo">&lsaquo;</button>
+          <button type="button" class="dm-carousel__nav dm-carousel__nav--next" id="dm-next" aria-label="Next photo">&rsaquo;</button>
+        </div>
+        <div class="dm-carousel__bar">
+          <span class="dm-carousel__caption" id="dm-carousel-caption"></span>
+          <div class="dm-carousel__controls">
+            <div class="dm-carousel__dots" id="dm-carousel-dots"></div>
+            <span class="dm-carousel__count" id="dm-carousel-count">1 / 1</span>
+          </div>
+        </div>
+      </div>
       <div class="modal-advisory" id="dm-advisory">
         <strong>Culfusion Setup Fit</strong>
         <span id="dm-advisory-text"></span>
@@ -1594,6 +1694,22 @@
         return "https://wa.me/919789330590?text=" + encodeURIComponent(msg);
       }
 
+      function populateCities() {
+        var cities = [];
+        LISTINGS.forEach(function (item) {
+          if (item.city && cities.indexOf(item.city) === -1) cities.push(item.city);
+        });
+        cities.sort();
+        cityEl.innerHTML = '<option value="all">All India (All Cities)</option>' +
+          cities.map(function (c) { return '<option value="' + c + '">' + c + '</option>'; }).join("");
+        var indiaCitiesEl = document.getElementById("india-cities");
+        if (indiaCitiesEl) {
+          indiaCitiesEl.innerHTML = cities.map(function (c) {
+            return '<span class="india-city-pill">' + c + '</span>';
+          }).join("");
+        }
+      }
+
       function render() {
         clearBtn.classList.toggle("is-visible", hasActiveFilters());
         var items = getFiltered();
@@ -1648,7 +1764,6 @@
                 '<div class="listing-specs">' + specsHtml + '</div>' +
                 '<div class="listing-actions">' +
                   '<button type="button" class="lst-btn" data-open-detail="' + item.id + '">View &amp; Enquire</button>' +
-                  '<a class="lst-btn lst-btn--ghost" href="' + buildWaLink(item) + '" target="_blank" rel="noopener">WhatsApp</a>' +
                 '</div>' +
               '</div>' +
             '</article>'
@@ -1723,12 +1838,67 @@
         });
       }
 
+      var carouselEl = document.getElementById("dm-carousel");
+      var carouselImg = document.getElementById("dm-carousel-img");
+      var carouselCap = document.getElementById("dm-carousel-caption");
+      var carouselCount = document.getElementById("dm-carousel-count");
+      var carouselDots = document.getElementById("dm-carousel-dots");
+      var carouselPrev = document.getElementById("dm-prev");
+      var carouselNext = document.getElementById("dm-next");
+      var activePhotos = [];
+      var activePhotoIdx = 0;
+
+      function updateCarousel() {
+        if (!activePhotos.length) {
+          carouselEl.classList.remove("is-visible");
+          return;
+        }
+        var current = activePhotos[activePhotoIdx];
+        var src = typeof current === "string" ? current : current.src;
+        var alt = (typeof current === "object" && current.alt) ? current.alt : "Site photo " + (activePhotoIdx + 1);
+        var cap = (typeof current === "object" && current.caption) ? current.caption : "Site photo";
+        carouselImg.src = src;
+        carouselImg.alt = alt;
+        carouselCap.textContent = cap;
+        carouselCount.textContent = (activePhotoIdx + 1) + " / " + activePhotos.length;
+        var multi = activePhotos.length > 1;
+        carouselPrev.style.display = multi ? "grid" : "none";
+        carouselNext.style.display = multi ? "grid" : "none";
+        carouselDots.innerHTML = multi ? activePhotos.map(function (_, i) {
+          return '<button type="button" class="dm-carousel__dot' + (i === activePhotoIdx ? ' is-active' : '') + '" data-slide="' + i + '" aria-label="View photo ' + (i + 1) + '"></button>';
+        }).join("") : "";
+        carouselEl.classList.add("is-visible");
+      }
+
+      carouselPrev.addEventListener("click", function () {
+        if (!activePhotos.length) return;
+        activePhotoIdx = (activePhotoIdx - 1 + activePhotos.length) % activePhotos.length;
+        updateCarousel();
+      });
+
+      carouselNext.addEventListener("click", function () {
+        if (!activePhotos.length) return;
+        activePhotoIdx = (activePhotoIdx + 1) % activePhotos.length;
+        updateCarousel();
+      });
+
+      carouselDots.addEventListener("click", function (e) {
+        var dot = e.target.closest("[data-slide]");
+        if (!dot) return;
+        activePhotoIdx = parseInt(dot.getAttribute("data-slide"), 10) || 0;
+        updateCarousel();
+      });
+
       function handleListingClick(e) {
         var btn = e.target.closest("[data-open-detail]");
         if (!btn) return;
         var id = btn.getAttribute("data-open-detail");
         var item = LISTINGS.find(function (x) { return x.id === id; });
         if (!item) return;
+
+        activePhotos = Array.isArray(item.photos) ? item.photos : [];
+        activePhotoIdx = 0;
+        updateCarousel();
 
         document.getElementById("dm-eyebrow").textContent = item.catLabel + " · " + item.dealLabel + " · " + item.id;
         document.getElementById("dm-title").textContent = item.title;
@@ -1745,7 +1915,6 @@
       grid.addEventListener("click", handleListingClick);
 
       document.getElementById("open-submit-btn").addEventListener("click", function () { openModal("submit-modal"); });
-      document.getElementById("open-submit-btn-2").addEventListener("click", function () { openModal("submit-modal"); });
 
       document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
         btn.addEventListener("click", closeAllModals);
@@ -1877,6 +2046,7 @@
         if (e.key === "Escape") closeAllModals();
       });
 
+      populateCities();
       render();
     })();
   </script>
