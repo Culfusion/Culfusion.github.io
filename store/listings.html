@@ -1294,7 +1294,6 @@
           </select>
         </div>
         <button type="submit" class="btn brief-submit">Send Enquiry via WhatsApp</button>
-        <p style="margin: 0.2rem 0 0; font-size: 0.76rem; color: var(--muted); text-align: center;">Site photos and walkthrough videos can be shared via WhatsApp after first contact.</p>
       </form>
     </div>
   </div>
@@ -1603,7 +1602,7 @@
     </div>
 
     <div class="container footer__bottom">
-      <p>&copy; 2026 Culfusion. All rights reserved.</p>
+      <p>© Copyright 2026 - Culfusion &amp; SantoCooks</p>
       <a class="footer__top-link" href="#top">
         Back to top
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1689,9 +1688,17 @@
         return items;
       }
 
-      function buildWaLink(item) {
-        var msg = "Hi Culfusion, I'd like site photos, videos, and details for " + item.id + " (" + item.title + " — " + item.city + ").";
-        return "https://wa.me/919789330590?text=" + encodeURIComponent(msg);
+      function escHtml(val) {
+        return String(val == null ? "" : val)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function isSafeImgSrc(src) {
+        return /^(https?:\/\/|\.\.?\/|\/[^/])/i.test(String(src || "").trim());
       }
 
       function populateCities() {
@@ -1701,11 +1708,11 @@
         });
         cities.sort();
         cityEl.innerHTML = '<option value="all">All India (All Cities)</option>' +
-          cities.map(function (c) { return '<option value="' + c + '">' + c + '</option>'; }).join("");
+          cities.map(function (c) { return '<option value="' + escHtml(c) + '">' + escHtml(c) + '</option>'; }).join("");
         var indiaCitiesEl = document.getElementById("india-cities");
         if (indiaCitiesEl) {
           indiaCitiesEl.innerHTML = cities.map(function (c) {
-            return '<span class="india-city-pill">' + c + '</span>';
+            return '<span class="india-city-pill">' + escHtml(c) + '</span>';
           }).join("");
         }
       }
@@ -1729,41 +1736,41 @@
 
         grid.innerHTML = items.map(function (item) {
           var chipsHtml = item.readiness.map(function (tag) {
-            return '<span class="readiness-chip">✓ ' + tag + '</span>';
+            return '<span class="readiness-chip">✓ ' + escHtml(tag) + '</span>';
           }).join("");
 
           var specsHtml = item.specs.map(function (s) {
             return (
               '<div class="listing-spec">' +
-                '<span class="listing-spec__k">' + s.k + '</span>' +
-                '<span class="listing-spec__v">' + s.v + '</span>' +
+                '<span class="listing-spec__k">' + escHtml(s.k) + '</span>' +
+                '<span class="listing-spec__v">' + escHtml(s.v) + '</span>' +
               '</div>'
             );
           }).join("");
 
           return (
-            '<article class="listing-card" data-id="' + item.id + '">' +
+            '<article class="listing-card" data-id="' + escHtml(item.id) + '">' +
               '<div class="listing-card__top">' +
                 '<div class="listing-card__badges">' +
-                  '<span class="listing-badge listing-badge--cat">' + item.catLabel + '</span>' +
-                  '<span class="listing-badge listing-badge--deal listing-badge--' + item.deal + '">' + item.dealLabel + '</span>' +
+                  '<span class="listing-badge listing-badge--cat">' + escHtml(item.catLabel) + '</span>' +
+                  '<span class="listing-badge listing-badge--deal listing-badge--' + escHtml(item.deal) + '">' + escHtml(item.dealLabel) + '</span>' +
                 '</div>' +
               '</div>' +
               '<div class="listing-card__body">' +
                 '<div class="listing-card__meta">' +
-                  '<span class="listing-loc">' + item.city + ' · ' + item.area.split("·")[0].trim() + '</span>' +
-                  '<span class="listing-id">' + item.id + '</span>' +
+                  '<span class="listing-loc">' + escHtml(item.city) + ' · ' + escHtml(item.area.split("·")[0].trim()) + '</span>' +
+                  '<span class="listing-id">' + escHtml(item.id) + '</span>' +
                 '</div>' +
-                '<h2 data-open-detail="' + item.id + '">' + item.title + '</h2>' +
+                '<h2 data-open-detail="' + escHtml(item.id) + '">' + escHtml(item.title) + '</h2>' +
                 '<div class="listing-price-row">' +
-                  '<span class="listing-price">' + item.priceText + ' <span>' + item.priceUnit + '</span></span>' +
-                  '<span class="listing-avail">' + item.avail + '</span>' +
+                  '<span class="listing-price">' + escHtml(item.priceText) + ' <span>' + escHtml(item.priceUnit) + '</span></span>' +
+                  '<span class="listing-avail">' + escHtml(item.avail) + '</span>' +
                 '</div>' +
-                '<p class="listing-desc">' + item.desc + '</p>' +
+                '<p class="listing-desc">' + escHtml(item.desc) + '</p>' +
                 '<div class="readiness-row">' + chipsHtml + '</div>' +
                 '<div class="listing-specs">' + specsHtml + '</div>' +
                 '<div class="listing-actions">' +
-                  '<button type="button" class="lst-btn" data-open-detail="' + item.id + '">View &amp; Enquire</button>' +
+                  '<button type="button" class="lst-btn" data-open-detail="' + escHtml(item.id) + '">View &amp; Enquire</button>' +
                 '</div>' +
               '</div>' +
             '</article>'
@@ -1855,6 +1862,10 @@
         }
         var current = activePhotos[activePhotoIdx];
         var src = typeof current === "string" ? current : current.src;
+        if (!isSafeImgSrc(src)) {
+          carouselEl.classList.remove("is-visible");
+          return;
+        }
         var alt = (typeof current === "object" && current.alt) ? current.alt : "Site photo " + (activePhotoIdx + 1);
         var cap = (typeof current === "object" && current.caption) ? current.caption : "Site photo";
         carouselImg.src = src;
@@ -1906,7 +1917,7 @@
         document.getElementById("dm-advisory-text").textContent = item.advisory;
         document.getElementById("dm-listing-id").value = item.id + " — " + item.title + " (" + item.city + ")";
         document.getElementById("dm-specs").innerHTML = item.specs.map(function (s) {
-          return '<div class="modal-spec"><div class="modal-spec__k">' + s.k + '</div><div class="modal-spec__v">' + s.v + '</div></div>';
+          return '<div class="modal-spec"><div class="modal-spec__k">' + escHtml(s.k) + '</div><div class="modal-spec__v">' + escHtml(s.v) + '</div></div>';
         }).join("");
 
         openModal("detail-modal");
@@ -2118,6 +2129,12 @@
       window.addEventListener('resize', function () {
         if (window.innerWidth > 1120) setNav(false);
       });
+
+      if (header) {
+        window.addEventListener('scroll', function () {
+          header.classList.toggle('is-scrolled', window.scrollY > 10);
+        }, { passive: true });
+      }
     })();
   </script>
   <script>
