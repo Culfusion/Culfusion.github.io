@@ -140,12 +140,14 @@ Inside `.section--dark`, the border uses `var(--line-dark)` and the grid backgro
 - **Store & Tool Cards:**
   - `.pick-card` (`products-we-use.html`): 4-column grid with `1px solid var(--line-strong)`, `--shadow-flat`, `240px` white image well, italic `.pick-quote`, and `.aff-btn` CTAs.
   - `.rc-card` (`recipes.html`): 3-column imageless editorial cards with `3px` top accent border.
+  - `.listing-card` (`listings.html`): 3-column marketplace cards (`1px solid var(--line-strong)`, `3px` `--ink` top border, `--shadow-flat`) with `.listing-card__top` badge strip, `.readiness-chip` utility tags, `1px`-ruled `.listing-specs` grid, and `.list-cta` top action banner.
   - `.calc-group` (`budget-and-resource-calculator.html`): Split `1.12fr 0.88fr` input/output panels with `.paper-2` headers and 3-column `.format-grid` selector buttons.
 
 ### Form Controls, Filters & Modals
 - **Filter Pills (`.filter-btn`):** Sharp rectangular buttons (`1px solid var(--line-strong)`), inverting to `--ink` fill when `.is-active`.
 - **Inputs & Selects (`.search-input`, `.sort-select`, `.brief-field input/select`):** `border-radius: 0`, `1px solid var(--line-strong)`, white `--surface` background, `--accent` border on focus.
-- **Modals (`.rc-modal-bg` / `.rc-modal`):** Fullscreen `rgba(12,30,52,0.78)` backdrop with `backdrop-filter: blur(4px)`; sharp `--paper` dialog (`max-width: 500px`) with `4px solid var(--accent)` top border and `10px 10px 0` shadow.
+- **Multi-Select Dropdown (`.multi-dd`):** Sharp custom dropdown with checkbox rows (`.multi-dd__option`), `8px 8px 0` shadow, and live selection summary label (`listings.html`).
+- **Modals (`.rc-modal-bg` / `.rc-modal`):** Fullscreen `rgba(12,30,52,0.78)` backdrop with `backdrop-filter: blur(4px)`; sharp `--paper` dialog (`max-width: 500px`–`680px`) with `4px solid var(--accent)` top border and `10px 10px 0` shadow, supporting `.dm-carousel` for site photos (`listings.html`).
 
 ### Footer (`.site-footer`)
 - 4-column `.footer__grid` (`1.5fr 0.9fr 1fr 1.2fr`) on textured `--paper`.
